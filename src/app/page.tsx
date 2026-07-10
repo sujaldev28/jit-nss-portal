@@ -49,39 +49,76 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-white space-y-6">
+          {/* Logo & Accreditation Badges Row */}
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 bg-nss-red border border-nss-red/50 text-[10px] sm:text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full"
+            className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 bg-slate-900/60 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl max-w-xl sm:max-w-2xl mx-auto shadow-2xl"
           >
-            <Volume2 className="h-4 w-4 animate-bounce" />
-            National Service Scheme Portal
+            {/* JIT Badge */}
+            <div className="flex items-center gap-1.5">
+              <img src="/images/logos/jit.png" alt="JIT Logo" className="h-9 sm:h-11 w-auto object-contain" />
+              <div className="text-left hidden sm:block">
+                <p className="text-[9px] font-extrabold leading-none text-white uppercase">JIT</p>
+                <p className="text-[7px] text-slate-400 leading-none">Nagpur</p>
+              </div>
+            </div>
+
+            {/* NSS Badge */}
+            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
+              <img src="/images/logos/nss.png" alt="NSS Logo" className="h-9 sm:h-11 w-auto object-contain" />
+              <div className="text-left hidden sm:block">
+                <p className="text-[9px] font-extrabold leading-none text-white uppercase">NSS</p>
+                <p className="text-[7px] text-slate-400 leading-none">Unit</p>
+              </div>
+            </div>
+
+            {/* NAAC A+ Badge */}
+            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
+              <img src="/images/logos/naac.png" alt="NAAC A+ Badge" className="h-9 sm:h-11 w-auto object-contain" />
+              <div className="text-left hidden sm:block">
+                <p className="text-[9px] font-extrabold leading-none text-nss-gold uppercase">NAAC A+</p>
+                <p className="text-[7px] text-slate-400 leading-none">Grade</p>
+              </div>
+            </div>
+
+            {/* NBA Badge */}
+            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
+              <img src="/images/logos/nba.png" alt="NBA Badge" className="h-9 sm:h-11 w-auto object-contain" />
+              <div className="text-left hidden sm:block">
+                <p className="text-[9px] font-extrabold leading-none text-blue-400 uppercase">NBA</p>
+                <p className="text-[7px] text-slate-400 leading-none">Accredited</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Full College Name Banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="space-y-1.5 max-w-2xl mx-auto pt-2"
+          >
+            <span className="text-[9px] uppercase font-bold tracking-widest text-nss-red bg-nss-red/10 border border-nss-red/20 px-3.5 py-1 rounded-full">
+              National Service Scheme
+            </span>
+            <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight uppercase mt-2">
+              Jhulelal Institute of Technology, Nagpur
+            </h2>
+            <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+              Autonomous Institute &bull; Affiliated to RTMNU Nagpur
+            </p>
           </motion.div>
 
           <motion.h1 
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase"
+            transition={{ delay: 0.3 }}
+            className="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase pt-2"
           >
             <span className="text-white block">Not Me</span>
             <span className="text-nss-gold text-outline block text-5xl sm:text-7xl mt-1">But You</span>
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mx-auto max-w-2xl text-sm sm:text-lg text-slate-350 font-medium leading-relaxed"
-          >
-            National Service Scheme
-            <span className="block text-xs text-slate-400 font-normal mt-1 leading-none">
-              Jhulelal Institute of Technology (JIT), Nagpur
-            </span>
-            <span className="block text-[10px] text-nss-gold font-bold uppercase tracking-wider mt-1.5 leading-none">
-              Autonomous Institute &bull; Accredited with Grade A+ by NAAC &bull; NBA Accredited Programs
-            </span>
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 25 }}
