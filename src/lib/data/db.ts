@@ -486,440 +486,440 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
     name: "Sujal Hadge",
     position: "Advisory (4th Year)",
     category: "Advisory",
-    description: 'Provides valuable guidance and strategic direction to the NSS team. Ensures smooth functioning through experience and mentorship.'
+    description: "Provides valuable guidance and strategic direction to the NSS team. Ensures smooth functioning through experience and mentorship."
   },
   {
     id: "cm-2",
     name: "Nayan Maske",
     position: "President (3rd Year)",
     category: "Core Committee",
-    description: 'Leads the NSS unit with dedication and vision. Represents the team and oversees all activities and initiatives.'
+    description: "Leads the NSS unit with dedication and vision. Represents the team and oversees all activities and initiatives."
   },
   {
     id: "cm-3",
     name: "Sonam Rahangdale",
     position: "Vice-President (3rd Year)",
     category: "Core Committee",
-    description: 'Assists the President in leadership and decision-making. Ensures smooth coordination across all departments.'
+    description: "Assists the President in leadership and decision-making. Ensures smooth coordination across all departments."
   },
   {
     id: "cm-4",
     name: "Aksha Jambhulkar",
     position: "General Secretary (3rd Year)",
     category: "Core Committee",
-    description: 'Manages official records, meetings, and communication. Coordinates the overall administration of the NSS unit.'
+    description: "Manages official records, meetings, and communication. Coordinates the overall administration of the NSS unit."
   },
   {
     id: "cm-5",
     name: "Mrudul Khobragade",
     position: "Treasurer (3rd Year)",
     category: "Core Committee",
-    description: 'Handles financial planning and maintains transparent records. Ensures proper management of NSS funds.'
+    description: "Handles financial planning and maintains transparent records. Ensures proper management of NSS funds."
   },
   {
     id: "cm-6",
     name: "Lavy Chawla",
     position: "Chief Coordinator (3rd Year)",
     category: "Core Committee",
-    description: 'Coordinates all committees and oversees the execution of NSS events. Monitors the complete flow of procedures to ensure every event is conducted successfully, efficiently, and with smooth coordination.'
+    description: "Coordinates all committees and oversees the execution of NSS events. Monitors the complete flow of procedures to ensure every event is conducted successfully, efficiently, and with smooth coordination."
   },
   {
     id: "cm-7",
     name: "Achal Thakre",
     position: "Joint Secretary (3rd Year)",
     category: "Core Committee",
-    description: 'Supports the General Secretary in documentation and coordination. Helps manage organizational responsibilities efficiently.'
+    description: "Supports the General Secretary in documentation and coordination. Helps manage organizational responsibilities efficiently."
   },
   {
     id: "cm-8",
     name: "Nidhisha Rajesh Gargelwar",
     position: "Cultural Secretary (3rd Year)",
     category: "Core Committee",
-    description: 'Plans and organizes cultural events and celebrations. Encourages creativity and active participation.'
+    description: "Plans and organizes cultural events and celebrations. Encourages creativity and active participation."
   },
   {
     id: "cm-9",
     name: "Kanak Shrivas",
     position: "Discipline Head (3rd Year)",
     category: "Core Committee",
-    description: 'Maintains discipline and decorum during NSS activities. Ensures a safe and organized environment.'
+    description: "Maintains discipline and decorum during NSS activities. Ensures a safe and organized environment."
   },
   {
     id: "cm-10",
     name: "Bharti Thakre",
     position: "Event Manager (3rd Year)",
     category: "Core Committee",
-    description: 'Plans and manages NSS events from start to finish. Ensures successful execution with proper coordination.'
+    description: "Plans and manages NSS events from start to finish. Ensures successful execution with proper coordination."
   },
   {
     id: "cm-11",
     name: "Vrishti Jambhulkar",
     position: "Event Strategist (3rd Year)",
     category: "Core Committee",
-    description: 'Designs innovative event ideas and implementation plans. Focuses on impactful and well-structured programs.'
+    description: "Designs innovative event ideas and implementation plans. Focuses on impactful and well-structured programs."
   },
   {
     id: "cm-12",
     name: "Aditya Bokde",
     position: "Social Media Head (3rd Year)",
     category: "Core Committee",
-    description: 'Manages the online presence of the NSS unit. Promotes activities through engaging digital content.'
+    description: "Manages the online presence of the NSS unit. Promotes activities through engaging digital content."
   },
   {
     id: "cm-13",
     name: "Pratiksha Raut",
     position: "Campaign Head (3rd Year)",
     category: "Core Committee",
-    description: 'Leads awareness campaigns and community outreach programs. Inspires participation for social causes.'
+    description: "Leads awareness campaigns and community outreach programs. Inspires participation for social causes."
   },
   {
     id: "cm-14",
     name: "Chaitanya Bodhke",
     position: "Chief Technical Head (3rd Year)",
     category: "Core Committee",
-    description: 'Manages the setup and operation of speakers, microphones, mixers, projectors, and other technical equipment. Ensures all technical arrangements run smoothly for every NSS event and program.'
+    description: "Manages the setup and operation of speakers, microphones, mixers, projectors, and other technical equipment. Ensures all technical arrangements run smoothly for every NSS event and program."
   },
   {
     id: "cm-15",
     name: "Nipul Bhairam",
     position: "Logistics Head (3rd Year)",
     category: "Core Committee",
-    description: 'Manages event resources, materials, and arrangements. Ensures everything is available on time.'
+    description: "Manages event resources, materials, and arrangements. Ensures everything is available on time."
   },
   {
     id: "cm-16",
     name: "Pawan Oza",
     position: "Chief Editorial Head (3rd Year)",
     category: "Core Committee",
-    description: 'Oversees content writing, reports, and official publications. Ensures clear and professional communication.'
+    description: "Oversees content writing, reports, and official publications. Ensures clear and professional communication."
   },
   {
     id: "cm-17",
     name: "Chaitali Hore",
     position: "Executive Supervisor (3rd Year)",
     category: "Core Committee",
-    description: 'Selected representative.'
+    description: "Monitors the Executive Members, guides and manages them while helping develop their leadership and organizational qualities. Ensures responsibilities are carried out effectively and maintains proper coordination within the team."
   },
   {
     id: "cm-18",
     name: "Jahnavi Rajesh Ramteke",
     position: "Senior Executive Member (3rd Year)",
-    category: "Executive Members",
-    description: 'Supports event planning and guides junior volunteers. Contributes actively to NSS initiatives and teamwork.'
+    category: "Core Committee",
+    description: "Supports event planning and guides junior volunteers. Contributes actively to NSS initiatives and teamwork."
   },
   {
     id: "cm-19",
     name: "Roshan Tumbhre",
     position: "Senior Executive Member (2nd Year)",
-    category: "Executive Members",
-    description: 'Assists in organizing activities and motivates fellow volunteers. Plays an active role in successful event execution.'
+    category: "Core Committee",
+    description: "Assists in organizing activities and motivates fellow volunteers. Plays an active role in successful event execution."
   },
   {
     id: "cm-20",
     name: "Sudarshan Shukla",
     position: "Documentation Head (2nd Year)",
     category: "Junior Committee",
-    description: 'Maintains official records and event reports. Ensures proper documentation of all NSS activities.'
+    description: "Maintains official records and event reports. Ensures proper documentation of all NSS activities."
   },
   {
     id: "cm-21",
     name: "Unnati Chawre",
     position: "Jr Documentation Head (2nd Year)",
     category: "Junior Committee",
-    description: 'Assists in preparing reports and maintaining records. Supports smooth documentation work.'
+    description: "Assists in preparing reports and maintaining records. Supports smooth documentation work."
   },
   {
     id: "cm-22",
     name: "Yachika Jaykumar Ingle",
     position: "Branding & Promotion Head (2nd Year)",
     category: "Junior Committee",
-    description: 'Leads branding and promotional campaigns. Enhances the visibility of NSS activities.'
+    description: "Leads branding and promotional campaigns. Enhances the visibility of NSS activities."
   },
   {
     id: "cm-23",
     name: "Mansi Kekati",
     position: "Branding & Promotion Coordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Coordinates promotional activities and publicity. Helps strengthen the NSS brand.'
+    description: "Coordinates promotional activities and publicity. Helps strengthen the NSS brand."
   },
   {
     id: "cm-24",
     name: "Shriyanshi Dekate",
     position: "Lead Designer (2nd Year)",
     category: "Junior Committee",
-    description: 'Creates posters, banners, and creative graphics. Ensures attractive visual designs for NSS events.'
+    description: "Creates posters, banners, and creative graphics. Ensures attractive visual designs for NSS events."
   },
   {
     id: "cm-25",
     name: "Shrawani",
     position: "Jr. Lead Designer (2nd Year)",
     category: "Junior Committee",
-    description: 'Assists in designing promotional materials. Supports the design team with creative ideas.'
+    description: "Assists in designing promotional materials. Supports the design team with creative ideas."
   },
   {
     id: "cm-26",
     name: "Janvi Mahurle",
     position: "Photography Head (2nd Year)",
     category: "Junior Committee",
-    description: 'Captures memorable moments from NSS events. Maintains the official photo archive.'
+    description: "Captures memorable moments from NSS events. Maintains the official photo archive."
   },
   {
     id: "cm-27",
     name: "Sarthak Tembhekar",
     position: "Photography Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Assists in event photography and photo management. Ensures quality visual coverage.'
+    description: "Assists in event photography and photo management. Ensures quality visual coverage."
   },
   {
     id: "cm-28",
     name: "Pranav Malokar",
     position: "Photography Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Supports photography during NSS activities. Helps organize event photographs.'
+    description: "Supports photography during NSS activities. Helps organize event photographs."
   },
   {
     id: "cm-29",
     name: "Punami Likhar",
     position: "Content Strategist (2nd Year)",
     category: "Junior Committee",
-    description: 'Plans engaging content for NSS platforms. Creates impactful messages for campaigns.'
+    description: "Plans engaging content for NSS platforms. Creates impactful messages for campaigns."
   },
   {
     id: "cm-30",
     name: "Krutika Hood",
     position: "Video Editor (2nd Year)",
     category: "Junior Committee",
-    description: 'Edits event videos and promotional content. Produces engaging visual stories.'
+    description: "Edits event videos and promotional content. Produces engaging visual stories."
   },
   {
     id: "cm-31",
     name: "Jatin Katre",
     position: "Technical Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Manages microphones, speakers, mixers, projectors, and technical equipment. Ensures smooth technical support during every event.'
+    description: "Manages microphones, speakers, mixers, projectors, and technical equipment. Ensures smooth technical support during every event."
   },
   {
     id: "cm-32",
     name: "Saniya Khan",
     position: "Event Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Coordinates event planning and volunteer management. Ensures smooth execution of programs.'
+    description: "Coordinates event planning and volunteer management. Ensures smooth execution of programs."
   },
   {
     id: "cm-33",
     name: "Shreya Bhojne",
     position: "Event Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Assists in organizing and managing NSS events. Helps maintain proper event coordination.'
+    description: "Assists in organizing and managing NSS events. Helps maintain proper event coordination."
   },
   {
     id: "cm-34",
     name: "Tanishka Chavhan",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Maintains discipline during NSS activities. Ensures a safe and organized environment.'
+    description: "Maintains discipline during NSS activities. Ensures a safe and organized environment."
   },
   {
     id: "cm-35",
     name: "Poshank Bhoge",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Supports discipline and crowd management. Promotes responsible volunteer conduct.'
+    description: "Supports discipline and crowd management. Promotes responsible volunteer conduct."
   },
   {
     id: "cm-36",
     name: "Sahil Sanjay Chandpurkar",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Helps maintain order during events. Assists in volunteer coordination.'
+    description: "Helps maintain order during events. Assists in volunteer coordination."
   },
   {
     id: "cm-37",
     name: "Neha Turkar",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Ensures discipline and proper event management. Encourages responsible participation.'
+    description: "Ensures discipline and proper event management. Encourages responsible participation."
   },
   {
     id: "cm-38",
     name: "Samiksha Nandeshwar",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Builds community connections through NSS initiatives. Encourages public participation.'
+    description: "Builds community connections through NSS initiatives. Encourages public participation."
   },
   {
     id: "cm-39",
     name: "Tanushri Agade",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Supports awareness campaigns and outreach programs. Strengthens community engagement.'
+    description: "Supports awareness campaigns and outreach programs. Strengthens community engagement."
   },
   {
     id: "cm-40",
     name: "Neha Turkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Organizes cultural events and performances. Promotes creativity and teamwork.'
+    description: "Organizes cultural events and performances. Promotes creativity and teamwork."
   },
   {
     id: "cm-41",
     name: "Drishti Borkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
-    description: 'Assists in planning cultural activities. Helps make NSS events vibrant and engaging.'
+    description: "Assists in planning cultural activities. Helps make NSS events vibrant and engaging."
   },
   {
     id: "cm-42",
     name: "Lipika Marchive",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-43",
     name: "Aditya Mahendra Turkar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-44",
     name: "Minal Kapse",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-45",
     name: "Shweta Sontakke",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-46",
     name: "Janhvi Dadve",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-47",
     name: "Tanushri Bijekar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-48",
     name: "Pushpak Vijay Telrandhe",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-49",
     name: "Drushti Borkar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-50",
     name: "Sahil Selukar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-51",
     name: "Divyani Prashant Atnerkar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-52",
     name: "Samarthi Tembhurne",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-53",
     name: "Chaitali Gaigore",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-54",
     name: "Swasthik Sen",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-55",
     name: "Kanak Rathod",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-56",
     name: "Archana Patel",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-57",
     name: "Reenal Dupare",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-58",
     name: "Diksha Lande",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-59",
     name: "Yash Karmankar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-60",
     name: "Sameera Sheikh",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-61",
     name: "Anuja Bhoskar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-62",
     name: "Janhvi Zoting",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-63",
     name: "Chinmay Ketkar",
     position: "Executive Member (2nd Year)",
     category: "Executive Members",
-    description: 'Actively supports NSS events and community service activities. Works with the team to ensure successful program execution.'
+    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   }
 ];
