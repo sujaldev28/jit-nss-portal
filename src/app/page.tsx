@@ -4,14 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Users, Tent, Clock, Calendar, ChevronRight, Award, 
-  ArrowRight, HeartHandshake, BookOpen, Quote, Star, 
-  MapPin, CheckCircle, Volume2
+  Tent, Eye, Target, Award, ArrowRight, Volume2, Calendar, MapPin
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
+import { STUDENT_BENEFITS, MAJOR_CAMPAIGNS } from "@/lib/data/db";
 
 export default function HomePage() {
-  const { statistics, events, news, testimonials } = useNssData();
+  const { pastEvents, news } = useNssData();
   const [heroIndex, setHeroIndex] = useState(0);
 
   const heroBanners = [
@@ -24,64 +23,16 @@ export default function HomePage() {
       setHeroIndex((prev) => (prev + 1) % heroBanners.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroBanners.length]);
 
-  // Filter featured news and latest events
-  const latestEvents = events.slice(0, 3);
+  const latestPastEvents = pastEvents.slice(0, 3);
   const featuredNews = news.filter(item => item.isFeatured).slice(0, 2);
-
-  // Active testimonial slider state
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-  // Auto-scroll testimonials
-  useEffect(() => {
-    if (testimonials.length === 0) return;
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [testimonials]);
-
-  // Statistics animation helper
-  function Counter({ value, suffix }: { value: number; suffix: string }) {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-      let start = 0;
-      const end = value;
-      if (start === end) return;
-
-      const duration = 2.0; // 2 seconds
-      const totalSteps = 50;
-      const stepTime = (duration * 1000) / totalSteps;
-      const increment = Math.ceil(end / totalSteps);
-
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= end) {
-          setCount(end);
-          clearInterval(timer);
-        } else {
-          setCount(start);
-        }
-      }, stepTime);
-
-      return () => clearInterval(timer);
-    }, [value]);
-
-    return (
-      <span className="text-3xl font-extrabold md:text-5xl text-nss-gold">
-        {count.toLocaleString()}{suffix}
-      </span>
-    );
-  }
 
   return (
     <div className="relative w-full overflow-hidden">
       
       {/* 1. Fullscreen Hero Section */}
-      <section className="relative h-[90vh] min-h-[600px] w-full bg-slate-950 flex items-center justify-center overflow-hidden">
-        {/* Background Image Carousel with zoom */}
+      <section className="relative h-[85vh] min-h-[550px] w-full bg-slate-950 flex items-center justify-center overflow-hidden animate-fade-in">
         <div className="absolute inset-0 z-0">
           <AnimatePresence mode="wait">
             <motion.div
@@ -89,284 +40,223 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 0.45, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 1.5 }}
+              transition={{ duration: 1.2 }}
               className="absolute inset-0 bg-cover bg-center"
               style={{ backgroundImage: `url('${heroBanners[heroIndex]}')` }}
             />
           </AnimatePresence>
-          {/* Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-slate-950/40 to-slate-950/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-slate-950/40 to-slate-950/75" />
         </div>
 
-        {/* Hero Content */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-white space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="inline-flex items-center gap-2 bg-nss-red/90 border border-nss-red text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full"
+            className="inline-flex items-center gap-2 bg-nss-red border border-nss-red/50 text-[10px] sm:text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full"
           >
             <Volume2 className="h-4 w-4 animate-bounce" />
             National Service Scheme Portal
           </motion.div>
 
           <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl sm:text-7xl font-extrabold tracking-tight uppercase"
+            transition={{ delay: 0.15 }}
+            className="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase"
           >
             <span className="text-white block">Not Me</span>
-            <span className="text-nss-gold text-outline block text-6xl sm:text-8xl">But You</span>
+            <span className="text-nss-gold text-outline block text-5xl sm:text-7xl mt-1">But You</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mx-auto max-w-2xl text-base sm:text-xl text-slate-300 font-medium leading-relaxed"
+            transition={{ delay: 0.3 }}
+            className="mx-auto max-w-2xl text-sm sm:text-lg text-slate-350 font-medium leading-relaxed"
           >
-            Jhulelal Institute of Technology, Nagpur
-            <span className="block text-sm text-slate-400 font-normal mt-1">
-              Affiliated to RTM Nagpur University | Approved by AICTE
+            National Service Scheme
+            <span className="block text-xs text-slate-400 font-normal mt-1 leading-none">
+              Jhulelal Institute of Technology (JIT), Nagpur
             </span>
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ delay: 0.45 }}
             className="flex flex-wrap items-center justify-center gap-4 pt-4"
           >
             <Link
               href="/join-nss"
-              className="rounded-full bg-nss-red px-8 py-3 text-sm font-bold text-white shadow-lg shadow-nss-red/30 transition-all hover:bg-red-700 hover:scale-105"
+              className="rounded-full bg-nss-red px-8 py-3 text-xs font-bold text-white shadow-lg transition-all hover:bg-red-700 hover:scale-105"
             >
               Join NSS Unit
             </Link>
             <Link
               href="/activities"
-              className="rounded-full bg-white/10 border border-white/20 px-8 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20"
+              className="rounded-full bg-white/10 border border-white/20 px-8 py-3 text-xs font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20"
             >
               Explore Activities
             </Link>
-            {latestEvents.length > 0 && (
-              <Link
-                href={`/events#${latestEvents[0].id}`}
-                className="rounded-full bg-nss-blue px-6 py-3 text-sm font-bold text-white hover:bg-blue-800 transition-all text-xs"
-              >
-                Latest Event Info
-              </Link>
-            )}
           </motion.div>
         </div>
 
-        {/* Parallax Stats Cards embedded at the bottom */}
-        <div className="absolute bottom-10 left-0 right-0 z-20 hidden lg:block">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="grid grid-cols-4 gap-4 bg-slate-900/80 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-2xl">
+        {/* Stats card banner at bottom */}
+        <div className="absolute bottom-6 left-0 right-0 z-20 hidden lg:block">
+          <div className="mx-auto max-w-5xl px-4">
+            <div className="grid grid-cols-4 gap-4 bg-slate-900/85 backdrop-blur-md rounded-2xl p-5 border border-white/10 shadow-2xl">
               <div className="text-center border-r border-white/10">
-                <p className="text-2xl font-bold text-nss-gold">1000+</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">Registered Volunteers</p>
+                <p className="text-xl font-bold text-nss-gold">100 Students</p>
+                <p className="text-[9px] uppercase tracking-widest text-slate-400">Official Strength</p>
               </div>
               <div className="text-center border-r border-white/10">
-                <p className="text-2xl font-bold text-nss-gold">100+</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">Activities Conducted</p>
+                <p className="text-xl font-bold text-nss-gold">Registered</p>
+                <p className="text-[9px] uppercase tracking-widest text-slate-400">Under RTMNU Nagpur</p>
               </div>
               <div className="text-center border-r border-white/10">
-                <p className="text-2xl font-bold text-nss-gold">50+</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">Residential Camps</p>
+                <p className="text-xl font-bold text-nss-gold">2 adopted</p>
+                <p className="text-[9px] uppercase tracking-widest text-slate-400">Villages (Lonara & Ghumthala)</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-nss-gold">10,000+</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">Hours of Service</p>
+                <p className="text-xl font-bold text-nss-gold">Regular & Special</p>
+                <p className="text-[9px] uppercase tracking-widest text-slate-400">NSS Camp Campaigns</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Animated Wave Separator */}
+        {/* Wave Separator */}
         <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-10">
-          <svg className="relative block w-full h-[60px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path 
-              d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,16.18,83.47,21.57,175.76,39,263.85,67.21,321.39,56.44Z" 
-              className="fill-background"
-            />
+          <svg className="relative block w-full h-[40px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,16.18,83.47,21.57,175.76,39,263.85,67.21,321.39,56.44Z" className="fill-background" />
           </svg>
         </div>
       </section>
 
-      {/* Mobile Stats grid */}
-      <section className="relative bg-background py-8 lg:hidden border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 grid grid-cols-2 gap-4">
-          <div className="bg-card rounded-xl p-4 border border-border text-center shadow-sm">
-            <p className="text-3xl font-extrabold text-nss-blue dark:text-blue-400">1000+</p>
-            <p className="text-xs text-muted-foreground mt-1">Volunteers</p>
+      {/* Mobile Stats */}
+      <section className="bg-background py-6 border-b border-border lg:hidden">
+        <div className="mx-auto max-w-7xl px-4 grid grid-cols-2 gap-3 text-center">
+          <div className="bg-card border border-border p-3.5 rounded-xl">
+            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">100 Students</p>
+            <p className="text-[9px] text-muted-foreground uppercase">Volunteer Strength</p>
           </div>
-          <div className="bg-card rounded-xl p-4 border border-border text-center shadow-sm">
-            <p className="text-3xl font-extrabold text-nss-blue dark:text-blue-400">100+</p>
-            <p className="text-xs text-muted-foreground mt-1">Activities</p>
+          <div className="bg-card border border-border p-3.5 rounded-xl">
+            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">RTMNU</p>
+            <p className="text-[9px] text-muted-foreground uppercase">NSS Registered Unit</p>
           </div>
-          <div className="bg-card rounded-xl p-4 border border-border text-center shadow-sm">
-            <p className="text-3xl font-extrabold text-nss-blue dark:text-blue-400">50+</p>
-            <p className="text-xs text-muted-foreground mt-1">Special Camps</p>
+          <div className="bg-card border border-border p-3.5 rounded-xl">
+            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">2 Villages</p>
+            <p className="text-[9px] text-muted-foreground uppercase">Lonara & Ghumthala</p>
           </div>
-          <div className="bg-card rounded-xl p-4 border border-border text-center shadow-sm">
-            <p className="text-3xl font-extrabold text-nss-blue dark:text-blue-400">10k+</p>
-            <p className="text-xs text-muted-foreground mt-1">Service Hours</p>
+          <div className="bg-card border border-border p-3.5 rounded-xl">
+            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">Annual Camp</p>
+            <p className="text-[9px] text-muted-foreground uppercase">Special NSS Camp</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Brand Statements / Motto Infographic */}
+      {/* 2. Vision & Mission Cards */}
       <section className="py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="text-xs uppercase tracking-widest font-extrabold text-nss-red">About National Service Scheme</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight">
-              Inspiring Youth Toward Selfless Service
-            </p>
-            <p className="text-sm text-muted-foreground">
-              The JIT NSS Unit offers student volunteers a vibrant platform to address community challenges, create social change, and build critical life competencies.
-            </p>
+            <h2 className="text-xs uppercase tracking-widest font-extrabold text-nss-red">Core Ideology</h2>
+            <p className="text-3xl font-extrabold text-foreground">Vision & Mission</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-            {/* Cards */}
-            <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between"
-            >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Vision */}
+            <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="h-12 w-12 rounded-xl bg-nss-blue/10 flex items-center justify-center text-nss-blue dark:text-blue-400">
-                  <HeartHandshake className="h-6 w-6" />
+                <div className="h-10 w-10 rounded-lg bg-nss-blue/10 flex items-center justify-center text-nss-blue dark:text-blue-400">
+                  <Eye className="h-5 w-5" />
                 </div>
-                <h3 className="text-lg font-bold text-foreground">Social Development</h3>
+                <h3 className="text-xl font-bold text-foreground">Our Vision</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Participating in cleanliness campaigns, tree sapling plantations, health care, and disaster relief work to construct a sustainable environment for all.
+                  To nurture socially responsible, compassionate, and dynamic youth who actively contribute to nation-building through community service.
                 </p>
               </div>
-              <Link href="/about-nss" className="text-xs font-semibold text-nss-blue dark:text-blue-400 flex items-center gap-1 mt-6 hover:underline">
-                NSS Ideology <ArrowRight className="h-3 w-3" />
-              </Link>
-            </motion.div>
+              <div className="h-1 bg-gradient-to-r from-nss-blue to-transparent rounded-full mt-6" />
+            </div>
 
-            <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between"
-            >
+            {/* Mission */}
+            <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="h-12 w-12 rounded-xl bg-nss-red/10 flex items-center justify-center text-nss-red">
-                  <Users className="h-6 w-6" />
+                <div className="h-10 w-10 rounded-lg bg-nss-red/10 flex items-center justify-center text-nss-red">
+                  <Target className="h-5 w-5" />
                 </div>
-                <h3 className="text-lg font-bold text-foreground">Leadership Development</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Formulating community surveys, team management, and coordinating large-scale camps designed to make students proactive leaders.
-                </p>
+                <h3 className="text-xl font-bold text-foreground">Our Mission</h3>
+                <ul className="space-y-2 text-xs text-muted-foreground list-disc pl-4 leading-relaxed">
+                  <li>Develop students&apos; personalities through community service.</li>
+                  <li>Promote volunteerism and responsible citizenship.</li>
+                  <li>Foster leadership, teamwork, and social commitment.</li>
+                  <li>Encourage environmental sustainability and rural development.</li>
+                </ul>
               </div>
-              <Link href="/about-jit" className="text-xs font-semibold text-nss-red flex items-center gap-1 mt-6 hover:underline">
-                JIT Mission <ArrowRight className="h-3 w-3" />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="h-12 w-12 rounded-xl bg-nss-gold/10 flex items-center justify-center text-nss-gold">
-                  <BookOpen className="h-6 w-6" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground">National Integration</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Collaborating across regions, visiting villages, organizing workshops, and celebrating national days to promote unity and diversity.
-                </p>
-              </div>
-              <Link href="/join-nss" className="text-xs font-semibold text-nss-gold flex items-center gap-1 mt-6 hover:underline">
-                Become a Volunteer <ArrowRight className="h-3 w-3" />
-              </Link>
-            </motion.div>
+              <div className="h-1 bg-gradient-to-r from-nss-red to-transparent rounded-full mt-6" />
+            </div>
           </div>
-
         </div>
       </section>
 
-      {/* 3. Live Notification / News & Announcements */}
+      {/* 3. Official Announcements Banner */}
       {featuredNews.length > 0 && (
         <section className="py-10 bg-slate-50 dark:bg-slate-900/40 border-y border-border">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row gap-8 items-start">
-              
-              <div className="lg:w-1/3 space-y-3">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-nss-red bg-nss-red/10 px-3 py-1 rounded-full">
-                  Announcements
-                </span>
-                <h3 className="text-2xl font-bold">News & Circulars</h3>
-                <p className="text-xs text-muted-foreground">
-                  Stay updated with the latest events, recruitment deadlines, and official announcements from the JIT Program Office.
-                </p>
-                <Link href="/news" className="inline-flex items-center gap-1.5 text-xs text-nss-blue dark:text-blue-400 font-semibold hover:underline pt-2">
-                  View All Bulletins <ChevronRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-8 items-start">
+            <div className="lg:w-1/3 space-y-3">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-nss-red bg-nss-red/10 px-3 py-1 rounded-full">
+                Verified Notifications
+              </span>
+              <h3 className="text-2xl font-bold">Official Announcements</h3>
+              <p className="text-xs text-muted-foreground">
+                Get circulars and notifications released by the Jhulelal Institute of Technology NSS Unit office.
+              </p>
+              <Link href="/news" className="inline-flex items-center gap-1.5 text-xs text-nss-blue dark:text-blue-400 font-semibold hover:underline pt-2">
+                View All Announcements <ArrowRight className="h-3 w-3 text-nss-red" />
+              </Link>
+            </div>
 
-              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-                {featuredNews.map((item) => (
-                  <div 
-                    key={item.id}
-                    className="bg-card border border-border p-5 rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between text-[10px] text-muted-foreground mb-3 font-semibold">
-                        <span>{new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
-                        <span className="bg-muted px-2 py-0.5 rounded text-primary">{item.category}</span>
-                      </div>
-                      <h4 className="font-bold text-sm text-foreground mb-2 leading-snug line-clamp-2">{item.title}</h4>
-                      <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">{item.content}</p>
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              {featuredNews.map((item) => (
+                <div key={item.id} className="bg-card border border-border p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center text-[9px] text-muted-foreground font-semibold">
+                      <span>{new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                      <span className="bg-muted px-2 py-0.5 rounded text-primary">{item.category}</span>
                     </div>
-                    <div className="pt-4 mt-2 border-t border-muted">
-                      <Link href="/news" className="text-xs font-bold text-nss-red hover:underline flex items-center gap-1">
-                        Read details <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
+                    <h4 className="font-bold text-sm text-foreground line-clamp-2 leading-snug">{item.title}</h4>
+                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">{item.content}</p>
                   </div>
-                ))}
-              </div>
-
+                  <div className="pt-4 mt-4 border-t border-muted">
+                    <Link href="/news" className="text-xs font-bold text-nss-red hover:underline flex items-center gap-1">
+                      Read Circular <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Active Statistics Counters Panel */}
-      <section className="py-16 bg-[#003A8C] text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900 via-nss-blue to-[#060b19] opacity-90 z-0" />
-        
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-2 mb-12">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-nss-gold">Our Social Impact</h3>
-            <p className="text-3xl font-extrabold sm:text-4xl">Service Hours & Environmental Actions</p>
+      {/* 4. Student Benefits */}
+      <section className="py-16 bg-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center space-y-2">
+            <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red">Incentives</span>
+            <h2 className="text-3xl font-extrabold">Student Volunteer Benefits</h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {statistics.map((stat) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {STUDENT_BENEFITS.map((benefit, i) => (
               <div 
-                key={stat.id} 
-                className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center backdrop-blur-sm"
+                key={benefit.id} 
+                className="bg-card border border-border rounded-xl p-4 flex flex-col justify-between hover:border-nss-blue transition-all"
               >
-                <div className="mx-auto h-10 w-10 bg-white/10 rounded-xl flex items-center justify-center mb-3">
-                  {stat.icon === "Users" && <Users className="h-5 w-5 text-nss-gold" />}
-                  {stat.icon === "CalendarRange" && <Calendar className="h-5 w-5 text-nss-gold" />}
-                  {stat.icon === "Tent" && <Tent className="h-5 w-5 text-nss-gold" />}
-                  {stat.icon === "Clock" && <Clock className="h-5 w-5 text-nss-gold" />}
-                  {stat.icon === "Trees" && <Award className="h-5 w-5 text-nss-gold" />}
-                  {stat.icon === "HeartHandshake" && <HeartHandshake className="h-5 w-5 text-nss-gold" />}
+                <div className="h-8 w-8 rounded-lg bg-nss-blue/10 flex items-center justify-center text-nss-blue dark:text-blue-400 mb-3">
+                  <Award className="h-4.5 w-4.5" />
                 </div>
-                <Counter value={stat.value} suffix={stat.suffix} />
-                <p className="text-[10px] text-slate-300 font-semibold uppercase tracking-wider mt-2 leading-tight">
-                  {stat.label}
+                <p className="text-xs text-muted-foreground leading-relaxed font-semibold">
+                  {benefit.text}
                 </p>
               </div>
             ))}
@@ -374,51 +264,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Activities Cards Section */}
+      {/* 5. Major Campaigns Tags Panel */}
+      <section className="py-12 bg-slate-900 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-nss-blue to-[#060b19] opacity-90 z-0" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center space-y-8">
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-nss-gold uppercase tracking-widest">Flagship Drives</span>
+            <h3 className="text-2xl font-extrabold sm:text-3xl">Official Major Campaigns</h3>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
+            {MAJOR_CAMPAIGNS.map((campaign, i) => (
+              <span 
+                key={i} 
+                className="bg-white/10 border border-white/10 rounded-full px-4 py-2 text-xs font-bold text-white tracking-wide"
+              >
+                {campaign}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Past Events (Only verified with images) */}
       <section className="py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
             <div className="space-y-2">
-              <span className="text-xs font-extrabold text-nss-red uppercase tracking-widest">NSS Endeavors</span>
-              <h2 className="text-3xl font-extrabold text-foreground">Featured Activities & Campaigns</h2>
+              <span className="text-xs font-extrabold text-nss-red uppercase tracking-widest">Visual Records</span>
+              <h2 className="text-3xl font-extrabold">Recent Campaigns</h2>
             </div>
             <Link 
-              href="/activities"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2 text-xs font-bold hover:bg-muted transition-colors"
+              href="/gallery" 
+              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2 text-xs font-bold hover:bg-muted"
             >
-              See All Activities
+              View Full Gallery
               <ArrowRight className="h-4 w-4 text-nss-red" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {latestEvents.map((evt) => (
-              <div 
-                key={evt.id}
-                className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm flex flex-col group"
-              >
-                <div className="relative h-64 overflow-hidden bg-slate-900">
+            {latestPastEvents.map((evt) => (
+              <div key={evt.id} className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm flex flex-col group">
+                <div className="relative h-60 bg-slate-950 overflow-hidden">
                   <img 
                     src={evt.imageUrl} 
-                    alt={evt.title}
+                    alt={evt.title} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute top-3 left-3 bg-nss-blue/95 text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">
+                  <span className="absolute top-3 left-3 bg-nss-blue text-white text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">
                     {evt.category}
-                  </div>
+                  </span>
                 </div>
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <h3 className="font-bold text-lg text-foreground group-hover:text-nss-blue leading-snug">
-                      {evt.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                      {evt.description}
-                    </p>
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-1">
+                    <h3 className="font-extrabold text-sm leading-snug group-hover:text-primary">{evt.title}</h3>
+                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">{evt.description}</p>
                   </div>
-                  
-                  <div className="pt-4 border-t border-muted flex items-center justify-between text-[11px] text-muted-foreground font-semibold">
+                  <div className="pt-3 border-t border-muted flex items-center justify-between text-[10px] text-muted-foreground font-semibold">
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-nss-red" />
                       {new Date(evt.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
@@ -432,92 +335,85 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* 6. Testimonial Carousels */}
-      {testimonials.length > 0 && (
-        <section className="py-16 bg-slate-50 dark:bg-slate-950 border-t border-border">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-2 mb-10">
-              <span className="text-xs uppercase font-extrabold text-nss-red tracking-widest">Feedback</span>
-              <h2 className="text-3xl font-extrabold">Voices of JIT NSS Community</h2>
-            </div>
+      {/* 7. Adopted Villages Interactive Section */}
+      <section className="py-16 bg-slate-50 dark:bg-slate-900/30 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center space-y-2">
+            <span className="text-xs uppercase font-extrabold text-nss-red">Village Adoption</span>
+            <h2 className="text-3xl font-extrabold">Adopted Villages Focus</h2>
+            <p className="text-xs text-muted-foreground max-w-md mx-auto">
+              NSS volunteers are actively deployed in adopt village communities to run rural education, literacy, hygiene, and cleanliness actions.
+            </p>
+          </div>
 
-            <div className="relative bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-lg min-h-[250px] flex flex-col justify-between overflow-hidden">
-              {/* Giant quote background decoration */}
-              <Quote className="absolute -top-4 -left-4 h-32 w-32 text-slate-100 dark:text-slate-900 pointer-events-none z-0" />
-              
-              <div className="relative z-10 flex flex-col items-center text-center space-y-6">
-                <div className="flex gap-1 text-nss-gold">
-                  {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-nss-gold text-nss-gold" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Lonara */}
+            <div className="bg-card border border-border p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
+              <div className="flex items-center gap-2">
+                <Tent className="h-5 w-5 text-nss-blue dark:text-blue-400" />
+                <h3 className="text-lg font-bold">Lonara adopted Village</h3>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Focused rural outreach camp center where JIT NSS volunteers execute community cleaning, school paintings, and environment check-ups.
+              </p>
+              <div className="pt-2 border-t border-muted space-y-2">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Key Rural Initiatives:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Rural Education", "Digital Literacy", "School Beautification", "Health & Hygiene", 
+                    "Tree Plantation", "Community Cleanliness", "Joy of Giving", "Environmental Conservation"
+                  ].map((init) => (
+                    <span key={init} className="bg-muted text-foreground text-[9px] font-bold px-2 py-0.5 rounded">
+                      {init}
+                    </span>
                   ))}
                 </div>
-                
-                <p className="text-sm sm:text-base text-foreground italic leading-relaxed max-w-3xl">
-                  &ldquo;{testimonials[activeTestimonial].quote}&rdquo;
-                </p>
-
-                <div className="flex items-center gap-4 pt-4 border-t border-muted w-full justify-center">
-                  <img 
-                    src={testimonials[activeTestimonial].avatar} 
-                    alt={testimonials[activeTestimonial].name}
-                    className="h-12 w-12 rounded-full border border-nss-blue bg-muted object-cover"
-                  />
-                  <div className="text-left">
-                    <h4 className="font-bold text-sm text-foreground leading-none">
-                      {testimonials[activeTestimonial].name}
-                    </h4>
-                    <span className="text-[10px] text-muted-foreground font-semibold uppercase mt-1 block">
-                      {testimonials[activeTestimonial].role}
-                    </span>
-                  </div>
-                </div>
               </div>
+            </div>
 
-              {/* Slider dots indicators */}
-              <div className="flex justify-center gap-2 mt-6 relative z-10">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveTestimonial(i)}
-                    className={`h-2.5 w-2.5 rounded-full transition-all ${
-                      activeTestimonial === i ? "bg-nss-blue w-6" : "bg-slate-350"
-                    }`}
-                    aria-label={`Slide testimonial ${i + 1}`}
-                  />
-                ))}
+            {/* Ghumthala */}
+            <div className="bg-card border border-border p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
+              <div className="flex items-center gap-2">
+                <Tent className="h-5 w-5 text-nss-blue dark:text-blue-400" />
+                <h3 className="text-lg font-bold">Ghumthala (Gumtala) adopted Village</h3>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Coordinated rural surveys and community assemblies addressing digital transactions awareness and hygiene drives.
+              </p>
+              <div className="pt-2 border-t border-muted space-y-2">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Key Rural Initiatives:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Rural Education", "Digital Literacy", "School Beautification", "Health & Hygiene", 
+                    "Tree Plantation", "Community Cleanliness", "Joy of Giving", "Environmental Conservation"
+                  ].map((init) => (
+                    <span key={init} className="bg-muted text-foreground text-[9px] font-bold px-2 py-0.5 rounded">
+                      {init}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* 7. Call To Action Footer Banner */}
+      {/* 8. Join Call Banner */}
       <section className="bg-gradient-to-r from-nss-blue to-[#0b132b] py-16 text-white text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center opacity-10" style={{ backgroundImage: `url('${heroBanners[0]}')` }} />
-        
-        <div className="relative z-10 mx-auto max-w-4xl px-4 space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-none">
-            Ready to Make a Real Impact?
-          </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Become a part of the JIT National Service Scheme Unit. Learn life values, build cooperative partnerships, and lead key campaigns in our adopted communities.
+        <div className="relative z-10 mx-auto max-w-3xl px-4 space-y-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold leading-none">Become an NSS Volunteer</h2>
+          <p className="text-slate-350 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
+            Participate in nation building and rural service. Inductions are open annually. Get ready to earn incentive marks and build core leadership traits.
           </p>
-          <div className="pt-4 flex flex-wrap justify-center gap-4">
+          <div className="pt-2">
             <Link
               href="/join-nss"
-              className="rounded-full bg-nss-red px-8 py-3.5 text-sm font-bold text-white shadow-xl hover:bg-red-700 transition-transform hover:scale-105 active:scale-95"
+              className="rounded-full bg-nss-red px-8 py-3.5 text-xs font-bold text-white shadow-xl hover:bg-red-700"
             >
-              Apply Online Registration
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-full bg-white/10 border border-white/20 px-8 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition-all"
-            >
-              Get Office Address
+              Enroll Online Application
             </Link>
           </div>
         </div>

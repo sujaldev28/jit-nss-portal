@@ -1,153 +1,137 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Linkedin, Instagram, Users, ShieldAlert, GraduationCap, ChevronRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Mail, Users, Lock } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 
 export default function TeamPage() {
-  const { team } = useNssData();
-  const [activeTab, setActiveTab] = useState<string>("All");
+  const { leadership } = useNssData();
+  const [countdown, setCountdown] = useState({ days: 30, hours: 12, minutes: 45, seconds: 0 });
 
-  const categories = ["All", "Faculty Officers", "Student Coordinators", "Committee Heads", "Volunteer Leaders"];
-
-  // Filter team members based on position definitions
-  const filteredTeam = team.filter(member => {
-    if (activeTab === "All") return true;
-    if (activeTab === "Faculty Officers") {
-      return member.position === "Programme Officer" || member.position === "Assistant Programme Officer";
-    }
-    if (activeTab === "Student Coordinators") {
-      return member.position === "Student Coordinator" || member.position === "Core Member";
-    }
-    if (activeTab === "Committee Heads") {
-      return member.position === "Committee Head";
-    }
-    if (activeTab === "Volunteer Leaders") {
-      return member.position === "Volunteer Leader";
-    }
-    return true;
-  });
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
+        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
+        if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
+        if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
+        clearInterval(timer);
+        return prev;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="py-12 bg-background min-h-screen">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <span className="text-xs uppercase font-extrabold tracking-widest text-nss-blue bg-nss-blue/10 px-4 py-1.5 rounded-full dark:text-blue-400">
-            NSS Leadership
+            NSS Administration
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
+          <h1 className="text-4xl font-extrabold text-foreground">
             Our Program Team
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground">
-            Meet the faculty advisers and student coordinators directing community development, health campus assemblies, and rural outreach at JIT Nagpur.
+          <p className="text-sm text-muted-foreground">
+            Faculty officers advising, managing, and guiding the JIT NSS student unit campaigns.
           </p>
         </div>
 
-        {/* Categories Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 border-y border-border py-4">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
-                activeTab === cat 
-                  ? "bg-nss-blue text-white shadow-sm" 
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
-              }`}
+        {/* Faculty Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {leadership.map((member) => (
+            <div 
+              key={member.id}
+              className="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group relative overflow-hidden text-center"
             >
-              {cat}
-            </button>
-          ))}
-        </div>
+              <div className="space-y-4">
+                <div className="h-20 w-20 bg-slate-100 dark:bg-slate-800 rounded-full border border-border overflow-hidden mx-auto flex items-center justify-center">
+                  {member.photo ? (
+                    <img 
+                      src={member.photo} 
+                      alt={member.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Users className="h-8 w-8 text-slate-400" />
+                  )}
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-base text-foreground leading-tight">{member.name}</h3>
+                  <p className="text-[10px] text-nss-red font-bold uppercase mt-1.5 tracking-wider">{member.position}</p>
+                </div>
 
-        {/* Team Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredTeam.map((member) => (
-              <motion.div
-                layout
-                key={member.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow group relative overflow-hidden"
-              >
-                {/* Visual profile detail */}
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="h-16 w-16 bg-slate-100 dark:bg-slate-800 rounded-full border border-border overflow-hidden flex-shrink-0">
-                      <img 
-                        src={member.photo} 
-                        alt={member.name}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-base text-foreground leading-tight">{member.name}</h3>
-                      <p className="text-[10px] text-nss-red font-bold uppercase mt-1 tracking-wider">{member.position}</p>
-                      
-                      <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-semibold mt-0.5">
-                        <GraduationCap className="h-3 w-3 flex-shrink-0" />
-                        <span className="truncate">{member.department} {member.year ? `(${member.year})` : ""}</span>
-                      </div>
-                    </div>
-                  </div>
-
+                {member.bio && (
                   <p className="text-xs text-muted-foreground leading-relaxed italic pt-2">
                     &ldquo;{member.bio}&rdquo;
                   </p>
-                </div>
+                )}
+              </div>
 
-                {/* Social links */}
-                <div className="flex items-center gap-3 pt-4 border-t border-muted mt-6">
-                  {member.socials.email && (
-                    <a
-                      href={`mailto:${member.socials.email}`}
-                      className="rounded-full bg-muted p-2 text-foreground/70 hover:bg-nss-red hover:text-white transition-colors"
-                      title="Send Email"
-                    >
-                      <Mail className="h-4 w-4" />
-                    </a>
-                  )}
-                  {member.socials.linkedin && (
-                    <a
-                      href={member.socials.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full bg-muted p-2 text-foreground/70 hover:bg-nss-blue hover:text-white transition-colors"
-                      title="LinkedIn Profile"
-                    >
-                      <Linkedin className="h-4 w-4" />
-                    </a>
-                  )}
-                  {member.socials.instagram && (
-                    <a
-                      href={member.socials.instagram}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full bg-muted p-2 text-foreground/70 hover:bg-pink-600 hover:text-white transition-colors"
-                      title="Instagram Profile"
-                    >
-                      <Instagram className="h-4 w-4" />
-                    </a>
-                  )}
+              {member.email && (
+                <div className="pt-4 border-t border-muted mt-6 flex justify-center">
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="text-[10px] text-nss-blue dark:text-blue-400 font-bold hover:underline inline-flex items-center gap-1"
+                    title="Send Email"
+                  >
+                    <Mail className="h-3 w-3" /> {member.email}
+                  </a>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              )}
+            </div>
+          ))}
         </div>
 
-        {/* Empty state */}
-        {filteredTeam.length === 0 && (
-          <div className="text-center py-16 bg-muted/30 border border-dashed border-border rounded-2xl space-y-3">
-            <Users className="h-10 w-10 text-muted-foreground mx-auto" />
-            <h3 className="font-bold text-sm">No Team Members Listed</h3>
-            <p className="text-xs text-muted-foreground">There are currently no personnel registered in this category.</p>
+        {/* Exclusive premium Committee Reveal Coming Soon */}
+        <div className="border border-border/80 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden bg-slate-900 text-white min-h-[380px] flex flex-col justify-between">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-950 via-slate-900 to-slate-950 opacity-95 z-0" />
+          
+          <div className="relative z-10 text-center space-y-4 max-w-xl mx-auto">
+            <span className="inline-flex items-center gap-1 bg-nss-gold text-slate-950 text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full animate-pulse">
+              <Lock className="h-3.5 w-3.5" />
+              Exclusive Announcement
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase leading-none text-outline-white">
+              Student Committee 2026–27
+            </h2>
+            <p className="text-xs text-slate-400 leading-relaxed font-semibold">
+              Official unveil and digital inauguration of the student executive body. Future structure is pre-configured and will deploy instantly upon official board confirmation.
+            </p>
           </div>
-        )}
+
+          {/* Blurred silhouettes block */}
+          <div className="relative z-10 grid grid-cols-4 gap-3 max-w-md mx-auto py-6">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="flex flex-col items-center space-y-2 opacity-30 blur-[2px] transition-all hover:opacity-50 hover:blur-[0.5px]">
+                <div className="h-10 w-10 rounded-full bg-slate-700 flex items-center justify-center text-slate-500">
+                  <Users className="h-5 w-5" />
+                </div>
+                <div className="h-2 w-12 bg-slate-700 rounded" />
+              </div>
+            ))}
+          </div>
+
+          {/* Reveal Countdown placeholder */}
+          <div className="relative z-10 flex flex-col items-center gap-2">
+            <span className="text-[9px] font-bold text-nss-gold uppercase tracking-widest">Inauguration Reveal Countdown</span>
+            <div className="flex gap-2 text-center justify-center">
+              {[
+                { label: "Days", val: countdown.days },
+                { label: "Hrs", val: countdown.hours },
+                { label: "Mins", val: countdown.minutes },
+                { label: "Secs", val: countdown.seconds }
+              ].map((unit) => (
+                <div key={unit.label} className="bg-white/5 rounded-xl p-2 min-w-[55px] border border-white/10">
+                  <p className="text-lg font-extrabold text-white">{String(unit.val).padStart(2, "0")}</p>
+                  <p className="text-[8px] uppercase font-semibold text-slate-500 mt-0.5">{unit.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
       </div>
     </div>

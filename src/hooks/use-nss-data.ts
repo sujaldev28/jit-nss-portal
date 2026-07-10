@@ -3,71 +3,64 @@
 import { useState, useEffect } from "react";
 import {
   getStatistics,
-  setStatistics,
-  getTestimonials,
-  setTestimonials,
+  getActivities,
+  getCampTimeline,
+  getAdoptedVillages,
+  getLeadership,
+  getPastEvents,
+  getUpcomingObservances,
   getDownloads,
-  setDownloads,
-  getCampReports,
-  setCampReports,
-  getNews,
-  setNews,
-  getAchievements,
-  setAchievements,
-  getGallery,
-  setGallery,
-  getTeam,
-  setTeam,
-  getEvents,
-  setEvents,
   getCertificates,
-  setCertificates,
+  getNews,
   getJoinRequests,
-  setJoinRequests,
+  setPastEvents,
+  setNews,
+  setLeadership,
+  setCertificates,
   addJoinRequest as storageAddJoinRequest,
   updateJoinRequestStatus as storageUpdateJoinRequestStatus,
   initializeStorage
 } from "@/lib/data/storage";
 import {
   Statistic,
-  Testimonial,
+  Activity,
+  CampTimelineItem,
+  AdoptedVillage,
   DownloadItem,
-  CampReport,
-  NewsItem,
-  Achievement,
-  GalleryItem,
-  TeamMember,
-  NSSEvent,
+  FacultyLeader,
+  PastEvent,
+  UpcomingObservance,
   Certificate,
-  JoinRequest
+  JoinRequest,
+  NewsItem
 } from "@/lib/data/db";
 
 export default function useNssData() {
   const [loading, setLoading] = useState(true);
   const [statistics, setStatsState] = useState<Statistic[]>([]);
-  const [testimonials, setTestimonialsState] = useState<Testimonial[]>([]);
+  const [activities, setActivitiesState] = useState<Activity[]>([]);
+  const [campTimeline, setCampTimelineState] = useState<CampTimelineItem[]>([]);
+  const [adoptedVillages, setAdoptedVillagesState] = useState<AdoptedVillage[]>([]);
+  const [leadership, setLeadershipState] = useState<FacultyLeader[]>([]);
+  const [pastEvents, setPastEventsState] = useState<PastEvent[]>([]);
+  const [upcomingObservances, setUpcomingObservancesState] = useState<UpcomingObservance[]>([]);
   const [downloads, setDownloadsState] = useState<DownloadItem[]>([]);
-  const [campReports, setCampReportsState] = useState<CampReport[]>([]);
-  const [news, setNewsState] = useState<NewsItem[]>([]);
-  const [achievements, setAchievementsState] = useState<Achievement[]>([]);
-  const [gallery, setGalleryState] = useState<GalleryItem[]>([]);
-  const [team, setTeamState] = useState<TeamMember[]>([]);
-  const [events, setEventsState] = useState<NSSEvent[]>([]);
   const [certificates, setCertificatesState] = useState<Certificate[]>([]);
+  const [news, setNewsState] = useState<NewsItem[]>([]);
   const [joinRequests, setJoinRequestsState] = useState<JoinRequest[]>([]);
 
   const refreshData = () => {
     initializeStorage();
     setStatsState(getStatistics());
-    setTestimonialsState(getTestimonials());
+    setActivitiesState(getActivities());
+    setCampTimelineState(getCampTimeline());
+    setAdoptedVillagesState(getAdoptedVillages());
+    setLeadershipState(getLeadership());
+    setPastEventsState(getPastEvents());
+    setUpcomingObservancesState(getUpcomingObservances());
     setDownloadsState(getDownloads());
-    setCampReportsState(getCampReports());
-    setNewsState(getNews());
-    setAchievementsState(getAchievements());
-    setGalleryState(getGallery());
-    setTeamState(getTeam());
-    setEventsState(getEvents());
     setCertificatesState(getCertificates());
+    setNewsState(getNews());
     setJoinRequestsState(getJoinRequests());
   };
 
@@ -75,8 +68,7 @@ export default function useNssData() {
     refreshData();
     setLoading(false);
 
-    // Listen to storage event to sync tabs/windows
-    const handleStorageChange = (e: StorageEvent) => {
+    const handleStorageChange = () => {
       refreshData();
     };
 
@@ -85,9 +77,9 @@ export default function useNssData() {
   }, []);
 
   // Update methods
-  const updateEvents = (newEvents: NSSEvent[]) => {
-    setEvents(newEvents);
-    setEventsState(newEvents);
+  const updatePastEvents = (newEvents: PastEvent[]) => {
+    setPastEvents(newEvents);
+    setPastEventsState(newEvents);
   };
 
   const updateNews = (newNews: NewsItem[]) => {
@@ -95,14 +87,9 @@ export default function useNssData() {
     setNewsState(newNews);
   };
 
-  const updateTeam = (newTeam: TeamMember[]) => {
-    setTeam(newTeam);
-    setTeamState(newTeam);
-  };
-
-  const updateGallery = (newGallery: GalleryItem[]) => {
-    setGallery(newGallery);
-    setGalleryState(newGallery);
+  const updateLeadership = (newLeaders: FacultyLeader[]) => {
+    setLeadership(newLeaders);
+    setLeadershipState(newLeaders);
   };
 
   const updateCertificates = (newCerts: Certificate[]) => {
@@ -123,21 +110,20 @@ export default function useNssData() {
   return {
     loading,
     statistics,
-    testimonials,
+    activities,
+    campTimeline,
+    adoptedVillages,
+    leadership,
+    pastEvents,
+    upcomingObservances,
     downloads,
-    campReports,
-    news,
-    achievements,
-    gallery,
-    team,
-    events,
     certificates,
+    news,
     joinRequests,
     refreshData,
-    updateEvents,
+    updatePastEvents,
     updateNews,
-    updateTeam,
-    updateGallery,
+    updateLeadership,
     updateCertificates,
     submitJoinRequest,
     approveOrRejectRequest

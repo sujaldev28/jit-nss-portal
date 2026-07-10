@@ -8,19 +8,18 @@ import {
   MapPin, Bell, Image as ImageIcon, Sparkles, FileText, CheckCircle2 
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
-import { NSSEvent, NewsItem, TeamMember, Certificate } from "@/lib/data/db";
+import { PastEvent, NewsItem, FacultyLeader, Certificate } from "@/lib/data/db";
 
 export default function AdminDashboardPage() {
   const {
     loading,
-    events,
+    pastEvents: events,
     news,
-    team,
+    leadership: team,
     certificates,
     joinRequests,
-    updateEvents,
+    updatePastEvents: updateEvents,
     updateNews,
-    updateTeam,
     updateCertificates,
     approveOrRejectRequest
   } = useNssData();
@@ -38,7 +37,7 @@ export default function AdminDashboardPage() {
   const [newEvent, setNewEvent] = useState<{
     title: string;
     description: string;
-    category: NSSEvent["category"];
+    category: PastEvent["category"];
     date: string;
     time: string;
     location: string;
@@ -97,7 +96,7 @@ export default function AdminDashboardPage() {
     e.preventDefault();
     if (!newEvent.title || !newEvent.date) return;
 
-    const added: NSSEvent = {
+    const added: PastEvent = {
       id: `evt-${Date.now()}`,
       title: newEvent.title,
       description: newEvent.description,
@@ -428,7 +427,7 @@ export default function AdminDashboardPage() {
                         <label className="font-bold text-muted-foreground uppercase">Category</label>
                         <select
                           value={newEvent.category}
-                          onChange={(e) => setNewEvent({ ...newEvent, category: e.target.value as NSSEvent["category"] })}
+                          onChange={(e) => setNewEvent({ ...newEvent, category: e.target.value as PastEvent["category"] })}
                           className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
                         >
                           <option>Blood Donation</option>

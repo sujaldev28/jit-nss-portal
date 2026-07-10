@@ -143,7 +143,7 @@ export default function CertificateVerificationPage() {
                         {/* Signature 1 */}
                         <div className="text-center space-y-1 text-[9px] text-muted-foreground">
                           <div className="h-10 flex items-end justify-center">
-                            <span className="font-serif italic text-foreground opacity-75 print:text-black">Dr. Manoj Pande</span>
+                            <span className="font-serif italic text-foreground opacity-75 print:text-black">Prof. Rani Rewatkar</span>
                           </div>
                           <p className="border-t border-slate-300 pt-1 font-bold">Programme Officer</p>
                         </div>

@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { Award, UserCheck, Heart, Sparkles, Trophy, Star, ShieldCheck } from "lucide-react";
-import useNssData from "@/hooks/use-nss-data";
+import { Award, UserCheck, ShieldCheck, Trophy, Sparkles, Star } from "lucide-react";
+import { STUDENT_BENEFITS } from "@/lib/data/db";
 
 export default function AchievementsPage() {
-  const { achievements } = useNssData();
+  // RTMNU specific incentive markings
+  const incentiveMarks = STUDENT_BENEFITS.filter(b => b.text.includes("incentive marks"));
+  const skillsBenefits = STUDENT_BENEFITS.filter(b => !b.text.includes("incentive marks"));
 
   return (
     <div className="py-12 bg-background min-h-screen">
@@ -17,11 +18,11 @@ export default function AchievementsPage() {
           <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
             Unit Honors
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
-            Awards & Recognitions
+          <h1 className="text-4xl font-extrabold text-foreground">
+            Recognitions & Incentives
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-            Celebrated achievements of the JIT NSS Unit, recognizing outstanding volunteers, blood camp accomplishments, and community development merits.
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            Review official Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) incentives and institutional merits of the JIT NSS Unit.
           </p>
         </div>
 
@@ -31,63 +32,69 @@ export default function AchievementsPage() {
           
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
             <Trophy className="h-8 w-8 text-nss-gold mx-auto" />
-            <h3 className="text-3xl font-extrabold text-white">05+</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">University Awards</p>
+            <h3 className="text-2xl font-extrabold text-white">Registered</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Under RTMNU Nagpur</p>
           </div>
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
             <UserCheck className="h-8 w-8 text-nss-gold mx-auto" />
-            <h3 className="text-3xl font-extrabold text-white">12+</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Best Volunteers</p>
+            <h3 className="text-2xl font-extrabold text-white">100 Students</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Official Volunteer Strength</p>
           </div>
           <div className="relative z-10 text-center space-y-2">
             <ShieldCheck className="h-8 w-8 text-nss-gold mx-auto" />
-            <h3 className="text-3xl font-extrabold text-white">100%</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Govt Compliant</p>
+            <h3 className="text-2xl font-extrabold text-white">Autonomous</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Jhulelal Institute of Technology</p>
           </div>
         </div>
 
-        {/* Timeline Layout */}
-        <div className="space-y-8">
+        {/* Incentive Marks Section */}
+        <div className="space-y-6">
           <div className="text-center space-y-2">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-nss-blue dark:text-blue-400">Timeline</h2>
-            <p className="text-2xl sm:text-3xl font-extrabold">Chronological Honors</p>
+            <span className="text-xs font-bold uppercase tracking-widest text-nss-red">Incentives</span>
+            <h2 className="text-2xl font-extrabold text-foreground">University Incentive Marks</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {achievements.map((item, index) => (
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                key={item.id}
-                className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {incentiveMarks.map((m, i) => (
+              <div 
+                key={m.id}
+                className="bg-card border-2 border-nss-blue/20 rounded-2xl p-6 shadow-sm hover:border-nss-blue transition-colors flex flex-col justify-between"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-extrabold tracking-widest text-nss-gold bg-nss-gold/10 px-3 py-1 rounded-full">
-                      Year {item.year}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold">{item.category} Category</span>
+                <div className="space-y-3">
+                  <div className="h-10 w-10 rounded-xl bg-nss-blue/10 flex items-center justify-center text-nss-blue dark:text-blue-400">
+                    <Award className="h-5 w-5" />
                   </div>
-
-                  <div className="space-y-2">
-                    <h3 className="font-extrabold text-base text-foreground leading-tight flex items-start gap-2">
-                      <Award className="h-5 w-5 text-nss-red flex-shrink-0 mt-0.5" />
-                      {item.title}
-                    </h3>
-                    <p className="text-[11px] text-nss-blue dark:text-blue-400 font-bold uppercase">Awardee: {item.awardee}</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+                  <h3 className="font-extrabold text-base text-foreground leading-snug">
+                    {i === 0 ? "Regular Participation Marks" : "National Level Marks"}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {m.text}
+                  </p>
                 </div>
+                
+                <span className="text-[10px] font-bold text-nss-red uppercase tracking-widest block mt-6">
+                  Endorsed by RTMNU Nagpur
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-                <div className="pt-4 border-t border-muted mt-6 flex items-center gap-1 text-[10px] text-muted-foreground font-semibold">
-                  <Sparkles className="h-4 w-4 text-nss-gold flex-shrink-0" />
-                  RTM Nagpur University official award list
-                </div>
-              </motion.div>
+        {/* Other Benefits */}
+        <div className="space-y-6">
+          <div className="text-center space-y-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-nss-blue dark:text-blue-400">Self-Growth</span>
+            <h2 className="text-2xl font-extrabold text-foreground">Volunteer Skill Merit</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {skillsBenefits.map((item) => (
+              <div key={item.id} className="bg-card border border-border rounded-xl p-4 flex gap-3 items-start">
+                <Star className="h-4.5 w-4.5 text-nss-gold flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-muted-foreground leading-relaxed font-semibold">
+                  {item.text}
+                </p>
+              </div>
             ))}
           </div>
         </div>

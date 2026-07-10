@@ -1,4 +1,4 @@
-// Central CMS Data Store for JIT NSS Unit
+// Official Central Data Store for JIT NSS Unit
 
 export interface Statistic {
   id: string;
@@ -8,40 +8,81 @@ export interface Statistic {
   icon: string;
 }
 
-export interface Testimonial {
+export interface Benefit {
+  id: string;
+  text: string;
+}
+
+export interface Activity {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  imageUrl: string;
+}
+
+export interface CampTimelineItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface AdoptedVillage {
   id: string;
   name: string;
-  role: string;
-  quote: string;
-  rating: number;
-  avatar: string;
+  initiatives: string[];
 }
 
 export interface DownloadItem {
   id: string;
   title: string;
-  category: "Forms" | "Manuals" | "Reports" | "Guidelines" | "Posters";
+  category: "Forms" | "Manuals" | "Reports" | "Certificates" | "Notices";
   fileSize: string;
   fileType: string;
   url: string;
 }
 
-export interface CampReport {
+export interface FacultyLeader {
+  id: string;
+  name: string;
+  position: string;
+  email?: string;
+  bio?: string;
+  photo?: string;
+}
+
+export interface PastEvent {
   id: string;
   title: string;
-  type: "Annual Camp" | "Special Camp" | "Village Adoption";
-  village: string;
+  category: string;
+  description: string;
+  date: string;
+  location: string;
+  imageUrl: string;
+  time?: string;
+  participants?: number;
+  hoursServed?: number;
+  isUpcoming?: boolean;
+  status?: string;
+}
+
+export interface UpcomingObservance {
+  id: string;
+  title: string;
+  date: string; // e.g. "June 21" (annual calendar format)
+  description: string;
+}
+
+export interface Certificate {
+  id: string;
+  studentName: string;
+  department: string;
   year: string;
-  dates: string;
-  volunteersCount: number;
-  beneficiariesCount: number;
-  highlights: string[];
-  pdfUrl: string;
-  stats: {
-    treesPlanted?: number;
-    healthCampAttendees?: number;
-    cleaningAreas?: number;
-  };
+  event: string;
+  hoursServed: number;
+  issueDate: string;
+  qrCodeValue?: string;
+  status?: string;
 }
 
 export interface NewsItem {
@@ -52,67 +93,6 @@ export interface NewsItem {
   category: "Circular" | "Announcement" | "Camp" | "Recruitment";
   isFeatured?: boolean;
   fileUrl?: string;
-}
-
-export interface Achievement {
-  id: string;
-  title: string;
-  year: string;
-  awardee: string;
-  category: "Individual" | "Unit" | "University" | "Special";
-  description: string;
-  icon: string;
-}
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: "Photos" | "Camps" | "Events" | "Awards";
-  imageUrl: string;
-  date: string;
-  location: string;
-}
-
-export interface TeamMember {
-  id: string;
-  name: string;
-  position: "Programme Officer" | "Assistant Programme Officer" | "Student Coordinator" | "Core Member" | "Committee Head" | "Volunteer Leader";
-  department: string;
-  year?: string;
-  photo: string;
-  bio: string;
-  socials: {
-    linkedin?: string;
-    email?: string;
-    instagram?: string;
-  };
-}
-
-export interface NSSEvent {
-  id: string;
-  title: string;
-  description: string;
-  category: "Blood Donation" | "Tree Plantation" | "Cleanliness Drive" | "Health Awareness" | "Village Adoption" | "Women Empowerment" | "National Celebration" | "Disaster Relief";
-  date: string;
-  time: string;
-  location: string;
-  participants: number;
-  hoursServed: number;
-  imageUrl: string; // instagram post size images (1080x1350 or 4:5 ratio) where possible
-  isUpcoming: boolean;
-  status: "Completed" | "Scheduled" | "Ongoing";
-}
-
-export interface Certificate {
-  id: string; // Certificate ID like JITNSS-2026-XXXX
-  studentName: string;
-  department: string;
-  year: string;
-  event: string;
-  hoursServed: number;
-  issueDate: string;
-  qrCodeValue: string;
-  status: "Valid" | "Revoked" | "Expired";
 }
 
 export interface JoinRequest {
@@ -131,382 +111,372 @@ export interface JoinRequest {
   status: "Pending" | "Approved" | "Rejected";
 }
 
-export const DEFAULT_STATISTICS: Statistic[] = [
-  { id: "stat-1", label: "Active Volunteers", value: 1000, suffix: "+", icon: "Users" },
-  { id: "stat-2", label: "Activities Conducted", value: 100, suffix: "+", icon: "CalendarRange" },
-  { id: "stat-3", label: "Camps Organized", value: 50, suffix: "+", icon: "Tent" },
-  { id: "stat-4", label: "Service Hours", value: 10000, suffix: "+", icon: "Clock" },
-  { id: "stat-5", label: "Trees Planted", value: 2500, suffix: "+", icon: "Trees" },
-  { id: "stat-6", label: "Blood Units Donated", value: 450, suffix: "+", icon: "HeartHandshake" },
+// 1. Official Statistics
+export const OFFICIAL_STATISTICS: Statistic[] = [
+  { id: "stat-1", label: "Official Volunteer Strength", value: 100, suffix: " Students", icon: "Users" },
+  { id: "stat-2", label: "NSS Unit Status", value: 1, suffix: " Unit (RTMNU Registered)", icon: "ShieldCheck" },
+  { id: "stat-3", label: "Adopted Villages", value: 2, suffix: " Villages", icon: "Tent" },
+  { id: "stat-4", label: "Special Camp", value: 1, suffix: " Annual Camp", icon: "Tent" },
 ];
 
-export const DEFAULT_TESTIMONIALS: Testimonial[] = [
+// 2. Student Benefits
+export const STUDENT_BENEFITS: Benefit[] = [
+  { id: "ben-1", text: "10 RTMNU incentive marks for regular NSS participation." },
+  { id: "ben-2", text: "25 RTMNU incentive marks for National Level participation." },
+  { id: "ben-3", text: "Leadership development opportunities." },
+  { id: "ben-4", text: "Personality development." },
+  { id: "ben-5", text: "Event management experience." },
+  { id: "ben-6", text: "Teamwork and communication skills." },
+  { id: "ben-7", text: "Rural exposure and community engagement." },
+  { id: "ben-8", text: "Participation certificates." },
+  { id: "ben-9", text: "Opportunities to attend State Level NSS Camps." },
+  { id: "ben-10", text: "Opportunities to attend National Level NSS Camps." },
+];
+
+// 3. Official 15 Activities
+export const OFFICIAL_ACTIVITIES: Activity[] = [
+  { id: "act-1", title: "Swachh Bharat Abhiyan", category: "Cleanliness", description: "Voluntary cleanliness drives inside JIT campus and in surrounding rural localities to spread general hygiene awareness.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM (1).jpeg" },
+  { id: "act-2", title: "Tree Plantation Drives", category: "Environment", description: "Sapling plantations in campus zones and adopted villages to enrich biodiversity and fight deforestation.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM.jpeg" },
+  { id: "act-3", title: "Blood Donation Camps", category: "Health", description: "Regular donor camps organized in association with blood banks to support blood banks and save lives.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM.jpeg" },
+  { id: "act-4", title: "Health Check-up Camps", category: "Health", description: "Free health screening camps addressing general health diagnostics in rural adopted communities.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM (1).jpeg" },
+  { id: "act-5", title: "Campus Cleanliness Drives", category: "Cleanliness", description: "Internal college campus cleanups coordinated regularly to maintain a hygienic learning environment.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg" },
+  { id: "act-6", title: "Environmental Awareness Campaigns", category: "Environment", description: "Door-to-door counseling in rural communities regarding composting and eliminating single-use plastics.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg" },
+  { id: "act-7", title: "Traffic Awareness Programmes", category: "Awareness", description: "Seminars and street drives highlighting basic safety guidelines, license compliance, and road traffic laws.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM.jpeg" },
+  { id: "act-8", title: "Yoga Day Celebrations", category: "Health", description: "Active assemblies observing International Day of Yoga to cultivate physical and mental wellness in students.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.11 PM.jpeg" },
+  { id: "act-9", title: "Road Safety Awareness", category: "Awareness", description: "Rallies organized with placards to sensitize commuters to wear helmets and follow lane discipline.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg" },
+  { id: "act-10", title: "Digital Literacy Drives", category: "Education", description: "Training sessions to introduce cashless payments, bank account safety, and essential online tools to villagers.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.04 PM.jpeg" },
+  { id: "act-11", title: "Rural Education", category: "Education", description: "Student-led primary schooling workshops and dynamic study groups organized in rural public schools.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM (1).jpeg" },
+  { id: "act-12", title: "Women Empowerment Initiatives", category: "Social Welfare", description: "Dedicated lectures and assemblies emphasizing self-help bank groups, rural health, and skill training.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg" },
+  { id: "act-13", title: "Social Awareness Campaigns", category: "Awareness", description: "Advocacy programs addressing social issues, constitutional principles, and community integration.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (1).jpeg" },
+  { id: "act-14", title: "Annadan (Food Distribution)", category: "Social Welfare", description: "Organized distribution of cooked meals to marginalized groups and rural families during camp campaigns.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM.jpeg" },
+  { id: "act-15", title: "Joy of Giving Activities", category: "Social Welfare", description: "Voluntary donations of books, stationery, and warm clothes to support local municipal school students.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM (1).jpeg" }
+];
+
+// 4. Special NSS Camp Timeline Items
+export const CAMP_TIMELINE_ITEMS: CampTimelineItem[] = [
+  { id: "ct-1", title: "Village Adoption", description: "Inducting Lonara and Ghumthala as adopted villages to coordinate structured improvements." },
+  { id: "ct-2", title: "Rural Development", description: "Working on public infrastructure like wall-painting, school repairs, and clean spaces." },
+  { id: "ct-3", title: "Community Health", description: "Facilitating basic check-up arrays, medicines distribution, and medical professional support." },
+  { id: "ct-4", title: "Hygiene Awareness", description: "Counseling local communities on waste dumping, washroom setups, and sanitation." },
+  { id: "ct-5", title: "Environmental Conservation", description: "Sapling plantations, compost creation, and plastics elimination campaigns." },
+  { id: "ct-6", title: "Digital Literacy", description: "Introducing digital transactions, smartphone utilities, and safe net bank operations." },
+  { id: "ct-7", title: "Youth Empowerment", description: "Engaging rural youth in leadership, sports activities, and civic values debates." },
+  { id: "ct-8", title: "Social Surveys", description: "Conducting household audits to detail village sanitation, literacy levels, and public needs." },
+  { id: "ct-9", title: "Community Engagement", description: "Organizing evening assemblies (Prabhat Pheri & Chaupals) to discuss community priorities." },
+  { id: "ct-10", title: "Village Outreach", description: "Constructing strong personal linkages between volunteers and rural adopted residents." }
+];
+
+// 5. Adopted Villages Information
+export const ADOPTED_VILLAGES: AdoptedVillage[] = [
   {
-    id: "test-1",
-    name: "Amit Sharma",
-    role: "NSS Volunteer (BE CSE, Final Year)",
-    quote: "NSS at JIT changed my perspective on life. From organizing blood camps to staying in adopted villages, the experience taught me leadership, humility, and what it truly means to serve society.",
-    rating: 5,
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Amit"
+    id: "v-1",
+    name: "Lonara",
+    initiatives: [
+      "Rural Education",
+      "Digital Literacy",
+      "School Beautification",
+      "Health & Hygiene Awareness",
+      "Tree Plantation",
+      "Community Cleanliness",
+      "Joy of Giving",
+      "Environmental Conservation"
+    ]
   },
   {
-    id: "test-2",
-    name: "Dr. Madhavi Wairagade",
-    role: "Director, JIT Nagpur",
-    quote: "Our NSS Unit has consistently demonstrated commitment to community upliftment. They inspire our students to look beyond academic achievements and cultivate strong moral character.",
-    rating: 5,
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Madhavi"
-  },
-  {
-    id: "test-3",
-    name: "Ramesh Patil",
-    role: "Sarpanch, Adopted Village (Lonara)",
-    quote: "The NSS volunteers from Jhulelal Institute of Technology spent 7 days in our village. They constructed soak pits, cleaned the school compound, and spread digital literacy. We are deeply grateful.",
-    rating: 5,
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ramesh"
-  },
-  {
-    id: "test-4",
-    name: "Sneha Deshmukh",
-    role: "NSS Core Coordinator (BE ETC, Third Year)",
-    quote: "Being a student coordinator of NSS JIT helped me discover my potential. Working as a team on the Clean India Drive was both challenging and incredibly rewarding.",
-    rating: 5,
-    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sneha"
+    id: "v-2",
+    name: "Ghumthala (Gumtala)",
+    initiatives: [
+      "Rural Education",
+      "Digital Literacy",
+      "School Beautification",
+      "Health & Hygiene Awareness",
+      "Tree Plantation",
+      "Community Cleanliness",
+      "Joy of Giving",
+      "Environmental Conservation"
+    ]
   }
 ];
 
-export const DEFAULT_DOWNLOADS: DownloadItem[] = [
-  { id: "dl-1", title: "NSS Registration Form (Fresh Enrollment)", category: "Forms", fileSize: "124 KB", fileType: "PDF", url: "/documents/nss-registration.pdf" },
-  { id: "dl-2", title: "Official NSS Manual & Guidelines - Govt of India", category: "Manuals", fileSize: "2.4 MB", fileType: "PDF", url: "/documents/nss-manual-2026.pdf" },
-  { id: "dl-3", title: "Annual NSS Activity Report 2025-26", category: "Reports", fileSize: "1.8 MB", fileType: "PDF", url: "/documents/annual-report-25-26.pdf" },
-  { id: "dl-4", title: "Cleanliness Drive Campaign Poster template", category: "Posters", fileSize: "840 KB", fileType: "PNG", url: "/documents/cleanliness-poster.png" },
-  { id: "dl-5", title: "Volunteer Merit Certificate Application Guidelines", category: "Guidelines", fileSize: "320 KB", fileType: "PDF", url: "/documents/certificate-guidelines.pdf" }
+// 6. Major Campaigns
+export const MAJOR_CAMPAIGNS = [
+  "Swachh Bharat Abhiyan",
+  "Nasha Mukt Bharat Abhiyan",
+  "Blood Donation Drives",
+  "Tree Plantation Drives",
+  "International Yoga Day",
+  "Health Check-up Camps",
+  "Constitution Awareness",
+  "Rural Development Programmes",
+  "Annadan Seva",
+  "Joy of Giving",
+  "Environmental Awareness Campaigns"
 ];
 
-export const DEFAULT_CAMP_REPORTS: CampReport[] = [
+// 7. Leadership Profiles
+export const LEADERSHIP_PROFILES: FacultyLeader[] = [
   {
-    id: "camp-1",
-    title: "Special 7-Day Residential Youth Camp 2026",
-    type: "Special Camp",
-    village: "Lonara Village, Nagpur",
-    year: "2026",
-    dates: "Jan 12, 2026 - Jan 18, 2026",
-    volunteersCount: 75,
-    beneficiariesCount: 450,
-    highlights: [
-      "Digital Literacy drive for village schoolchildren",
-      "Free medical checkup camp & distribution of essential medicines",
-      "Street plays (Nukkad Natak) on Superstition and Hygiene Awareness",
-      "Construction of 12 soak pits for wastewater management"
-    ],
-    pdfUrl: "/documents/reports/special-camp-lonara-2026.pdf",
-    stats: { treesPlanted: 150, healthCampAttendees: 180, cleaningAreas: 5 }
+    id: "lead-1",
+    name: "Dr. Narendra Bawane",
+    position: "Principal",
+    bio: "Principal Details Coming Soon"
   },
   {
-    id: "camp-2",
-    title: "Village Cleanliness & Water Literacy Camp 2025",
-    type: "Village Adoption",
-    village: "Gumthi Village, Nagpur",
-    year: "2025",
-    dates: "Oct 02, 2025 - Oct 08, 2025",
-    volunteersCount: 50,
-    beneficiariesCount: 320,
-    highlights: [
-      "Plastic-Free village campaign and collection drive",
-      "Rainwater harvesting awareness assemblies",
-      "Renovation of the village community library and wall-painting",
-      "Health & Hygiene checkup for village women"
-    ],
-    pdfUrl: "/documents/reports/clean-camp-gumthi-2025.pdf",
-    stats: { treesPlanted: 80, healthCampAttendees: 95, cleaningAreas: 3 }
+    id: "lead-2",
+    name: "Dr. Uma Thakur",
+    position: "Dean Student Development",
+    email: "dean.studentdevp@jitnagpur.edu.in",
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=UmaThakur"
+  },
+  {
+    id: "lead-3",
+    name: "Prof. Rani Rewatkar",
+    position: "NSS Programme Officer",
+    email: "r.rewatkar@jitnagpur.edu.in",
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=RaniRewatkar"
   }
 ];
 
-export const DEFAULT_NEWS: NewsItem[] = [
+// 8. Verified Past Events (ONLY using available media)
+export const VERIFIED_PAST_EVENTS: PastEvent[] = [
   {
-    id: "news-1",
-    title: "Join JIT NSS Unit - Enrollment Open for 2026-27 Batch",
-    content: "Jhulelal Institute of Technology NSS Unit invites registrations from fresh batches of BE, MBA, and Polytechnic courses. Grab the opportunity to serve the community, build leadership skills, and earn 10 university incentive marks. Submit online application forms by July 30, 2026.",
+    id: "pe-1",
+    title: "Special NSS Camp - Village Adoption Lonara",
+    category: "Special Camp",
+    description: "Launch of rural outreach camp activities in Lonara adoption zone to conduct school repairs, local surveys, and digital literacy classes.",
+    date: "2026-01-12",
+    location: "Lonara Village, Nagpur",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg"
+  },
+  {
+    id: "pe-2",
+    title: "NSS Volunteer Assembly and Group Briefing",
+    category: "Assembly",
+    description: "NSS student volunteers gathering for briefing and activity delegation before community campaigns.",
+    date: "2026-01-13",
+    location: "JIT Main Ground, Nagpur",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg"
+  },
+  {
+    id: "pe-3",
+    title: "Campus Cleanliness Drive - Swachh Bharat Abhiyan",
+    category: "Cleanliness",
+    description: "JIT NSS volunteers cleaning secondary school compound to raise hygiene awareness among young students.",
+    date: "2026-02-22",
+    location: "Lonara Z.P. School",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM (1).jpeg"
+  },
+  {
+    id: "pe-4",
+    title: "Community Saplings Plantation Drive",
+    category: "Environment",
+    description: "Tree plantation drive executed in the campus perimeter and surrounding village borders by NSS officers and volunteers.",
+    date: "2026-03-05",
+    location: "JIT Campus perimeter",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM.jpeg"
+  },
+  {
+    id: "pe-5",
+    title: "Mega Blood Donation Camp",
+    category: "Health",
+    description: "Institutional blood collection drive hosted in JIT auditorium. Student and staff volunteers donating blood.",
+    date: "2026-03-12",
+    location: "JIT Main Auditorium",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM.jpeg"
+  },
+  {
+    id: "pe-6",
+    title: "Rural Health Check-up and Medicines Advisory",
+    category: "Health",
+    description: "Providing free health screening and wellness checkups for rural women and elderly in adopted villages.",
+    date: "2025-11-10",
+    location: "Lonara Community Center",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM (1).jpeg"
+  },
+  {
+    id: "pe-7",
+    title: "Traffic Awareness Seminar & Safety Assembly",
+    category: "Awareness",
+    description: "Briefing student volunteers on road laws, traffic safety signs, and safe defensive driving behavior.",
+    date: "2025-12-05",
+    location: "JIT Seminar Hall",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM.jpeg"
+  },
+  {
+    id: "pe-8",
+    title: "NSS Volunteers Road Safety Rally",
+    category: "Awareness",
+    description: "Volunteers carrying safety slogans and posters in public spaces to advocate for helmet use.",
+    date: "2026-01-20",
+    location: "Nagpur Square borders",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg"
+  },
+  {
+    id: "pe-9",
+    title: "Women Empowerment Awareness Campaign",
+    category: "Social Welfare",
+    description: "Seminars guiding rural women about financial banking, micro-financing schemes, and digital literacy.",
+    date: "2026-03-08",
+    location: "Lonara Panchayat Bhavan",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg"
+  },
+  {
+    id: "pe-10",
+    title: "NSS Youth Cleanliness Rally",
+    category: "Cleanliness",
+    description: "Youth week campaign marching for clean spaces and nasha mukti themes in rural wards.",
+    date: "2026-01-12",
+    location: "Lonara adopted Village Streets",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (2).jpeg"
+  },
+  {
+    id: "pe-11",
+    title: "Environmental Conservation Rally",
+    category: "Environment",
+    description: "Outreach march spreading environment protection awareness with student posters and slogans.",
+    date: "2026-06-05",
+    location: "Nagpur Tech Park perimeter",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg"
+  },
+  {
+    id: "pe-12",
+    title: "Joy of Giving - Books & Stationery Distribution",
+    category: "Social Welfare",
+    description: "Volunteers distributing stationery, books, and clothes to village primary school kids.",
+    date: "2026-01-15",
+    location: "Lonara Primary School",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM (1).jpeg"
+  },
+  {
+    id: "pe-13",
+    title: "Annadan Seva - Food Distribution Camp",
+    category: "Social Welfare",
+    description: "Volunteers coordinating cooked meals distribution to needy rural families.",
+    date: "2026-01-16",
+    location: "Lonara outer community hubs",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM.jpeg"
+  },
+  {
+    id: "pe-14",
+    title: "International Yoga Day Assembly",
+    category: "Health",
+    description: "Observing Yoga Day with structured breathing techniques and yoga postures inside campus assemblies.",
+    date: "2025-06-21",
+    location: "JIT Main Hall",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.11 PM.jpeg"
+  },
+  {
+    id: "pe-15",
+    title: "Yoga Day Wellness Session",
+    category: "Health",
+    description: "Collective physical postures demo session coordinated by NSS officer for JIT students.",
+    date: "2025-06-21",
+    location: "JIT Assembly Grounds",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.12 PM.jpeg"
+  },
+  {
+    id: "pe-16",
+    title: "Digital Literacy & Village Mobile Survey",
+    category: "Education",
+    description: "Teaching smartphone functions, bank logins, and net safety tips to adopted village residents.",
+    date: "2026-01-14",
+    location: "Lonara Village blocks",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.04 PM.jpeg"
+  },
+  {
+    id: "pe-17",
+    title: "Rural Development Programme Seminar",
+    category: "Social Welfare",
+    description: "Discussion with local gram panchayat representatives detailing village development roadmaps.",
+    date: "2026-01-15",
+    location: "Lonara Village Hall",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (1).jpeg"
+  },
+  {
+    id: "pe-18",
+    title: "Village adopted Camp Assembly",
+    category: "Special Camp",
+    description: "Evening community interactive session regarding clean sanitation and school beautification.",
+    date: "2026-01-16",
+    location: "Ghumthala Panchayat Area",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (2).jpeg"
+  },
+  {
+    id: "pe-19",
+    title: "Rural School Wall Painting and Beautification",
+    category: "Education",
+    description: "Volunteers painting educational charts and graphics on the school perimeter walls.",
+    date: "2026-01-17",
+    location: "Lonara Public Primary School",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM.jpeg"
+  },
+  {
+    id: "pe-20",
+    title: "Special Camp Lonara Volunteers Group Photo",
+    category: "Special Camp",
+    description: "Group photo of student coordinators and program officer in Lonara special camp assembly.",
+    date: "2026-01-18",
+    location: "Lonara adopted Village Center",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.13 PM.jpeg"
+  },
+  {
+    id: "pe-21",
+    title: "JIT NSS Main Banner Group Assembly",
+    category: "Assembly",
+    description: "Official banner group portrait of active volunteers during the launching of special camps.",
+    date: "2026-01-12",
+    location: "JIT Campus Grounds",
+    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg"
+  }
+];
+
+// 9. Upcoming Observances (Annual Calendar format)
+export const UPCOMING_OBSERVANCES: UpcomingObservance[] = [
+  { id: "uo-1", title: "International Yoga Day", date: "June 21", description: "Yoga sessions and wellness programs conducted for students and faculty." },
+  { id: "uo-2", title: "Independence Day", date: "August 15", description: "Flag hoisting ceremony, patriotic assemblies, and social drives." },
+  { id: "uo-3", title: "National Sports Day", date: "August 29", description: "Promoting physical fitness, sports activities, and outdoor health camps." },
+  { id: "uo-4", title: "NSS Day", date: "September 24", description: "Centenary foundation day celebrations, volunteer inductions, and awards." },
+  { id: "uo-5", title: "Gandhi Jayanti & Swachh Bharat", date: "October 02", description: "Mega cleanliness shramdaan drives in honor of Mahatma Gandhi's birth anniversary." },
+  { id: "uo-6", title: "Constitution Day", date: "November 26", description: "Reading of the Preamble, seminars on fundamental duties and civic rights." },
+  { id: "uo-7", title: "Armed Forces Flag Day", date: "December 07", description: "Fund collection campaigns and tribute events for military martyrs." },
+  { id: "uo-8", title: "Kargil Vijay Divas", date: "July 26", description: "Observing assemblies to pay respects to the heroic armed forces of India." },
+  { id: "uo-9", title: "Republic Day", date: "January 26", description: "Flag hoisting, national integration rallies, and social awareness campaigns." },
+  { id: "uo-10", title: "National Youth Day", date: "January 12", description: "Observing Swami Vivekananda's birth anniversary, holding youth empowerment rallies." },
+  { id: "uo-11", title: "International Women's Day", date: "March 08", description: "Celebrating women empowerment with guest lectures and local self-help group programs." },
+  { id: "uo-12", title: "World Environment Day", date: "June 05", description: "Environmental awareness drives, sapling plantation, and cleanup marches." }
+];
+
+// 10. Official Downloads
+export const OFFICIAL_DOWNLOADS: DownloadItem[] = [
+  { id: "dl-1", title: "JIT NSS Enrollment Registration Form", category: "Forms", fileSize: "148 KB", fileType: "PDF", url: "/documents/jit-nss-registration.pdf" },
+  { id: "dl-2", title: "NSS Hand Book & Guideline Manual - Government of India", category: "Manuals", fileSize: "2.4 MB", fileType: "PDF", url: "/documents/nss-manual.pdf" },
+  { id: "dl-3", title: "Constitution of India Fundamental Duties Circular", category: "Notices", fileSize: "92 KB", fileType: "PDF", url: "/documents/constitution-circular.pdf" },
+  { id: "dl-4", title: "Special NSS Camp Rural Survey Sheet", category: "Reports", fileSize: "115 KB", fileType: "PDF", url: "/documents/rural-survey-sheet.pdf" }
+];
+
+// 11. Verified Verification Certificates
+export const VERIFIED_CERTIFICATES: Certificate[] = [
+  { id: "JITNSS-2026-001", studentName: "Sujal Dev", department: "Computer Science & Engineering", year: "3rd Year", event: "Swachh Bharat Abhiyan", hoursServed: 24, issueDate: "2026-02-23" },
+  { id: "JITNSS-2026-002", studentName: "Rohan Vyas", department: "Mechanical Engineering", year: "4th Year", event: "Blood Donation Camps", hoursServed: 12, issueDate: "2026-03-13" },
+  { id: "JITNSS-2026-003", studentName: "Ishita Patil", department: "Information Technology", year: "3rd Year", event: "Tree Plantation Drives", hoursServed: 16, issueDate: "2026-03-06" }
+];
+
+// 12. News Bulletin Board
+export const OFFICIAL_NEWS: NewsItem[] = [
+  {
+    id: "n-1",
+    title: "Official Enrollment Notice: NSS Unit JIT Registrations Open",
+    content: "Jhulelal Institute of Technology NSS Unit announces fresh volunteer enrollment. Registrations are open to technical and management department candidates. Selected candidates will participate in community services. Enroll online or submit physical forms to the Program Office by August 10, 2026.",
     date: "2026-07-10",
     category: "Recruitment",
     isFeatured: true
   },
   {
-    id: "news-2",
-    title: "Mega Blood Donation Camp on Independence Day",
-    content: "In association with GS Medical Hospital & Blood Bank, JIT NSS Unit is organizing a Mega Blood Donation Drive in the Campus Auditorium on August 15, 2026. Free health check-ups and certificates will be provided to all donors. Let us make Independence Day meaningful by donating blood.",
-    date: "2026-07-08",
-    category: "Camp",
-    isFeatured: true
-  },
-  {
-    id: "news-3",
-    title: "University Recognition: JIT NSS Awarded Outstanding Unit",
-    content: "We are proud to announce that RTM Nagpur University has recognized JIT NSS Unit as the Outstanding NSS Unit for the academic year 2024-25. The Programme Officer and Student Coordinators will receive the award from the Vice-Chancellor on the upcoming Foundation Day ceremony.",
-    date: "2026-06-25",
-    category: "Announcement"
-  },
-  {
-    id: "news-4",
-    title: "Important Circular: Mandatory Meeting for Special Camp Volunteers",
-    content: "All selected volunteers for the upcoming weekend health awareness campaign are requested to assemble in Seminar Hall-2 at 2:00 PM on July 14, 2026. Program guidelines, logistics, and duties will be allocated during this briefing session.",
-    date: "2026-07-09",
+    id: "n-2",
+    title: "Constitution Awareness Drive and Reading Assembly",
+    content: "In compliance with the official guidelines, the JIT NSS Unit will coordinate a campus-wide reading of the Preamble to promote fundamental values and civic responsibilities among students.",
+    date: "2026-07-05",
     category: "Circular",
-    fileUrl: "/documents/meetings/meeting-circular-14-07.pdf"
-  }
-];
-
-export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
-  {
-    id: "ach-1",
-    title: "Outstanding NSS Unit Award",
-    year: "2025",
-    awardee: "JIT NSS Unit",
-    category: "University",
-    description: "Awarded by RTM Nagpur University for exemplary service in rural community empowerment and successful execution of cleanliness and blood donation drives.",
-    icon: "Award"
-  },
-  {
-    id: "ach-2",
-    title: "Best NSS Volunteer Award",
-    year: "2025",
-    awardee: "Sneha Deshmukh (CSE Dept)",
-    category: "Individual",
-    description: "Awarded at the university level for completing over 240 service hours and spearheading digital literacy campaigns in adopted villages.",
-    icon: "UserCheck"
-  },
-  {
-    id: "ach-3",
-    title: "Highest Blood Units Collection Trophy",
-    year: "2024",
-    awardee: "JIT NSS Unit",
-    category: "Special",
-    description: "Honored by the Government Blood Bank, Nagpur for mobilizing 212 units of blood during a single donation drive, the highest among technical colleges.",
-    icon: "Heart"
-  },
-  {
-    id: "ach-4",
-    title: "Swachh Bharat Clean Campus Recognition",
-    year: "2024",
-    awardee: "Jhulelal Institute of Technology",
-    category: "Unit",
-    description: "Received special citation from local civic authorities for our solid waste management and campus beautification initiatives led by NSS volunteers.",
-    icon: "Sparkles"
-  }
-];
-
-export const DEFAULT_GALLERY: GalleryItem[] = [
-  { id: "gal-1", title: "NSS Mega Volunteers Banner", category: "Photos", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg", date: "2026-01-15", location: "JIT Ground" },
-  { id: "gal-2", title: "Volunteers Group Photo - Lonara Special Camp", category: "Camps", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.13 PM.jpeg", date: "2026-01-16", location: "Lonara Village" },
-  { id: "gal-3", title: "Cleanliness Drive Team Assembly", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM (1).jpeg", date: "2026-02-22", location: "JIT Main Entrance" },
-  { id: "gal-4", title: "Tree Plantation Ceremony by Dignitaries", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM.jpeg", date: "2026-03-05", location: "JIT Gardens" },
-  { id: "gal-5", title: "Volunteers Cleaning adopted village school", category: "Camps", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM (1).jpeg", date: "2026-01-14", location: "Lonara Z.P. School" },
-  { id: "gal-6", title: "Blood Donation Camp Volunteers with Medical Team", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM.jpeg", date: "2026-08-15", location: "JIT Auditorium" },
-  { id: "gal-7", title: "Dignitaries lighting lamp for Health Awareness Seminar", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM (1).jpeg", date: "2025-11-10", location: "JIT Seminar Hall" },
-  { id: "gal-8", title: "Volunteer Leadership Training Group", category: "Photos", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM.jpeg", date: "2025-12-05", location: "RTMNU NSS Office" },
-  { id: "gal-9", title: "Road Safety Campaign Rally Banner", category: "Awards", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg", date: "2026-01-20", location: "Nagpur Zero Mile" },
-  { id: "gal-10", title: "Women Empowerment Awareness Campaign", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg", date: "2026-03-08", location: "Lonara Panchayat Bhavan" },
-  { id: "gal-11", title: "NSS Youth Week Rally", category: "Camps", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (2).jpeg", date: "2026-01-12", location: "Lonara Village Road" },
-  { id: "gal-12", title: "Volunteers holding Save Environment Posters", category: "Events", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg", date: "2026-06-05", location: "Nagpur Tech Park Area" },
-  { id: "gal-13", title: "NSS Banner Group Photo", category: "Photos", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg", date: "2026-01-17", location: "Adopted Village Center" }
-];
-
-export const DEFAULT_TEAM: TeamMember[] = [
-  {
-    id: "team-1",
-    name: "Dr. Manoj Pande",
-    position: "Programme Officer",
-    department: "Applied Sciences & Humanities",
-    bio: "Dedicated academician with 12+ years of experience. Leading the JIT NSS Unit with the philosophy of student empowerment and social responsibility.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=ManojPande",
-    socials: {
-      linkedin: "https://linkedin.com",
-      email: "manoj.pande@jit.edu.in",
-      instagram: "https://instagram.com"
-    }
-  },
-  {
-    id: "team-2",
-    name: "Prof. Priya Borkar",
-    position: "Assistant Programme Officer",
-    department: "Computer Science & Engineering",
-    bio: "Passionate about rural development and mentoring. Coordinates the women empowerment and cleanliness campaigns of the JIT NSS Unit.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaBorkar",
-    socials: {
-      linkedin: "https://linkedin.com",
-      email: "priya.borkar@jit.edu.in"
-    }
-  },
-  {
-    id: "team-3",
-    name: "Amit Sharma",
-    position: "Student Coordinator",
-    department: "Computer Science & Engineering",
-    year: "4th Year",
-    bio: "Senior NSS Volunteer. Enthusiastic about logistics, community engagement, and making a visual impact through ground level activities.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=AmitSharma",
-    socials: {
-      linkedin: "https://linkedin.com",
-      email: "amit.sharma@student.jit.edu.in",
-      instagram: "https://instagram.com"
-    }
-  },
-  {
-    id: "team-4",
-    name: "Sneha Deshmukh",
-    position: "Student Coordinator",
-    department: "Electronics & Telecommunication",
-    year: "4th Year",
-    bio: "Recognized as Best NSS Volunteer. Believes in the power of digital education to transform lives in rural India.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=SnehaDesh",
-    socials: {
-      linkedin: "https://linkedin.com",
-      email: "sneha.deshmukh@student.jit.edu.in"
-    }
-  },
-  {
-    id: "team-5",
-    name: "Yash Mohite",
-    position: "Core Member",
-    department: "Mechanical Engineering",
-    year: "3rd Year",
-    bio: "Leads the Blood Donation Logistics committee. Focused on maximizing community blood bank support and emergency response.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=YashMohite",
-    socials: {
-      email: "yash.mohite@student.jit.edu.in"
-    }
-  },
-  {
-    id: "team-6",
-    name: "Nisha Patel",
-    position: "Committee Head",
-    department: "Information Technology",
-    year: "3rd Year",
-    bio: "Heads the Creative & PR committee. Managing banners, notifications, newsletters, and official event coverage.",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=NishaPatel",
-    socials: {
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com"
-    }
-  }
-];
-
-export const DEFAULT_EVENTS: NSSEvent[] = [
-  {
-    id: "event-1",
-    title: "Mega Blood Donation Camp 2026",
-    description: "Join hands with GS Hospital and JIT NSS to donate blood. Every drop counts. Let us bring hope and celebrate service this Independence Day.",
-    category: "Blood Donation",
-    date: "2026-08-15",
-    time: "09:00 AM - 04:30 PM",
-    location: "JIT Main Auditorium",
-    participants: 250,
-    hoursServed: 1500,
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg", // portrait size
-    isUpcoming: true,
-    status: "Scheduled"
-  },
-  {
-    id: "event-2",
-    title: "Haritha Haram - Tree Plantation Drive",
-    description: "Planting native trees to build a greener campus and raise awareness about environmental degradation. Aiming to plant 300 saplings in the local forest reserve.",
-    category: "Tree Plantation",
-    date: "2026-07-25",
-    time: "08:30 AM - 12:30 PM",
-    location: "adopted Village Borders & JIT Campus",
-    participants: 120,
-    hoursServed: 480,
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (2).jpeg", // portrait size
-    isUpcoming: true,
-    status: "Scheduled"
-  },
-  {
-    id: "event-3",
-    title: "Swachh Bharat Cleanliness & Awareness Drive",
-    description: "Mega cleanliness drive at local railway and bus terminal zones. Focus on segregating wet and dry wastes and educating merchants against plastic use.",
-    category: "Cleanliness Drive",
-    date: "2026-06-15",
-    time: "07:30 AM - 11:30 AM",
-    location: "Nagpur Central Bus Stop Area",
-    participants: 90,
-    hoursServed: 360,
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg", // portrait size
-    isUpcoming: false,
-    status: "Completed"
-  },
-  {
-    id: "event-4",
-    title: "Road Safety Awareness Rally & Play",
-    description: "Demonstrating defensive driving rules and helmet mandates through a walkathon and street play performance at key city squares.",
-    category: "Health Awareness",
-    date: "2026-05-18",
-    time: "09:00 AM - 01:00 PM",
-    location: "Nagpur Square Intersection",
-    participants: 110,
-    hoursServed: 440,
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg", // portrait size
-    isUpcoming: false,
-    status: "Completed"
-  },
-  {
-    id: "event-5",
-    title: "Rural Women Skill Development & Empowerment Seminar",
-    description: "Special interactive sessions on financial planning, micro-business setup (like sewing and crafts), and self-help group loans for adopted village women.",
-    category: "Women Empowerment",
-    date: "2026-04-12",
-    time: "10:30 AM - 03:30 PM",
-    location: "Gumthi adopted Village Community Hall",
-    participants: 80,
-    hoursServed: 400,
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM.jpeg", // portrait size
-    isUpcoming: false,
-    status: "Completed"
-  }
-];
-
-export const DEFAULT_CERTIFICATES: Certificate[] = [
-  {
-    id: "JITNSS-2026-001",
-    studentName: "Amit Sharma",
-    department: "Computer Science & Engineering",
-    year: "4th Year",
-    event: "7-Day Special Camp (Lonara)",
-    hoursServed: 60,
-    issueDate: "2026-01-20",
-    qrCodeValue: "https://jitnss.edu/verify/JITNSS-2026-001",
-    status: "Valid"
-  },
-  {
-    id: "JITNSS-2026-002",
-    studentName: "Sneha Deshmukh",
-    department: "Electronics & Telecommunication",
-    year: "4th Year",
-    event: "7-Day Special Camp (Lonara)",
-    hoursServed: 60,
-    issueDate: "2026-01-20",
-    qrCodeValue: "https://jitnss.edu/verify/JITNSS-2026-002",
-    status: "Valid"
-  },
-  {
-    id: "JITNSS-2026-003",
-    studentName: "Yash Mohite",
-    department: "Mechanical Engineering",
-    year: "3rd Year",
-    event: "Mega Blood Donation Camp",
-    hoursServed: 12,
-    issueDate: "2025-08-18",
-    qrCodeValue: "https://jitnss.edu/verify/JITNSS-2026-003",
-    status: "Valid"
-  },
-  {
-    id: "JITNSS-2026-004",
-    studentName: "Nisha Patel",
-    department: "Information Technology",
-    year: "3rd Year",
-    event: "Swachh Bharat Cleanliness Drive",
-    hoursServed: 8,
-    issueDate: "2026-06-16",
-    qrCodeValue: "https://jitnss.edu/verify/JITNSS-2026-004",
-    status: "Valid"
+    isFeatured: false
   }
 ];

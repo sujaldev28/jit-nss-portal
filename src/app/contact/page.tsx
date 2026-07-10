@@ -4,10 +4,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as zod from "zod";
-import { 
-  Mail, Phone, MapPin, Clock, MessageSquare, 
-  Send, CheckCircle, AlertCircle, ExternalLink 
-} from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageSquare, Send, CheckCircle, AlertCircle } from "lucide-react";
 
 // Form Validation Schema
 const contactSchema = zod.object({
@@ -32,7 +29,7 @@ export default function ContactPage() {
     resolver: zodResolver(contactSchema)
   });
 
-  const onSubmit = async (data: ContactFormData) => {
+  const onSubmit = async () => {
     // Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setSubmitted(true);
@@ -40,8 +37,8 @@ export default function ContactPage() {
   };
 
   const handleWhatsApp = () => {
-    const text = encodeURIComponent("Hello JIT NSS Team, I would like to enquire about your social service units and registration.");
-    window.open(`https://wa.me/919284747863?text=${text}`, "_blank");
+    const text = encodeURIComponent("Hello JIT NSS Team, I would like to enquire about your social service activities.");
+    window.open(`https://wa.me/918208639771?text=${text}`, "_blank");
   };
 
   return (
@@ -54,10 +51,10 @@ export default function ContactPage() {
             Office Contacts
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
-            Get In Touch
+            Contact JIT NSS Unit
           </h1>
           <p className="text-sm text-muted-foreground">
-            Have questions regarding volunteer registration, certificate issues, or adopted village campaigns? Reach out to the JIT NSS Program Office directly.
+            Connect with the Program Office regarding registrations, rural camps, or certificate checks.
           </p>
         </div>
 
@@ -67,28 +64,32 @@ export default function ContactPage() {
           {/* Column 1: Info and Maps */}
           <div className="space-y-8">
             <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-6">
-              <h2 className="text-lg font-bold text-foreground">Program Office Details</h2>
+              <h2 className="text-lg font-bold text-foreground">Office Contact Details</h2>
               
               <ul className="space-y-4 text-xs text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-nss-red flex-shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Campus Address</h3>
-                    <p className="leading-relaxed">Jhulelal Institute of Technology, Lonara, off Koradi Road, Nagpur, MH - 441111.</p>
+                    <h3 className="font-bold text-foreground mb-0.5">Address</h3>
+                    <p className="leading-relaxed">
+                      Jhulelal Institute of Technology, Kh. No. 68/1/2/3/72, Off Koradi Road, Lonara, Nagpur &ndash; 441111, Maharashtra, India.
+                    </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-nss-blue flex-shrink-0 mt-0.5 dark:text-blue-400" />
                   <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Help Desk Phones</h3>
-                    <p className="leading-relaxed">+91 92847 47863, 0712-2668233</p>
+                    <h3 className="font-bold text-foreground mb-0.5">Contact Phone</h3>
+                    <p className="leading-relaxed">+91 8208639771</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-nss-gold flex-shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Official Email</h3>
-                    <p className="leading-relaxed">nss@jitnagpur.edu.in</p>
+                    <h3 className="font-bold text-foreground mb-0.5">Email</h3>
+                    <a href="mailto:principal@jitnagpur.edu.in" className="leading-relaxed hover:underline text-nss-blue dark:text-blue-400 font-semibold">
+                      principal@jitnagpur.edu.in
+                    </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -111,7 +112,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Google Map Widget (Simulated inside an Iframe mockup) */}
+            {/* Simulated Google Map */}
             <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm h-64 relative">
               <iframe
                 title="JIT Campus Location Map"
