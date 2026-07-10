@@ -78,6 +78,9 @@ export default function HomePage() {
             <span className="block text-xs text-slate-400 font-normal mt-1 leading-none">
               Jhulelal Institute of Technology (JIT), Nagpur
             </span>
+            <span className="block text-[10px] text-nss-gold font-bold uppercase tracking-wider mt-1.5 leading-none">
+              Autonomous Institute &bull; Accredited with Grade A+ by NAAC
+            </span>
           </motion.p>
 
           <motion.div

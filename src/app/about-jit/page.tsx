@@ -47,7 +47,7 @@ export default function AboutJitPage() {
             JIT NSS Unit
           </h1>
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-            Official National Service Scheme Unit registered under Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU).
+            Official National Service Scheme Unit registered under Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU). Jhulelal Institute of Technology (JIT), Nagpur is an Autonomous Institute, Accredited with Grade A+ by NAAC.
           </p>
         </div>
 
