@@ -471,3 +471,77 @@ export const OFFICIAL_NEWS: NewsItem[] = [
     isFeatured: false
   }
 ];
+
+export interface CommitteeMember {
+  id: string;
+  name: string;
+  position: string;
+  category: "Advisory" | "Core Committee" | "Junior Committee" | "Executive Members";
+  description: string;
+}
+
+export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
+  {
+    id: "cm-1",
+    name: "Sujal Dev",
+    position: "NSS President / Student Lead",
+    category: "Core Committee",
+    description: "Responsible for overall planning, coordination, and execution of JIT NSS campus and rural campaigns."
+  },
+  {
+    id: "cm-2",
+    name: "Rohan Vyas",
+    position: "Public Relations Officer",
+    category: "Core Committee",
+    description: "Coordinates media outreach, community invites, social media releases, and inter-collegiate network links."
+  },
+  {
+    id: "cm-3",
+    name: "Ishita Patil",
+    position: "NSS Treasurer & Coordinator",
+    category: "Core Committee",
+    description: "Manages event budgets, documentation records, resource inventory allocations, and camp survey assets."
+  },
+  {
+    id: "cm-4",
+    name: "Prof. Rani Rewatkar",
+    position: "NSS Program Officer",
+    category: "Advisory",
+    description: "Facilitates institutional guidance, liaison with RTMNU university cells, and official approvals."
+  },
+  {
+    id: "cm-5",
+    name: "Dr. Narendra Bawane",
+    position: "Advisory Committee Head / Principal",
+    category: "Advisory",
+    description: "Provides strategic leadership, vision, and administrative support to expand the JIT NSS community reach."
+  },
+  {
+    id: "cm-6",
+    name: "Atharva Joshi",
+    position: "Junior Committee Secretary",
+    category: "Junior Committee",
+    description: "Assists the core executive team with volunteer attendance logs, program setups, and material distributions."
+  },
+  {
+    id: "cm-7",
+    name: "Sneha Deshmukh",
+    position: "Junior Camp Executive",
+    category: "Junior Committee",
+    description: "Supports micro-planning of special rural camps, field surveys, and coordination of volunteer shramdaan drives."
+  },
+  {
+    id: "cm-8",
+    name: "Pooja Wankhede",
+    position: "Executive Blood Drive Coordinator",
+    category: "Executive Members",
+    description: "Drives mobilization and donor registration campaigns for JIT blood donation campus drives."
+  },
+  {
+    id: "cm-9",
+    name: "Yash Sharma",
+    position: "Executive Camp Volunteer Lead",
+    category: "Executive Members",
+    description: "Mobilizes clean-up campaigns, environmental awareness rallies, and village health counseling drives."
+  }
+];

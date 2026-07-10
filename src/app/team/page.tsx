@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Mail, Users, Lock } from "lucide-react";
+import Link from "next/link";
+import { Mail, Users, Lock, Sparkles } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 
 export default function TeamPage() {
@@ -85,51 +86,27 @@ export default function TeamPage() {
           ))}
         </div>
 
-        {/* Exclusive premium Committee Reveal Coming Soon */}
-        <div className="border border-border/80 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden bg-slate-900 text-white min-h-[380px] flex flex-col justify-between">
+        {/* Student Committee 2026–27 Reveal Banner */}
+        <div className="border border-border/85 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden bg-slate-900 text-white min-h-[250px] flex flex-col justify-between">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-950 via-slate-900 to-slate-950 opacity-95 z-0" />
           
-          <div className="relative z-10 text-center space-y-4 max-w-xl mx-auto">
-            <span className="inline-flex items-center gap-1 bg-nss-gold text-slate-950 text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full animate-pulse">
-              <Lock className="h-3.5 w-3.5" />
-              Exclusive Announcement
+          <div className="relative z-10 text-center space-y-4 max-w-xl mx-auto flex flex-col items-center">
+            <span className="inline-flex items-center gap-1.5 bg-nss-gold text-slate-950 text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full animate-bounce">
+              <Sparkles className="h-3 w-3" />
+              Official Selected Committee
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase leading-none text-outline-white">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase leading-none text-white mt-1">
               Student Committee 2026–27
             </h2>
-            <p className="text-xs text-slate-400 leading-relaxed font-semibold">
-              Official unveil and digital inauguration of the student executive body. Future structure is pre-configured and will deploy instantly upon official board confirmation.
+            <p className="text-xs text-slate-400 leading-relaxed font-semibold max-w-md mx-auto mt-2">
+              Congratulations to the student volunteers selected to lead JIT NSS Unit. Discover your official appointment letter and explore the complete committee board.
             </p>
-          </div>
-
-          {/* Blurred silhouettes block */}
-          <div className="relative z-10 grid grid-cols-4 gap-3 max-w-md mx-auto py-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="flex flex-col items-center space-y-2 opacity-30 blur-[2px] transition-all hover:opacity-50 hover:blur-[0.5px]">
-                <div className="h-10 w-10 rounded-full bg-slate-700 flex items-center justify-center text-slate-500">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div className="h-2 w-12 bg-slate-700 rounded" />
-              </div>
-            ))}
-          </div>
-
-          {/* Reveal Countdown placeholder */}
-          <div className="relative z-10 flex flex-col items-center gap-2">
-            <span className="text-[9px] font-bold text-nss-gold uppercase tracking-widest">Inauguration Reveal Countdown</span>
-            <div className="flex gap-2 text-center justify-center">
-              {[
-                { label: "Days", val: countdown.days },
-                { label: "Hrs", val: countdown.hours },
-                { label: "Mins", val: countdown.minutes },
-                { label: "Secs", val: countdown.seconds }
-              ].map((unit) => (
-                <div key={unit.label} className="bg-white/5 rounded-xl p-2 min-w-[55px] border border-white/10">
-                  <p className="text-lg font-extrabold text-white">{String(unit.val).padStart(2, "0")}</p>
-                  <p className="text-[8px] uppercase font-semibold text-slate-500 mt-0.5">{unit.label}</p>
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/committee"
+              className="mt-4 rounded-full bg-nss-red px-8 py-3 text-xs font-bold text-white shadow-lg transition-all hover:bg-red-700 hover:scale-105 inline-flex items-center gap-1.5"
+            >
+              Enter Interactive Committee Reveal
+            </Link>
           </div>
         </div>
 

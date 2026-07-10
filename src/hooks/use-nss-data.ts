@@ -19,7 +19,9 @@ import {
   setCertificates,
   addJoinRequest as storageAddJoinRequest,
   updateJoinRequestStatus as storageUpdateJoinRequestStatus,
-  initializeStorage
+  initializeStorage,
+  getCommitteeMembers,
+  setCommitteeMembers
 } from "@/lib/data/storage";
 import {
   Statistic,
@@ -32,7 +34,8 @@ import {
   UpcomingObservance,
   Certificate,
   JoinRequest,
-  NewsItem
+  NewsItem,
+  CommitteeMember
 } from "@/lib/data/db";
 
 export default function useNssData() {
@@ -48,6 +51,7 @@ export default function useNssData() {
   const [certificates, setCertificatesState] = useState<Certificate[]>([]);
   const [news, setNewsState] = useState<NewsItem[]>([]);
   const [joinRequests, setJoinRequestsState] = useState<JoinRequest[]>([]);
+  const [committeeMembers, setCommitteeMembersState] = useState<CommitteeMember[]>([]);
 
   const refreshData = () => {
     initializeStorage();
@@ -62,6 +66,7 @@ export default function useNssData() {
     setCertificatesState(getCertificates());
     setNewsState(getNews());
     setJoinRequestsState(getJoinRequests());
+    setCommitteeMembersState(getCommitteeMembers());
   };
 
   useEffect(() => {
@@ -107,6 +112,11 @@ export default function useNssData() {
     refreshData();
   };
 
+  const updateCommitteeMembers = (newMembers: CommitteeMember[]) => {
+    setCommitteeMembers(newMembers);
+    setCommitteeMembersState(newMembers);
+  };
+
   return {
     loading,
     statistics,
@@ -120,11 +130,13 @@ export default function useNssData() {
     certificates,
     news,
     joinRequests,
+    committeeMembers,
     refreshData,
     updatePastEvents,
     updateNews,
     updateLeadership,
     updateCertificates,
+    updateCommitteeMembers,
     submitJoinRequest,
     approveOrRejectRequest
   };

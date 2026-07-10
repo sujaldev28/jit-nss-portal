@@ -8,7 +8,7 @@ import {
   MapPin, Bell, Image as ImageIcon, Sparkles, FileText, CheckCircle2 
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
-import { PastEvent, NewsItem, FacultyLeader, Certificate } from "@/lib/data/db";
+import { PastEvent, NewsItem, FacultyLeader, Certificate, CommitteeMember } from "@/lib/data/db";
 
 export default function AdminDashboardPage() {
   const {
@@ -18,9 +18,11 @@ export default function AdminDashboardPage() {
     leadership: team,
     certificates,
     joinRequests,
+    committeeMembers,
     updatePastEvents: updateEvents,
     updateNews,
     updateCertificates,
+    updateCommitteeMembers,
     approveOrRejectRequest
   } = useNssData();
 
@@ -31,7 +33,7 @@ export default function AdminDashboardPage() {
   const [authError, setAuthError] = useState("");
 
   // Tab navigation states
-  const [activeTab, setActiveTab] = useState<"requests" | "events" | "news" | "team" | "certificates">("requests");
+  const [activeTab, setActiveTab] = useState<"requests" | "events" | "news" | "team" | "certificates" | "committee">("requests");
 
   // Form input states
   const [newEvent, setNewEvent] = useState<{
@@ -74,6 +76,44 @@ export default function AdminDashboardPage() {
     event: "Blood Donation Camp",
     hoursServed: 12
   });
+
+  const [newCommitteeMember, setNewCommitteeMember] = useState<{
+    name: string;
+    position: string;
+    category: CommitteeMember["category"];
+    description: string;
+  }>({
+    name: "",
+    position: "",
+    category: "Core Committee",
+    description: ""
+  });
+
+  const handleAddCommitteeMember = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCommitteeMember.name || !newCommitteeMember.position) return;
+
+    const added: CommitteeMember = {
+      id: `cm-${Date.now()}`,
+      name: newCommitteeMember.name,
+      position: newCommitteeMember.position,
+      category: newCommitteeMember.category,
+      description: newCommitteeMember.description || "NSS Selected Representative."
+    };
+
+    updateCommitteeMembers([added, ...committeeMembers]);
+    setNewCommitteeMember({
+      name: "",
+      position: "",
+      category: "Core Committee",
+      description: ""
+    });
+  };
+
+  const handleDeleteCommitteeMember = (id: string) => {
+    const filtered = committeeMembers.filter(item => item.id !== id);
+    updateCommitteeMembers(filtered);
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -295,11 +335,12 @@ export default function AdminDashboardPage() {
             { id: "requests", label: "Join Requests", count: joinRequests.filter(r => r.status === "Pending").length },
             { id: "events", label: "Events Manager" },
             { id: "news", label: "News Bulletins" },
-            { id: "certificates", label: "Certificates" }
+            { id: "certificates", label: "Certificates" },
+            { id: "committee", label: "Committee Reveal" }
           ].map((t) => (
             <button
               key={t.id}
-              onClick={() => setActiveTab(t.id as "requests" | "events" | "news" | "team" | "certificates")}
+              onClick={() => setActiveTab(t.id as "requests" | "events" | "news" | "team" | "certificates" | "committee")}
               className={`rounded-full px-4 py-2 text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === t.id 
                   ? "bg-nss-blue text-white shadow-sm" 
@@ -736,6 +777,110 @@ export default function AdminDashboardPage() {
 
                         <button
                           onClick={() => handleDeleteCertificate(cert.id)}
+                          className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "committee" && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+              >
+                {/* Form to Add Committee Member */}
+                <div className="bg-card border border-border p-6 rounded-2xl shadow-sm h-fit">
+                  <h2 className="text-sm font-bold border-b border-muted pb-2 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                    <Plus className="h-5 w-5 text-nss-blue" /> Add Selected Member
+                  </h2>
+
+                  <form onSubmit={handleAddCommitteeMember} className="space-y-4 text-xs font-semibold">
+                    <div className="space-y-1">
+                      <label className="font-bold text-muted-foreground uppercase">Student Full Name</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Sujal Dev"
+                        value={newCommitteeMember.name}
+                        onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, name: e.target.value })}
+                        className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="font-bold text-muted-foreground uppercase">Official Position</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. NSS President / Student Lead"
+                        value={newCommitteeMember.position}
+                        onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, position: e.target.value })}
+                        className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="font-bold text-muted-foreground uppercase">Committee Category</label>
+                      <select
+                        value={newCommitteeMember.category}
+                        onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, category: e.target.value as "Advisory" | "Core Committee" | "Junior Committee" | "Executive Members" })}
+                        className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold hover:cursor-pointer"
+                      >
+                        <option value="Advisory">Advisory</option>
+                        <option value="Core Committee">Core Committee</option>
+                        <option value="Junior Committee">Junior Committee</option>
+                        <option value="Executive Members">Executive Members</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="font-bold text-muted-foreground uppercase">Role Description</label>
+                      <textarea
+                        rows={3}
+                        placeholder="Short description of duties..."
+                        value={newCommitteeMember.description}
+                        onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, description: e.target.value })}
+                        className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full bg-nss-red text-white py-3 rounded-xl font-bold hover:bg-red-700 inline-flex items-center justify-center gap-1"
+                    >
+                      <Plus className="h-4.5 w-4.5" /> Appoint to Committee
+                    </button>
+                  </form>
+                </div>
+
+                {/* List of Committee Members */}
+                <div className="lg:col-span-2 space-y-4">
+                  <h2 className="text-sm font-bold border-b border-muted pb-2 uppercase tracking-wider">Officially Selected Committee ({committeeMembers?.length || 0})</h2>
+                  
+                  <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
+                    {committeeMembers?.map((member) => (
+                      <div key={member.id} className="border border-border rounded-xl p-4 flex items-center justify-between bg-muted/10">
+                        <div>
+                          <h3 className="font-extrabold text-sm text-foreground">{member.name}</h3>
+                          <div className="flex flex-col gap-1 text-[10px] text-muted-foreground font-semibold mt-1">
+                            <div>
+                              <span className="uppercase text-primary font-bold">{member.position}</span>
+                              <span className="mx-2">&bull;</span>
+                              <span className="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-350 px-2 py-0.5 rounded text-[8px] uppercase tracking-wide">{member.category}</span>
+                            </div>
+                            <p className="text-slate-500 font-medium italic mt-1">{member.description}</p>
+                          </div>
+                        </div>
+
+                        <button
+                          onClick={() => handleDeleteCommitteeMember(member.id)}
                           className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />

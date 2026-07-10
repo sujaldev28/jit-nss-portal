@@ -10,6 +10,7 @@ import {
   OFFICIAL_DOWNLOADS,
   VERIFIED_CERTIFICATES,
   OFFICIAL_NEWS,
+  DEFAULT_COMMITTEE_MEMBERS,
   Statistic,
   Activity,
   CampTimelineItem,
@@ -20,7 +21,8 @@ import {
   UpcomingObservance,
   Certificate,
   JoinRequest,
-  NewsItem
+  NewsItem,
+  CommitteeMember
 } from "./db";
 
 const isClient = () => typeof window !== "undefined";
@@ -36,7 +38,8 @@ const KEYS = {
   DOWNLOADS: "jit_nss_downloads",
   CERTIFICATES: "jit_nss_certificates",
   NEWS: "jit_nss_news",
-  JOIN_REQUESTS: "jit_nss_join_requests"
+  JOIN_REQUESTS: "jit_nss_join_requests",
+  COMMITTEE: "jit_nss_committee"
 };
 
 export function initializeStorage() {
@@ -74,6 +77,9 @@ export function initializeStorage() {
   }
   if (!localStorage.getItem(KEYS.JOIN_REQUESTS)) {
     localStorage.setItem(KEYS.JOIN_REQUESTS, JSON.stringify([]));
+  }
+  if (!localStorage.getItem(KEYS.COMMITTEE)) {
+    localStorage.setItem(KEYS.COMMITTEE, JSON.stringify(DEFAULT_COMMITTEE_MEMBERS));
   }
 }
 
@@ -138,3 +144,6 @@ export const updateJoinRequestStatus = (id: string, status: "Approved" | "Reject
   });
   setJoinRequests(updated);
 };
+
+export const getCommitteeMembers = () => getList<CommitteeMember>(KEYS.COMMITTEE, DEFAULT_COMMITTEE_MEMBERS);
+export const setCommitteeMembers = (data: CommitteeMember[]) => setList(KEYS.COMMITTEE, data);
