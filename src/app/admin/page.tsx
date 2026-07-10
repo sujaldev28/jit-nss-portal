@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
       location: newEvent.location,
       participants: Number(newEvent.participants),
       hoursServed: Number(newEvent.hoursServed),
-      imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg", // fallback default
+      imageUrl: "/images/gallery/7days nss camp.jpeg", // fallback default
       isUpcoming: new Date(newEvent.date) >= new Date(),
       status: new Date(newEvent.date) >= new Date() ? "Scheduled" : "Completed"
     };

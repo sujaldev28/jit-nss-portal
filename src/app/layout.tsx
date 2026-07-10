@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "JIT NSS",
     images: [
       {
-        url: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg",
+        url: "/images/gallery/7days nss camp.jpeg",
         width: 1200,
         height: 630,
         alt: "JIT NSS Volunteers Banner",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JIT NSS Unit | Nagpur",
     description: "National Service Scheme Unit of Jhulelal Institute of Technology, Nagpur.",
-    images: ["/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg"],
+    images: ["/images/gallery/7days nss camp.jpeg"],
   },
   manifest: "/manifest.json",
   icons: {

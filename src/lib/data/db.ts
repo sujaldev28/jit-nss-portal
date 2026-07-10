@@ -135,21 +135,21 @@ export const STUDENT_BENEFITS: Benefit[] = [
 
 // 3. Official 15 Activities
 export const OFFICIAL_ACTIVITIES: Activity[] = [
-  { id: "act-1", title: "Swachh Bharat Abhiyan", category: "Cleanliness", description: "Voluntary cleanliness drives inside JIT campus and in surrounding rural localities to spread general hygiene awareness.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM (1).jpeg" },
-  { id: "act-2", title: "Tree Plantation Drives", category: "Environment", description: "Sapling plantations in campus zones and adopted villages to enrich biodiversity and fight deforestation.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM.jpeg" },
-  { id: "act-3", title: "Blood Donation Camps", category: "Health", description: "Regular donor camps organized in association with blood banks to support blood banks and save lives.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM.jpeg" },
-  { id: "act-4", title: "Health Check-up Camps", category: "Health", description: "Free health screening camps addressing general health diagnostics in rural adopted communities.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM (1).jpeg" },
-  { id: "act-5", title: "Campus Cleanliness Drives", category: "Cleanliness", description: "Internal college campus cleanups coordinated regularly to maintain a hygienic learning environment.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg" },
-  { id: "act-6", title: "Environmental Awareness Campaigns", category: "Environment", description: "Door-to-door counseling in rural communities regarding composting and eliminating single-use plastics.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg" },
-  { id: "act-7", title: "Traffic Awareness Programmes", category: "Awareness", description: "Seminars and street drives highlighting basic safety guidelines, license compliance, and road traffic laws.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM.jpeg" },
-  { id: "act-8", title: "Yoga Day Celebrations", category: "Health", description: "Active assemblies observing International Day of Yoga to cultivate physical and mental wellness in students.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.11 PM.jpeg" },
-  { id: "act-9", title: "Road Safety Awareness", category: "Awareness", description: "Rallies organized with placards to sensitize commuters to wear helmets and follow lane discipline.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg" },
-  { id: "act-10", title: "Digital Literacy Drives", category: "Education", description: "Training sessions to introduce cashless payments, bank account safety, and essential online tools to villagers.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.04 PM.jpeg" },
-  { id: "act-11", title: "Rural Education", category: "Education", description: "Student-led primary schooling workshops and dynamic study groups organized in rural public schools.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM (1).jpeg" },
-  { id: "act-12", title: "Women Empowerment Initiatives", category: "Social Welfare", description: "Dedicated lectures and assemblies emphasizing self-help bank groups, rural health, and skill training.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg" },
-  { id: "act-13", title: "Social Awareness Campaigns", category: "Awareness", description: "Advocacy programs addressing social issues, constitutional principles, and community integration.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (1).jpeg" },
-  { id: "act-14", title: "Annadan (Food Distribution)", category: "Social Welfare", description: "Organized distribution of cooked meals to marginalized groups and rural families during camp campaigns.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM.jpeg" },
-  { id: "act-15", title: "Joy of Giving Activities", category: "Social Welfare", description: "Voluntary donations of books, stationery, and warm clothes to support local municipal school students.", imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM (1).jpeg" }
+  { id: "act-1", title: "Swachh Bharat Abhiyan", category: "Cleanliness", description: "Voluntary cleanliness drives inside JIT campus and in surrounding rural localities to spread general hygiene awareness.", imageUrl: "/images/gallery/awarness relly.jpeg" },
+  { id: "act-2", title: "Tree Plantation Drives", category: "Environment", description: "Sapling plantations in campus zones and adopted villages to enrich biodiversity and fight deforestation.", imageUrl: "/images/gallery/tree plantation post.jpeg" },
+  { id: "act-3", title: "Blood Donation Camps", category: "Health", description: "Regular donor camps organized in association with blood banks to support blood banks and save lives.", imageUrl: "/images/gallery/blood donation.jpeg" },
+  { id: "act-4", title: "Health Check-up Camps", category: "Health", description: "Free health screening camps addressing general health diagnostics in rural adopted communities.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
+  { id: "act-5", title: "Campus Cleanliness Drives", category: "Cleanliness", description: "Internal college campus cleanups coordinated regularly to maintain a hygienic learning environment.", imageUrl: "/images/gallery/environment day.jpeg" },
+  { id: "act-6", title: "Environmental Awareness Campaigns", category: "Environment", description: "Door-to-door counseling in rural communities regarding composting and eliminating single-use plastics.", imageUrl: "/images/gallery/plant awarness with villagers.jpeg" },
+  { id: "act-7", title: "Traffic Awareness Programmes", category: "Awareness", description: "Seminars and street drives highlighting basic safety guidelines, license compliance, and road traffic laws.", imageUrl: "/images/gallery/awarness relly.jpeg" },
+  { id: "act-8", title: "Yoga Day Celebrations", category: "Health", description: "Active assemblies observing International Day of Yoga to cultivate physical and mental wellness in students.", imageUrl: "/images/gallery/republic day.jpeg" },
+  { id: "act-9", title: "Road Safety Awareness", category: "Awareness", description: "Rallies organized with placards to sensitize commuters to wear helmets and follow lane discipline.", imageUrl: "/images/gallery/awarness relly.jpeg" },
+  { id: "act-10", title: "Digital Literacy Drives", category: "Education", description: "Training sessions to introduce cashless payments, bank account safety, and essential online tools to villagers.", imageUrl: "/images/gallery/cyber awarness program.jpeg" },
+  { id: "act-11", title: "Rural Education", category: "Education", description: "Student-led primary schooling workshops and dynamic study groups organized in rural public schools.", imageUrl: "/images/gallery/children learning nss.jpeg" },
+  { id: "act-12", title: "Women Empowerment Initiatives", category: "Social Welfare", description: "Dedicated lectures and assemblies emphasizing self-help bank groups, rural health, and skill training.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
+  { id: "act-13", title: "Social Awareness Campaigns", category: "Awareness", description: "Advocacy programs addressing social issues, constitutional principles, and community integration.", imageUrl: "/images/gallery/awarness relly.jpeg" },
+  { id: "act-14", title: "Annadan (Food Distribution)", category: "Social Welfare", description: "Organized distribution of cooked meals to marginalized groups and rural families during camp campaigns.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
+  { id: "act-15", title: "Joy of Giving Activities", category: "Social Welfare", description: "Voluntary donations of books, stationery, and warm clothes to support local municipal school students.", imageUrl: "/images/gallery/children day.jpeg" }
 ];
 
 // 4. Special NSS Camp Timeline Items
@@ -237,196 +237,187 @@ export const LEADERSHIP_PROFILES: FacultyLeader[] = [
   }
 ];
 
-// 8. Verified Past Events (ONLY using available media)
+// 8. Verified Past Events (ONLY using available media files in public/images/gallery)
 export const VERIFIED_PAST_EVENTS: PastEvent[] = [
   {
     id: "pe-1",
-    title: "Special NSS Camp - Village Adoption Lonara",
-    category: "Special Camp",
-    description: "Launch of rural outreach camp activities in Lonara adoption zone to conduct school repairs, local surveys, and digital literacy classes.",
+    title: "Special NSS Residential Camp (7 Days)",
+    category: "Camps",
+    description: "Annual 7-day NSS residential camp conducted at Lonara adopted village, focusing on village cleanliness, social audits, and rural outreach.",
     date: "2026-01-12",
-    location: "Lonara Village, Nagpur",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg"
+    location: "Lonara adopted Village, Nagpur",
+    imageUrl: "/images/gallery/7days nss camp.jpeg"
   },
   {
     id: "pe-2",
-    title: "NSS Volunteer Assembly and Group Briefing",
-    category: "Assembly",
-    description: "NSS student volunteers gathering for briefing and activity delegation before community campaigns.",
+    title: "NSS Social Awareness Rally",
+    category: "Events",
+    description: "A public awareness march coordinated by JIT NSS volunteers advocating for social harmony, digital literacy, and environmental care.",
     date: "2026-01-13",
-    location: "JIT Main Ground, Nagpur",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg"
+    location: "Lonara Village blocks",
+    imageUrl: "/images/gallery/awarness relly.jpeg"
   },
   {
     id: "pe-3",
-    title: "Campus Cleanliness Drive - Swachh Bharat Abhiyan",
-    category: "Cleanliness",
-    description: "JIT NSS volunteers cleaning secondary school compound to raise hygiene awareness among young students.",
-    date: "2026-02-22",
-    location: "Lonara Z.P. School",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM (1).jpeg"
+    title: "Blood Donation Drive - Phase 1",
+    category: "Photos",
+    description: "NSS volunteers coordinating and donating blood at the annual campus donor drive in association with local blood banks.",
+    date: "2025-09-24",
+    location: "JIT Main Auditorium",
+    imageUrl: "/images/gallery/blood donation.jpeg"
   },
   {
     id: "pe-4",
-    title: "Community Saplings Plantation Drive",
-    category: "Environment",
-    description: "Tree plantation drive executed in the campus perimeter and surrounding village borders by NSS officers and volunteers.",
-    date: "2026-03-05",
-    location: "JIT Campus perimeter",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.14 PM.jpeg"
+    title: "Blood Donation Drive - Phase 2",
+    category: "Photos",
+    description: "Second phase of the blood donation drive, witnessing active participation from Engineering and Management students.",
+    date: "2026-03-12",
+    location: "JIT Campus grounds",
+    imageUrl: "/images/gallery/blood donation 2.jpeg"
   },
   {
     id: "pe-5",
-    title: "Mega Blood Donation Camp",
-    category: "Health",
-    description: "Institutional blood collection drive hosted in JIT auditorium. Student and staff volunteers donating blood.",
-    date: "2026-03-12",
-    location: "JIT Main Auditorium",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.15 PM.jpeg"
+    title: "Emergency Blood Donation Session",
+    category: "Photos",
+    description: "An emergency blood donor mobilization drive to support local public hospitals during peak seasonal requirements.",
+    date: "2026-03-13",
+    location: "Nagpur Government Hospital",
+    imageUrl: "/images/gallery/blood donation (2).jpeg"
   },
   {
     id: "pe-6",
-    title: "Rural Health Check-up and Medicines Advisory",
-    category: "Health",
-    description: "Providing free health screening and wellness checkups for rural women and elderly in adopted villages.",
-    date: "2025-11-10",
-    location: "Lonara Community Center",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM (1).jpeg"
+    title: "Children's Day with Infocepts Foundation",
+    category: "Events",
+    description: "NSS unit collaborating with Infocepts Foundation to conduct educational workshops and distribute stationery for rural school students.",
+    date: "2025-11-14",
+    location: "Lonara Primary School",
+    imageUrl: "/images/gallery/children day x infocepts foundation.jpeg"
   },
   {
     id: "pe-7",
-    title: "Traffic Awareness Seminar & Safety Assembly",
-    category: "Awareness",
-    description: "Briefing student volunteers on road laws, traffic safety signs, and safe defensive driving behavior.",
-    date: "2025-12-05",
-    location: "JIT Seminar Hall",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.16 PM.jpeg"
+    title: "Children's Day Celebrations",
+    category: "Events",
+    description: "Celebrating Children's Day in the adopted village by conducting sports and creative arts sessions for children.",
+    date: "2025-11-14",
+    location: "Ghumthala Primary School",
+    imageUrl: "/images/gallery/children day.jpeg"
   },
   {
     id: "pe-8",
-    title: "NSS Volunteers Road Safety Rally",
-    category: "Awareness",
-    description: "Volunteers carrying safety slogans and posters in public spaces to advocate for helmet use.",
-    date: "2026-01-20",
-    location: "Nagpur Square borders",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.06 PM.jpeg"
+    title: "Rural Primary School Teaching Drive",
+    category: "Photos",
+    description: "Volunteers conducting primary educational classes, introducing basic science and hygiene habits to village kids.",
+    date: "2026-01-14",
+    location: "Lonara adopted Village School",
+    imageUrl: "/images/gallery/children learning nss.jpeg"
   },
   {
     id: "pe-9",
-    title: "Women Empowerment Awareness Campaign",
-    category: "Social Welfare",
-    description: "Seminars guiding rural women about financial banking, micro-financing schemes, and digital literacy.",
-    date: "2026-03-08",
+    title: "Cyber Security & Awareness Seminar",
+    category: "Events",
+    description: "A seminar on cyber security, safe digital banking, and mobile transaction guidelines for village residents.",
+    date: "2026-01-15",
     location: "Lonara Panchayat Bhavan",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (1).jpeg"
+    imageUrl: "/images/gallery/cyber awarness program.jpeg"
   },
   {
     id: "pe-10",
-    title: "NSS Youth Cleanliness Rally",
-    category: "Cleanliness",
-    description: "Youth week campaign marching for clean spaces and nasha mukti themes in rural wards.",
-    date: "2026-01-12",
-    location: "Lonara adopted Village Streets",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM (2).jpeg"
+    title: "World Environment Day Campaign",
+    category: "Photos",
+    description: "Celebrating Environment Day with cleanliness campaigns, plastic-free pledges, and tree sapling plantations.",
+    date: "2026-06-05",
+    location: "JIT Campus and surrounding zones",
+    imageUrl: "/images/gallery/environment day.jpeg"
   },
   {
     id: "pe-11",
-    title: "Environmental Conservation Rally",
-    category: "Environment",
-    description: "Outreach march spreading environment protection awareness with student posters and slogans.",
-    date: "2026-06-05",
-    location: "Nagpur Tech Park perimeter",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.07 PM.jpeg"
+    title: "Harit Maharashtra Tree Plantation Campaign",
+    category: "Camps",
+    description: "Participating in the state-wide Harit Maharashtra drive, planting native trees in deforested areas around Nagpur.",
+    date: "2026-07-01",
+    location: "Koradi Road reserve forest limits",
+    imageUrl: "/images/gallery/harit maharashtra campaign.jpeg"
   },
   {
     id: "pe-12",
-    title: "Joy of Giving - Books & Stationery Distribution",
-    category: "Social Welfare",
-    description: "Volunteers distributing stationery, books, and clothes to village primary school kids.",
-    date: "2026-01-15",
-    location: "Lonara Primary School",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM (1).jpeg"
+    title: "Independence Day Social Outreach",
+    category: "Events",
+    description: "Independence Day flag hoisting followed by a community outreach campaign to share national values in rural schools.",
+    date: "2025-08-15",
+    location: "JIT Main Grounds",
+    imageUrl: "/images/gallery/independence day.jpeg"
   },
   {
     id: "pe-13",
-    title: "Annadan Seva - Food Distribution Camp",
-    category: "Social Welfare",
-    description: "Volunteers coordinating cooked meals distribution to needy rural families.",
-    date: "2026-01-16",
-    location: "Lonara outer community hubs",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.43.08 PM.jpeg"
+    title: "Independence Day Commemoration Rally",
+    category: "Events",
+    description: "Patriotic rally conducted by active NSS volunteers to promote national integration and civic responsibility.",
+    date: "2025-08-15",
+    location: "Lonara Village Streets",
+    imageUrl: "/images/gallery/Independance Day.jpeg"
   },
   {
     id: "pe-14",
-    title: "International Yoga Day Assembly",
-    category: "Health",
-    description: "Observing Yoga Day with structured breathing techniques and yoga postures inside campus assemblies.",
-    date: "2025-06-21",
-    location: "JIT Main Hall",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.11 PM.jpeg"
+    title: "Independence Day Digital Awareness Campaign",
+    category: "Events",
+    description: "Creating and spreading digital awareness posters and guidelines for Independence Day observances.",
+    date: "2025-08-14",
+    location: "JIT NSS Digital Cell",
+    imageUrl: "/images/gallery/independance day post.jpeg"
   },
   {
     id: "pe-15",
-    title: "Yoga Day Wellness Session",
-    category: "Health",
-    description: "Collective physical postures demo session coordinated by NSS officer for JIT students.",
-    date: "2025-06-21",
-    location: "JIT Assembly Grounds",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.44.12 PM.jpeg"
+    title: "Kargil Vijay Diwas Memorial Service",
+    category: "Awards",
+    description: "Solemn assembly to pay respects to the heroic armed forces of India, followed by a local public service pledge.",
+    date: "2025-07-26",
+    location: "JIT Seminar Hall",
+    imageUrl: "/images/gallery/kargil day.jpeg"
   },
   {
     id: "pe-16",
-    title: "Digital Literacy & Village Mobile Survey",
-    category: "Education",
-    description: "Teaching smartphone functions, bank logins, and net safety tips to adopted village residents.",
-    date: "2026-01-14",
-    location: "Lonara Village blocks",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.04 PM.jpeg"
+    title: "Kargil Vijay Diwas Remembrance Drive",
+    category: "Events",
+    description: "Volunteers presenting tribute stories and conducting patriotic awareness campaigns in local high schools.",
+    date: "2025-07-26",
+    location: "Lonara Secondary High School",
+    imageUrl: "/images/gallery/kargil day (2).jpeg"
   },
   {
     id: "pe-17",
-    title: "Rural Development Programme Seminar",
-    category: "Social Welfare",
-    description: "Discussion with local gram panchayat representatives detailing village development roadmaps.",
-    date: "2026-01-15",
-    location: "Lonara Village Hall",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (1).jpeg"
+    title: "Plantation Awareness & Seed Distribution",
+    category: "Camps",
+    description: "Interactive awareness session with local villagers, detailing soil fertility and donating plant seeds for home gardens.",
+    date: "2026-01-16",
+    location: "Ghumthala adopted Village",
+    imageUrl: "/images/gallery/plant awarness with villagers.jpeg"
   },
   {
     id: "pe-18",
-    title: "Village adopted Camp Assembly",
-    category: "Special Camp",
-    description: "Evening community interactive session regarding clean sanitation and school beautification.",
-    date: "2026-01-16",
-    location: "Ghumthala Panchayat Area",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM (2).jpeg"
+    title: "Republic Day Parade & Social Drive",
+    category: "Events",
+    description: "Republic Day parade by NSS unit followed by a cleanliness shramdaan in public parks.",
+    date: "2026-01-26",
+    location: "JIT Campus and Lonara",
+    imageUrl: "/images/gallery/republic day.jpeg"
   },
   {
     id: "pe-19",
-    title: "Rural School Wall Painting and Beautification",
-    category: "Education",
-    description: "Volunteers painting educational charts and graphics on the school perimeter walls.",
-    date: "2026-01-17",
-    location: "Lonara Public Primary School",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.05 PM.jpeg"
+    title: "Tree Plantation with Infocepts Foundation",
+    category: "Camps",
+    description: "A joint tree planting drive executed with Infocepts Foundation, targeting green canopy expansion around the adopted villages.",
+    date: "2025-07-15",
+    location: "Lonara Village borders",
+    imageUrl: "/images/gallery/tree plantation drive x infocepts foundation.jpeg"
   },
   {
     id: "pe-20",
-    title: "Special Camp Lonara Volunteers Group Photo",
-    category: "Special Camp",
-    description: "Group photo of student coordinators and program officer in Lonara special camp assembly.",
-    date: "2026-01-18",
-    location: "Lonara adopted Village Center",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.36.13 PM.jpeg"
-  },
-  {
-    id: "pe-21",
-    title: "JIT NSS Main Banner Group Assembly",
-    category: "Assembly",
-    description: "Official banner group portrait of active volunteers during the launching of special camps.",
-    date: "2026-01-12",
-    location: "JIT Campus Grounds",
-    imageUrl: "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg"
+    title: "Tree Plantation Campaign Launch",
+    category: "Photos",
+    description: "Inaugurative plantation drive and campaign banner unveiling to mark the onset of monsoon green drives.",
+    date: "2025-07-10",
+    location: "JIT Campus perimeter",
+    imageUrl: "/images/gallery/tree plantation post.jpeg"
   }
 ];
 
@@ -466,7 +457,7 @@ export const OFFICIAL_NEWS: NewsItem[] = [
   {
     id: "n-1",
     title: "Official Enrollment Notice: NSS Unit JIT Registrations Open",
-    content: "Jhulelal Institute of Technology NSS Unit announces fresh volunteer enrollment. Registrations are open to technical and management department candidates. Selected candidates will participate in community services. Enroll online or submit physical forms to the Program Office by August 10, 2026.",
+    content: "Jhulelal Institute of Technology NSS Unit announces fresh volunteer enrollment. Registrations are open to technical and management department candidates. Selected volunteers will participate in community service programs. Enroll online or submit physical forms to the Program Office by August 10, 2026.",
     date: "2026-07-10",
     category: "Recruitment",
     isFeatured: true

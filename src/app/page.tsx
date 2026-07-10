@@ -14,8 +14,8 @@ export default function HomePage() {
   const [heroIndex, setHeroIndex] = useState(0);
 
   const heroBanners = [
-    "/images/gallery/WhatsApp Image 2026-07-10 at 8.34.56 PM.jpeg",
-    "/images/gallery/WhatsApp Image 2026-07-10 at 8.45.20 PM.jpeg"
+    "/images/gallery/7days nss camp.jpeg",
+    "/images/gallery/independence day.jpeg"
   ];
 
   useEffect(() => {
