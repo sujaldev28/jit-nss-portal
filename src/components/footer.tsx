@@ -41,7 +41,7 @@ export default function Footer() {
             <span className="text-xs uppercase font-bold tracking-widest text-slate-500">Recognitions</span>
             <div className="flex gap-4 items-center">
               <img src="/images/logos/naac.png" alt="Accredited with Grade A+ by NAAC" className="h-10 object-contain brightness-95 opacity-80" />
-              <img src="/images/logos/nba.png" alt="NBA Accredited" className="h-10 object-contain brightness-95 opacity-80" />
+              <img src="/images/logos/nba.png" alt="Accredited by National Board of Accreditation (NBA)" className="h-10 object-contain brightness-95 opacity-80" />
               <img src="/images/logos/mybharatlogo_opt_2x.png" alt="My Bharat Partner" className="h-8 object-contain brightness-95 opacity-80" />
             </div>
           </div>

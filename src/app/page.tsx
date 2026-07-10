@@ -79,7 +79,7 @@ export default function HomePage() {
               Jhulelal Institute of Technology (JIT), Nagpur
             </span>
             <span className="block text-[10px] text-nss-gold font-bold uppercase tracking-wider mt-1.5 leading-none">
-              Autonomous Institute &bull; Accredited with Grade A+ by NAAC
+              Autonomous Institute &bull; Accredited with Grade A+ by NAAC &bull; NBA Accredited Programs
             </span>
           </motion.p>
 
