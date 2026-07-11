@@ -19,7 +19,6 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [showJoinModal, setShowJoinModal] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -181,13 +180,13 @@ export default function Navbar() {
           )}
 
           {/* Join NSS Button */}
-          <button
-            onClick={() => setShowJoinModal(true)}
+          <Link
+            href="/join-nss"
             className="hidden items-center gap-1.5 rounded-full bg-nss-red px-5 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-red-700 hover:scale-105 active:scale-95 sm:flex"
           >
             <UserCheck className="h-4 w-4" />
             Join NSS
-          </button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -262,13 +261,14 @@ export default function Navbar() {
               </Link>
 
               <div className="pt-2">
-                <button
-                  onClick={() => { setMobileMenuOpen(false); setShowJoinModal(true); }}
+                <Link
+                  href="/join-nss"
+                  onClick={() => setMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-nss-red py-3 text-center text-sm font-bold text-white shadow-md"
                 >
                   <UserCheck className="h-4 w-4" />
                   Join NSS Unit JIT
-                </button>
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -276,55 +276,7 @@ export default function Navbar() {
       </AnimatePresence>
     </header>
 
-    {/* Join NSS Closed Modal */}
-    <AnimatePresence>
-      {showJoinModal && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-neutral-950/65 backdrop-blur-sm"
-          onClick={() => setShowJoinModal(false)}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: "spring", damping: 25 }}
-            onClick={(e) => e.stopPropagation()}
-            className="bg-card border border-border/80 rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl relative"
-          >
-            <button
-              onClick={() => setShowJoinModal(false)}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Close modal"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="flex justify-center">
-              <div className="h-16 w-16 rounded-2xl bg-nss-gold/10 border border-nss-gold/25 flex items-center justify-center">
-                <Clock className="h-8 w-8 text-nss-gold" />
-              </div>
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-2xl font-extrabold text-foreground tracking-tight">Registrations Closed</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-medium">
-                NSS inductions for <strong className="text-foreground">2026–27</strong> are now closed.
-              </p>
-              <p className="text-xs text-muted-foreground/80 leading-relaxed font-medium">
-                Please wait for the next academic year&apos;s enrollment cycle. New inductions will be announced on this portal.
-              </p>
-            </div>
-            <button
-              onClick={() => setShowJoinModal(false)}
-              className="w-full rounded-2xl bg-accent px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-accent/90 transition-all"
-            >
-              Got it, I&apos;ll wait!
-            </button>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+
   </>
   );
 }
