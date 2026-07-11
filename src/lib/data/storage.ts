@@ -33,7 +33,7 @@ const KEYS = {
   CAMP_TIMELINE: "jit_nss_camp_timeline",
   ADOPTED_VILLAGES: "jit_nss_adopted_villages",
   LEADERSHIP: "jit_nss_leadership_v3",
-  PAST_EVENTS: "jit_nss_past_events",
+  PAST_EVENTS: "jit_nss_past_events_v3",
   UPCOMING_OBSERVANCES: "jit_nss_upcoming_observances",
   DOWNLOADS: "jit_nss_downloads",
   CERTIFICATES: "jit_nss_certificates",

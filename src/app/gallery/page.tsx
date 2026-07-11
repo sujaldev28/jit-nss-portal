@@ -9,22 +9,23 @@ import CustomLightbox from "@/components/custom-lightbox";
 export default function GalleryPage() {
   const { pastEvents: gallery } = useNssData();
   const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [activeYear, setActiveYear] = useState<string>("All");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
-  const categories = ["All", "Photos", "Camps", "Events", "Awards"];
-  const years = ["All", "2026", "2025"];
-
   // Filter gallery items
   const filteredGallery = useMemo(() => {
-    return gallery.filter((item) => {
-      const matchesCategory = activeCategory === "All" || item.category === activeCategory;
-      const itemYear = new Date(item.date).getFullYear().toString();
-      const matchesYear = activeYear === "All" || itemYear === activeYear;
-      return matchesCategory && matchesYear;
-    });
-  }, [gallery, activeCategory, activeYear]);
+    if (activeCategory === "All") return gallery;
+    if (activeCategory === "Camp") {
+      return gallery.filter((item) => {
+        const title = item.title.toLowerCase();
+        const desc = item.description.toLowerCase();
+        const cat = item.category.toLowerCase();
+        const id = item.id.toLowerCase();
+        return title.includes("camp") || desc.includes("camp") || cat.includes("camp") || id.includes("camp");
+      });
+    }
+    return gallery;
+  }, [gallery, activeCategory]);
 
   // Lightbox handlers
   const openLightbox = (index: number) => {
@@ -61,14 +62,14 @@ export default function GalleryPage() {
           </p>
         </div>
 
-        {/* Double Filters Bar */}
+        {/* Filters & Academic Year Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 border-y border-border py-4">
-          {/* Categories */}
+          {/* Filters */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-              <Filter className="h-3.5 w-3.5" /> Category:
+              <Filter className="h-3.5 w-3.5" /> Filter:
             </span>
-            {categories.map((cat) => (
+            {["All", "Camp"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
@@ -83,24 +84,14 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          {/* Years */}
+          {/* Academic Year Label */}
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-bold text-muted-foreground uppercase">
-              Year:
+              Academic Year:
             </span>
-            {years.map((yr) => (
-              <button
-                key={yr}
-                onClick={() => setActiveYear(yr)}
-                className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all ${
-                  activeYear === yr 
-                    ? "bg-nss-red text-white shadow-sm" 
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
+            <span className="rounded-full bg-nss-red text-white shadow-sm px-4 py-1.5 text-xs font-bold">
+              2025-2026
+            </span>
           </div>
         </div>
 

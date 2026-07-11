@@ -523,8 +523,8 @@ export default function CommitteeRevealPage() {
     } else {
       setCustomYear("3rd Year");
     }
-    // Set default department
-    setCustomDept("Computer Science & Engineering");
+    // Set default department empty so user can fill it
+    setCustomDept("");
     
     triggerVerificationSequence();
   };
@@ -610,7 +610,7 @@ export default function CommitteeRevealPage() {
     if (!selectedMember) return;
 
     let width = 1080;
-    let height = 1440; // Default ID (3:4)
+    let height = 1440; // Default ID
 
     if (aspectRatio === "post") {
       width = 1080;
@@ -621,9 +621,6 @@ export default function CommitteeRevealPage() {
     } else if (aspectRatio === "linkedin") {
       width = 1200;
       height = 630;
-    } else if (aspectRatio === "id") {
-      width = 1080;
-      height = 1440;
     }
 
     const canvas = document.createElement("canvas");
@@ -632,21 +629,7 @@ export default function CommitteeRevealPage() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const theme = CARD_THEMES[cardTheme] || CARD_THEMES["classic-blue"];
-
-    // Draw background using active theme and background type
-    theme.canvasColors.fillBackground(ctx, width, height, cardBg);
-
-    // Draw professional border frame
-    ctx.strokeStyle = theme.canvasColors.cardBorder;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(30, 30, width - 60, height - 60);
-
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(42, 42, width - 84, height - 84);
-
-    // Load Logos & Photos and draw remaining layout
+    // Load Assets
     const nssLogo = new Image();
     const jitLogo = new Image();
     const memberPhoto = new Image();
@@ -662,7 +645,7 @@ export default function CommitteeRevealPage() {
     nssLogo.onload = checkAssetsAndDraw;
     jitLogo.onload = checkAssetsAndDraw;
     memberPhoto.onload = checkAssetsAndDraw;
-
+    
     nssLogo.onerror = checkAssetsAndDraw;
     jitLogo.onerror = checkAssetsAndDraw;
     memberPhoto.onerror = () => {
@@ -674,249 +657,276 @@ export default function CommitteeRevealPage() {
     memberPhoto.src = uploadedImage || `/images/commitee/${selectedMember.name}.png`;
 
     const drawAllLayout = () => {
-      const logoY = aspectRatio === "story" ? 140 : (aspectRatio === "id" ? 110 : 80);
-      
-      // Draw Logos
-      ctx.drawImage(nssLogo, 75, logoY - 10, 85, 85);
-      ctx.drawImage(jitLogo, width - 160, logoY - 10, 85, 75);
+      const S = width / 1080;
+      const cx = width / 2;
+      const isStory = aspectRatio === "story";
+      const isLinkedIn = aspectRatio === "linkedin";
 
-      // Header Text
-      ctx.textAlign = "center";
-      ctx.fillStyle = theme.canvasColors.textPrimary;
-      ctx.font = "bold 17px sans-serif";
-      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY, NAGPUR", width / 2, logoY + 15);
-      
-      ctx.font = "bold 19px sans-serif";
-      ctx.fillStyle = theme.canvasColors.accent;
-      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, logoY + 44);
+      // ── LAYER 1: RICH BACKGROUND ─────────────────────────────────────────
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#050d1a");
+      bgGrad.addColorStop(0.55, "#030807");
+      bgGrad.addColorStop(1, "#0d0514");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
 
-      ctx.font = "bold 13px sans-serif";
-      ctx.fillStyle = theme.canvasColors.textSecondary;
-      ctx.fillText("OFFICIAL APPOINTMENT & IDENTITY CARD · 2026–2027", width / 2, logoY + 68);
-
-      // Motto divider
-      ctx.strokeStyle = theme.canvasColors.cardBorder;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(120, logoY + 95);
-      ctx.lineTo(width - 120, logoY + 95);
-      ctx.stroke();
-
-      ctx.font = "bold 14px sans-serif";
-      ctx.fillStyle = theme.canvasColors.accent;
-      ctx.fillText(`MOTTO: "NOT ME BUT YOU"`, width / 2, logoY + 120);
-
-      if (aspectRatio === "id" || aspectRatio === "story") {
-        const photoSize = aspectRatio === "id" ? 340 : 380;
-        const photoY = aspectRatio === "id" ? 330 : 380;
-        const photoX = width / 2 - photoSize / 2;
-
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
-        ctx.clip();
-
-        const drawW = photoSize * imageZoom;
-        const drawH = photoSize * imageZoom;
-        const canvasOffsetX = imageOffsetX * (photoSize / 150);
-        const canvasOffsetY = imageOffsetY * (photoSize / 150);
-        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
-        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
-        
-        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
-        ctx.restore();
-
-        const textStartY = photoY + photoSize + 60;
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 38px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), width / 2, textStartY);
-
-        ctx.fillStyle = theme.canvasColors.accent;
-        ctx.font = "bold 24px sans-serif";
-        ctx.fillText(selectedMember.position, width / 2, textStartY + 45);
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "17px sans-serif";
-        ctx.fillText(`Department: ${customDept}`, width / 2, textStartY + 85);
-        ctx.fillText(`Academic Year: ${customYear}`, width / 2, textStartY + 115);
-
-        const badgeY = textStartY + 155;
-        ctx.fillStyle = theme.canvasColors.cardBorder;
-        ctx.fillRect(width / 2 - 170, badgeY, 340, 44);
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(width / 2 - 170, badgeY, 340, 44);
-        
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 13px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED LEADER ⭐", width / 2, badgeY + 27);
-
-        const sigY = height - 150;
-        ctx.strokeStyle = theme.canvasColors.cardBorder;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(110, sigY); ctx.lineTo(360, sigY);
-        ctx.moveTo(width - 360, sigY); ctx.lineTo(width - 110, sigY);
-        ctx.stroke();
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "13px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 235, sigY + 25);
-        ctx.font = "11px sans-serif";
-        ctx.fillText("NSS PROGRAM OFFICER", 235, sigY + 44);
-
-        ctx.font = "13px sans-serif";
-        ctx.fillText("DR. NARENDRA BAWANE", width - 235, sigY + 25);
-        ctx.font = "11px sans-serif";
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 235, sigY + 44);
-
-        ctx.font = "11px sans-serif";
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.fillText("JIT NSS Student Committee 2026–2027 · Verified Official Appointment Document", width / 2, height - 45);
-
-      } else if (aspectRatio === "post") {
-        const photoSize = 300;
-        const photoX = 100;
-        const photoY = 280;
-
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
-        ctx.clip();
-
-        const drawW = photoSize * imageZoom;
-        const drawH = photoSize * imageZoom;
-        const canvasOffsetX = imageOffsetX * (photoSize / 150);
-        const canvasOffsetY = imageOffsetY * (photoSize / 150);
-        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
-        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
-        
-        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
-        ctx.restore();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 34px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), 440, 340);
-
-        ctx.fillStyle = theme.canvasColors.accent;
-        ctx.font = "bold 22px sans-serif";
-        ctx.fillText(selectedMember.position, 440, 385);
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "16px sans-serif";
-        ctx.fillText(`Dept: ${customDept}`, 440, 435);
-        ctx.fillText(`Year: ${customYear}`, 440, 465);
-
-        ctx.fillStyle = theme.canvasColors.cardBorder;
-        ctx.fillRect(440, 505, 260, 40);
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(440, 505, 260, 40);
-        
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 12px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", 460, 530);
-
-        ctx.textAlign = "center";
-        ctx.strokeStyle = theme.canvasColors.cardBorder;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(110, 830); ctx.lineTo(360, 830);
-        ctx.moveTo(width - 360, 830); ctx.lineTo(width - 110, 830);
-        ctx.stroke();
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "12px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 235, 855);
-        ctx.font = "11px sans-serif";
-        ctx.fillText("NSS PROGRAM OFFICER", 235, 870);
-
-        ctx.font = "12px sans-serif";
-        ctx.fillText("DR. NARENDRA BAWANE", width - 235, 855);
-        ctx.font = "11px sans-serif";
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 235, 870);
-
-        ctx.font = "11px sans-serif";
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.fillText("JIT NSS Student Committee 2026–2027 · Verified Official Document", width / 2, 1020);
-
-      } else {
-        const photoSize = 240;
-        const photoX = 110;
-        const photoY = 240;
-
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
-        ctx.clip();
-
-        const drawW = photoSize * imageZoom;
-        const drawH = photoSize * imageZoom;
-        const canvasOffsetX = imageOffsetX * (photoSize / 150);
-        const canvasOffsetY = imageOffsetY * (photoSize / 150);
-        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
-        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
-        
-        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
-        ctx.restore();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 32px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), 390, 280);
-
-        ctx.fillStyle = theme.canvasColors.accent;
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillText(selectedMember.position, 390, 320);
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "15px sans-serif";
-        ctx.fillText(`Dept: ${customDept}`, 390, 365);
-        ctx.fillText(`Year: ${customYear}`, 390, 390);
-
-        ctx.fillStyle = theme.canvasColors.cardBorder;
-        ctx.fillRect(390, 425, 260, 38);
-        ctx.strokeStyle = theme.canvasColors.accent;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(390, 425, 260, 38);
-        ctx.fillStyle = theme.canvasColors.textPrimary;
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", 410, 448);
-
-        ctx.textAlign = "center";
-        ctx.strokeStyle = theme.canvasColors.cardBorder;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(110, 535); ctx.lineTo(310, 535);
-        ctx.moveTo(width - 310, 535); ctx.lineTo(width - 110, 535);
-        ctx.stroke();
-
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.font = "11px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 210, 555);
-        ctx.fillText("NSS PROGRAM OFFICER", 210, 568);
-
-        ctx.fillText("DR. NARENDRA BAWANE", width - 210, 555);
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 210, 568);
-
-        ctx.font = "11px sans-serif";
-        ctx.fillStyle = theme.canvasColors.textSecondary;
-        ctx.fillText("JIT NSS Student Committee 2026–2027 · Official Record", width / 2, 605);
+      // Subtle dot pattern watermark
+      ctx.fillStyle = "rgba(251,191,36,0.04)";
+      for (let gx = 0; gx < width; gx += 36 * S) {
+        for (let gy = 0; gy < height; gy += 36 * S) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 2 * S, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
+      // Gold double border frame
+      const bm = 28 * S;
+      ctx.strokeStyle = "rgba(251,191,36,0.55)";
+      ctx.lineWidth = 3 * S;
+      ctx.strokeRect(bm, bm, width - bm * 2, height - bm * 2);
+      ctx.strokeStyle = "rgba(251,191,36,0.15)";
+      ctx.lineWidth = 1 * S;
+      ctx.strokeRect(bm + 8 * S, bm + 8 * S, width - (bm + 8 * S) * 2, height - (bm + 8 * S) * 2);
+
+      // Corner star accents
+      const drawStar = (x: number, y: number, r: number) => {
+        const spikes = 5;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        for (let i = 0; i < 2 * spikes; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.42;
+          const px = x + Math.cos(i * step - Math.PI / 2) * rad;
+          const py = y + Math.sin(i * step - Math.PI / 2) * rad;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      };
+      ctx.fillStyle = "rgba(251,191,36,0.22)";
+      drawStar(62 * S, 62 * S, 22 * S);
+      drawStar(width - 62 * S, 62 * S, 18 * S);
+      drawStar(62 * S, height - 62 * S, 18 * S);
+      drawStar(width - 62 * S, height - 62 * S, 22 * S);
+
+      // ── LAYER 2: HEADER ──────────────────────────────────────────────────
+      let curY = isLinkedIn ? 60 * S : isStory ? 50 * S : 85 * S; // Moved upward further
+      const logoMargin = isStory ? 20 * S : 68 * S; // Moved closer to edge
+      const logoSize = isLinkedIn ? 75 * S : isStory ? 120 * S : 95 * S;
+
+      ctx.drawImage(jitLogo, logoMargin, curY, logoSize, logoSize * 0.9);
+      ctx.drawImage(nssLogo, width - logoMargin - logoSize, curY, logoSize, logoSize);
+
+      // Center header text
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      
+      // Calculate font size to fit gracefully between logos
+      const instFS = isStory ? 40 * S : 28 * S; // Decreased to prevent overlap
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 ${instFS}px "Times New Roman", serif`;
+      ctx.letterSpacing = `${1 * S}px`; // Increased letter spacing
+      const instY = curY + logoSize * 0.35;
+      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY", cx, instY);
+      
+      ctx.fillStyle = "#D4AF37";
+      const subFS = isStory ? 60 * S : 17 * S; // Increased even more
+      ctx.font = `700 ${subFS}px "Times New Roman", serif`; // Bolder
+      ctx.letterSpacing = `${1.5 * S}px`; // Increased letter spacing
+      const subY = instY + (instFS / 2) + (subFS / 2) + (isStory ? 22 * S : 4 * S); // Added more vertical spacing
+      ctx.fillText("National Service Scheme", cx, subY);
+      ctx.letterSpacing = "0px"; // Reset
+
+      // Header divider
+      curY += logoSize + (isLinkedIn ? 16 * S : isStory ? 35 * S : 34 * S);
+      ctx.strokeStyle = "rgba(251,191,36,0.45)";
+      ctx.lineWidth = 1.5 * S;
+      ctx.beginPath();
+      ctx.moveTo(logoMargin, curY);
+      ctx.lineTo(width - logoMargin, curY);
+      ctx.stroke();
+      curY += isLinkedIn ? 18 * S : isStory ? 40 * S : 36 * S;
+
+      // ── BADGE ────────────────────────────────────────────────────────────
+      const badgeW = isLinkedIn ? 280 * S : isStory ? 360 * S : 310 * S;
+      const badgeH = isLinkedIn ? 38 * S : isStory ? 58 * S : 46 * S;
+      const badgeGrad = ctx.createLinearGradient(cx - badgeW / 2, 0, cx + badgeW / 2, 0);
+      badgeGrad.addColorStop(0, "rgba(16,185,129,0.35)");
+      badgeGrad.addColorStop(1, "rgba(251,191,36,0.25)");
+      ctx.fillStyle = badgeGrad;
+      ctx.beginPath();
+      ctx.roundRect(cx - badgeW / 2, curY, badgeW, badgeH, badgeH / 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251,191,36,0.7)";
+      ctx.lineWidth = 1.5 * S;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `bold ${isStory ? 20 * S : 15 * S}px "Times New Roman", serif`;
+      ctx.fillText("✦  OFFICIALLY APPOINTED  ✦", cx, curY + badgeH / 2);
+      curY += badgeH + (isLinkedIn ? 18 * S : isStory ? 45 * S : 50 * S);
+
+      // ── LAYER 3: PROFILE PHOTO ───────────────────────────────────────────
+      const photoRadius = isLinkedIn ? width * 0.13 : isStory ? width * 0.31 : width * 0.22;
+      const photoCY = curY + photoRadius;
+
+      // Radial glow behind photo
+      const glowRad = ctx.createRadialGradient(cx, photoCY, photoRadius * 0.1, cx, photoCY, photoRadius * 2.2);
+      glowRad.addColorStop(0, "rgba(251,191,36,0.25)");
+      glowRad.addColorStop(0.5, "rgba(251,130,36,0.10)");
+      glowRad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glowRad;
+      ctx.fillRect(cx - photoRadius * 2.5, photoCY - photoRadius * 2.5, photoRadius * 5, photoRadius * 5);
+
+      // Drop shadow gold ring
+      ctx.shadowColor = "rgba(251,191,36,0.6)";
+      ctx.shadowBlur = 30 * S;
+      ctx.beginPath();
+      ctx.arc(cx, photoCY, photoRadius + 5 * S, 0, Math.PI * 2);
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 5 * S;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent";
+
+      // Circular clipped photo
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, photoCY, photoRadius, 0, Math.PI * 2);
+      ctx.clip();
+      const dW = photoRadius * 2 * imageZoom;
+      const dH = photoRadius * 2 * imageZoom;
+      const offX = imageOffsetX * (photoRadius * 2 / 150);
+      const offY = imageOffsetY * (photoRadius * 2 / 150);
+      ctx.drawImage(memberPhoto, cx - photoRadius - dW / 2 + photoRadius + offX, photoCY - dH / 2 + offY, dW, dH);
+      ctx.restore();
+
+      curY = photoCY + photoRadius + (isLinkedIn ? 22 * S : isStory ? 55 * S : 55 * S);
+
+      // ── NAME (ADAPTIVE TYPOGRAPHY) ───────────────────────────────────────
+      let baseNameFS = isLinkedIn ? 36 * S : isStory ? 70 * S : 48 * S;
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "middle";
+      const nameStr = selectedMember.name.toUpperCase();
+      
+      if (isStory && nameStr.length > 18) {
+        const parts = nameStr.split(" ");
+        if (parts.length > 1) {
+          const mid = Math.ceil(parts.length / 2);
+          const line1 = parts.slice(0, mid).join(" ");
+          const line2 = parts.slice(mid).join(" ");
+          const fs = baseNameFS * 0.85;
+          ctx.font = `900 ${fs}px "Times New Roman", serif`;
+          
+          const w1 = ctx.measureText(line1).width;
+          ctx.fillText("⭐", cx - w1/2 - 45 * S, curY);
+          ctx.fillText(line1, cx, curY);
+          ctx.fillText("⭐", cx + w1/2 + 45 * S, curY);
+          
+          curY += fs * 1.5; // Increased line-height
+          ctx.fillText(line2, cx, curY);
+          curY += fs * 1.5; // Increased line-height
+        } else {
+          const fs = baseNameFS * 0.7;
+          ctx.font = `900 ${fs}px "Times New Roman", serif`;
+          const w = ctx.measureText(nameStr).width;
+          ctx.fillText("⭐", cx - w/2 - 45 * S, curY);
+          ctx.fillText(nameStr, cx, curY);
+          ctx.fillText("⭐", cx + w/2 + 45 * S, curY);
+          curY += fs * 1.5;
+        }
+      } else {
+        ctx.font = `900 ${baseNameFS}px "Times New Roman", serif`;
+        const w = ctx.measureText(nameStr).width;
+        ctx.fillText("⭐", cx - w/2 - 50 * S, curY);
+        ctx.fillText(nameStr, cx, curY);
+        ctx.fillText("⭐", cx + w/2 + 50 * S, curY);
+        curY += baseNameFS * 1.4;
+      }
+
+      // ── ROLE ─────────────────────────────────────────────────────────────
+      curY += isStory ? 15 * S : 0;
+      const roleFontSize = isLinkedIn ? 20 * S : isStory ? 45 * S : 24 * S;
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = `bold ${roleFontSize}px "Times New Roman", serif`;
+      ctx.fillText(selectedMember.position.toUpperCase(), cx, curY);
+      curY += roleFontSize * 1.8;
+
+      // ── CONGRATS ─────────────────────────────────────────────────────────
+      const congFS = isStory ? 38 * S : 24 * S; 
+      curY += isStory ? 35 * S : 20 * S; // margin-top
+      ctx.fillStyle = "#E0E0E0";
+      ctx.font = `500 ${congFS}px "Times New Roman", serif`;
+      ctx.fillText("Congratulations & welcome to Team JIT NSS 2026-27", cx, curY);
+      curY += isStory ? 35 * S : 20 * S; // margin-bottom
+      curY += congFS; // To account for text height
+
+      // ── DEPT / YEAR CHIPS ────────────────────────────────────────────────
+      const chipFS = isStory ? 28 * S : 18 * S;
+      ctx.font = `600 ${chipFS}px "Times New Roman", serif`;
+      const dept = customDept || "Your Department";
+      const yr = customYear || "2nd Year";
+      const chipH = isStory ? chipFS * 2.5 : chipFS * 2.2;
+      const deptW = ctx.measureText(dept).width + (isStory ? 45 * S : 28 * S);
+      const yrW = ctx.measureText(yr).width + (isStory ? 45 * S : 28 * S);
+      const gap = isStory ? 20 * S : 14 * S;
+      const chipTotalW = deptW + yrW + gap;
+      const chipStartX = cx - chipTotalW / 2;
+
+      const drawChip = (text: string, x: number, w: number) => {
+        ctx.fillStyle = "rgba(255,255,255,0.07)";
+        ctx.beginPath();
+        ctx.roundRect(x, curY - chipH * 0.68, w, chipH, chipH / 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251,191,36,0.3)";
+        ctx.lineWidth = 1 * S;
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.textAlign = "center";
+        ctx.font = `600 ${chipFS}px "Times New Roman", serif`;
+        ctx.fillText(text, x + w / 2, curY);
+      };
+      drawChip(dept, chipStartX, deptW);
+      drawChip(yr, chipStartX + deptW + gap, yrW);
+      curY += chipH * 1.6 + (isStory ? 55 * S : isLinkedIn ? 12 * S : 45 * S); 
+
+      // ── FOOTER ───────────────────────────────────────────────────────────
+      // Divider
+      ctx.strokeStyle = "rgba(251,191,36,0.4)";
+      ctx.lineWidth = 1.5 * S;
+      ctx.beginPath();
+      ctx.moveTo(120 * S, curY);
+      ctx.lineTo(width - 120 * S, curY);
+      ctx.stroke();
+      curY += isLinkedIn ? 16 * S : isStory ? 40 * S : 35 * S;
+
+      // Motto
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = `italic bold ${isLinkedIn ? 17 * S : isStory ? 65 * S : 20 * S}px "Times New Roman", serif`; // Increased by ~25%
+      ctx.textAlign = "center";
+      ctx.fillText('" Not Me, But You "', cx, curY);
+      curY += isLinkedIn ? 22 * S : isStory ? 55 * S : 42 * S; // Increased spacing slightly
+
+      // Crest row
+      const flSize = isLinkedIn ? 22 * S : isStory ? 65 * S : 28 * S; // Increased icons by ~18%
+      const flText = "JIT NSS UNIT  •  TENURE 2026-27";
+      ctx.font = `bold ${isLinkedIn ? 12 * S : isStory ? 31 * S : 14 * S}px "Times New Roman", serif`; // Increased by ~20%
+      const flW = ctx.measureText(flText).width;
+      const flTotal = flSize * 2 + 20 * S + flW;
+      const flX = cx - flTotal / 2;
+      ctx.drawImage(jitLogo, flX, curY - flSize / 2, flSize, flSize * 0.9);
+      ctx.drawImage(nssLogo, flX + flSize + 10 * S, curY - flSize / 2, flSize, flSize);
+      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "left";
+      ctx.fillText(flText, flX + flSize * 2 + 20 * S, curY);
+      curY += flSize + (isLinkedIn ? 8 * S : isStory ? 25 * S : 24 * S);
+
+      // Social handle
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(251,191,36,0.75)";
+      ctx.font = `bold ${isLinkedIn ? 13 * S : isStory ? 30 * S : 15 * S}px "Times New Roman", serif`; // Increased by ~25%
+      ctx.fillText("📷  @nss_jitnagpur   |   Follow us on Instagram & Facebook", cx, curY + (isStory ? 10 * S : 10 * S));
+
+      // Download
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}_${aspectRatio}.png`;
@@ -1366,9 +1376,8 @@ export default function CommitteeRevealPage() {
                     <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
                       Select Download Ratio
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       {[
-                        { id: "post", name: "Instagram Post (1:1)" },
                         { id: "story", name: "Instagram Story (9:16)" },
                         { id: "linkedin", name: "LinkedIn Post" }
                       ].map((ratio) => (
@@ -1470,153 +1479,6 @@ export default function CommitteeRevealPage() {
 
         {showFullTeam && (
           <div ref={teamSectionRef} className="pt-16 border-t border-border/30 mt-16 space-y-20 fade-in">
-        {/* ΓöÇΓöÇ Faculty Members ΓöÇΓöÇ */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-3">
-            <div className="h-px flex-1 bg-border" />
-            <span className="text-[10px] uppercase font-extrabold tracking-widest text-muted-foreground px-3">Faculty Members</span>
-            <div className="h-px flex-1 bg-border" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {leadership.map((member, idx) => {
-              const cfg = FACULTY_CONFIG[member.position] ?? {
-                gradient: "from-slate-600 to-slate-700",
-                border: "border-border",
-                accent: "text-muted-foreground",
-                icon: "users",
-              };
-              const initials = member.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("");
-
-              return (
-                <motion.div
-                  key={member.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 * idx }}
-                  className={`relative rounded-3xl border ${cfg.border} bg-card shadow-lg overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}
-                >
-                  <div className={`h-1.5 w-full bg-gradient-to-r ${cfg.gradient}`} />
-                  <div className={`absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gradient-to-br ${cfg.gradient} opacity-[0.08] blur-3xl pointer-events-none group-hover:opacity-[0.15] transition-opacity`} />
-
-                  <div className="p-7 space-y-5">
-                    <div className="flex items-center gap-5">
-                      <div className={`relative flex-shrink-0 h-[76px] w-[76px] rounded-2xl bg-gradient-to-br ${cfg.gradient} p-0.5 shadow-md`}>
-                        <div className="h-full w-full rounded-[14px] bg-card flex items-center justify-center overflow-hidden">
-                          {member.photo ? (
-                            <img src={member.photo} alt={member.name} className="h-full w-full object-cover rounded-[14px]" />
-                          ) : (
-                            <span className="text-2xl font-black text-foreground select-none">{initials}</span>
-                          )}
-                        </div>
-                        <div className={`absolute -bottom-1.5 -right-1.5 h-5 w-5 rounded-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center shadow`}>
-                          <Star className="h-2.5 w-2.5 text-white fill-white" />
-                        </div>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-extrabold text-[15px] text-foreground leading-snug">{member.name}</h3>
-                        <div className={`inline-flex items-center gap-1.5 mt-1.5 text-[10px] font-bold uppercase tracking-wider ${cfg.accent}`}>
-                          {cfg.icon === "grad" && <GraduationCap className="h-3.5 w-3.5" />}
-                          {cfg.icon === "shield" && <Shield className="h-3.5 w-3.5" />}
-                          {cfg.icon === "users" && <Users className="h-3.5 w-3.5" />}
-                          <span>{member.position}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-
-                    {member.bio && (
-                      <p className="text-xs text-muted-foreground leading-relaxed italic">&ldquo;{member.bio}&rdquo;</p>
-                    )}
-
-                    {member.email && (
-                      <a href={`mailto:${member.email}`} className="flex items-center gap-2.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors group/mail">
-                        <span className={`h-7 w-7 rounded-xl bg-gradient-to-br ${cfg.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                          <Mail className="h-3.5 w-3.5 text-white" />
-                        </span>
-                        <span className="truncate group-hover/mail:underline underline-offset-2">{member.email}</span>
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ΓöÇΓöÇ Student Committee ΓöÇΓöÇ */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-3">
-            <div className="h-px flex-1 bg-border" />
-            <span className="text-[10px] uppercase font-extrabold tracking-widest text-muted-foreground px-3">Student Committee 2026ΓÇô27</span>
-            <div className="h-px flex-1 bg-border" />
-          </div>
-
-          <div className="space-y-6">
-            {CATEGORY_ORDER.map((cat) => {
-              const members = grouped[cat] ?? [];
-              if (members.length === 0) return null;
-              const meta = CATEGORY_META[cat];
-              const isOpen = expandedCategories[cat];
-
-              return (
-                <div key={cat} className={`rounded-2xl border ${meta.border} overflow-hidden`}>
-                  {/* Category header */}
-                  <button
-                    onClick={() => toggleCategory(cat)}
-                    className="w-full flex items-center justify-between px-6 py-4 bg-card hover:bg-muted/40 transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className={`inline-flex items-center justify-center h-7 w-7 rounded-lg ${meta.bg} ${meta.color}`}>
-                        <Users className="h-3.5 w-3.5" />
-                      </span>
-                      <div className="text-left">
-                        <p className={`text-sm font-extrabold ${meta.color}`}>{cat}</p>
-                        <p className="text-[10px] text-muted-foreground font-semibold">{members.length} member{members.length > 1 ? "s" : ""} ┬╖ {meta.desc}</p>
-                      </div>
-                    </div>
-                    <div className={`h-6 w-6 rounded-full ${meta.bg} flex items-center justify-center flex-shrink-0`}>
-                      {isOpen ? <ChevronUp className={`h-3.5 w-3.5 ${meta.color}`} /> : <ChevronDown className={`h-3.5 w-3.5 ${meta.color}`} />}
-                    </div>
-                  </button>
-
-                  {/* Members grid */}
-                  {isOpen && (
-                    <div className="p-4 bg-background border-t border-border">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {members.map((member, i) => (
-                          <motion.div
-                            key={member.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.03 }}
-                            className={`bg-card rounded-xl border ${meta.border} p-4 space-y-2 hover:shadow-sm transition-shadow group`}
-                          >
-                            {/* Initials + name */}
-                            <div className="flex items-center gap-3">
-                              <div className={`h-9 w-9 rounded-xl ${meta.bg} flex items-center justify-center flex-shrink-0`}>
-                                <span className={`text-xs font-black ${meta.color}`}>
-                                  {member.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("")}
-                                </span>
-                              </div>
-                              <div className="min-w-0">
-                                <p className="font-bold text-sm text-foreground leading-tight truncate">{member.name}</p>
-                                <p className={`text-[10px] font-semibold uppercase tracking-wide ${meta.color} leading-tight`}>{member.position}</p>
-                              </div>
-                            </div>
-                            {/* Description */}
-                            <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2 pl-12">{member.description}</p>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Directory Listing section (browse complete committee) */}
         <div className="space-y-12">
