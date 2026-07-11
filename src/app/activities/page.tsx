@@ -11,7 +11,7 @@ export default function ActivitiesPage() {
   const [filter, setFilter] = useState<string>("All");
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
 
-  const categories = ["All", "Cleanliness", "Environment", "Health", "Awareness", "Education", "Social Welfare"];
+  const categories = ["All", "Cleanliness", "Environment", "Health", "Awareness", "Education", "Social Welfare", "Events", "Camps"];
 
   const filteredActivities = activities.filter(act => {
     if (filter === "All") return true;

@@ -133,23 +133,23 @@ export const STUDENT_BENEFITS: Benefit[] = [
   { id: "ben-10", text: "Opportunities to attend National Level NSS Camps." },
 ];
 
-// 3. Official 15 Activities
+// 3. Official Activities (each with a unique, directly-matching gallery photo)
 export const OFFICIAL_ACTIVITIES: Activity[] = [
   { id: "act-1", title: "Swachh Bharat Abhiyan", category: "Cleanliness", description: "Voluntary cleanliness drives inside JIT campus and in surrounding rural localities to spread general hygiene awareness.", imageUrl: "/images/gallery/awarness relly.jpeg" },
   { id: "act-2", title: "Tree Plantation Drives", category: "Environment", description: "Sapling plantations in campus zones and adopted villages to enrich biodiversity and fight deforestation.", imageUrl: "/images/gallery/tree plantation post.jpeg" },
   { id: "act-3", title: "Blood Donation Camps", category: "Health", description: "Regular donor camps organized in association with blood banks to support blood banks and save lives.", imageUrl: "/images/gallery/blood donation.jpeg" },
-  { id: "act-4", title: "Health Check-up Camps", category: "Health", description: "Free health screening camps addressing general health diagnostics in rural adopted communities.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
-  { id: "act-5", title: "Campus Cleanliness Drives", category: "Cleanliness", description: "Internal college campus cleanups coordinated regularly to maintain a hygienic learning environment.", imageUrl: "/images/gallery/environment day.jpeg" },
-  { id: "act-6", title: "Environmental Awareness Campaigns", category: "Environment", description: "Door-to-door counseling in rural communities regarding composting and eliminating single-use plastics.", imageUrl: "/images/gallery/plant awarness with villagers.jpeg" },
-  { id: "act-7", title: "Traffic Awareness Programmes", category: "Awareness", description: "Seminars and street drives highlighting basic safety guidelines, license compliance, and road traffic laws.", imageUrl: "/images/gallery/awarness relly.jpeg" },
-  { id: "act-8", title: "Yoga Day Celebrations", category: "Health", description: "Active assemblies observing International Day of Yoga to cultivate physical and mental wellness in students.", imageUrl: "/images/gallery/republic day.jpeg" },
-  { id: "act-9", title: "Road Safety Awareness", category: "Awareness", description: "Rallies organized with placards to sensitize commuters to wear helmets and follow lane discipline.", imageUrl: "/images/gallery/awarness relly.jpeg" },
-  { id: "act-10", title: "Digital Literacy Drives", category: "Education", description: "Training sessions to introduce cashless payments, bank account safety, and essential online tools to villagers.", imageUrl: "/images/gallery/cyber awarness program.jpeg" },
-  { id: "act-11", title: "Rural Education", category: "Education", description: "Student-led primary schooling workshops and dynamic study groups organized in rural public schools.", imageUrl: "/images/gallery/children learning nss.jpeg" },
-  { id: "act-12", title: "Women Empowerment Initiatives", category: "Social Welfare", description: "Dedicated lectures and assemblies emphasizing self-help bank groups, rural health, and skill training.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
-  { id: "act-13", title: "Social Awareness Campaigns", category: "Awareness", description: "Advocacy programs addressing social issues, constitutional principles, and community integration.", imageUrl: "/images/gallery/awarness relly.jpeg" },
-  { id: "act-14", title: "Annadan (Food Distribution)", category: "Social Welfare", description: "Organized distribution of cooked meals to marginalized groups and rural families during camp campaigns.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
-  { id: "act-15", title: "Joy of Giving Activities", category: "Social Welfare", description: "Voluntary donations of books, stationery, and warm clothes to support local municipal school students.", imageUrl: "/images/gallery/children day.jpeg" }
+  { id: "act-4", title: "Special NSS Residential Camp", category: "Camps", description: "Annual 7-day residential camp at the adopted village covering health check-ups, rural outreach, and community service.", imageUrl: "/images/gallery/7days nss camp.jpeg" },
+  { id: "act-5", title: "World Environment Day Campaign", category: "Environment", description: "Environmental awareness drives, cleanliness campaigns, and plastic-free pledges observed on June 5 every year.", imageUrl: "/images/gallery/environment day.jpeg" },
+  { id: "act-6", title: "Plantation Awareness with Villagers", category: "Awareness", description: "Door-to-door counseling in rural communities regarding composting, home gardening, and eliminating single-use plastics.", imageUrl: "/images/gallery/plant awarness with villagers.jpeg" },
+  { id: "act-7", title: "Cyber Security & Awareness Programme", category: "Education", description: "Seminars on safe digital banking, UPI security, and mobile transaction guidelines for village residents.", imageUrl: "/images/gallery/cyber awarness program.jpeg" },
+  { id: "act-8", title: "Rural Primary School Teaching", category: "Education", description: "Student-led educational sessions for village school children covering basic science, hygiene, and value education.", imageUrl: "/images/gallery/children learning nss.jpeg" },
+  { id: "act-9", title: "Joy of Giving – Children's Day", category: "Social Welfare", description: "Voluntary distribution of books, stationery, and warm clothes to support local municipal school students on Children's Day.", imageUrl: "/images/gallery/children day.jpeg" },
+  { id: "act-10", title: "Independence Day Social Drive", category: "Events", description: "Flag hoisting ceremony followed by community outreach and patriotic awareness campaigns in adopted villages.", imageUrl: "/images/gallery/independence day.jpeg" },
+  { id: "act-11", title: "Republic Day Parade & Shramdaan", category: "Events", description: "Republic Day parade by NSS unit followed by a cleanliness shramdaan drive in public parks and streets.", imageUrl: "/images/gallery/republic day.jpeg" },
+  { id: "act-12", title: "Kargil Vijay Diwas Memorial", category: "Awareness", description: "Solemn tribute assembly to honour the armed forces heroes of India, followed by a public service pledge.", imageUrl: "/images/gallery/kargil day.jpeg" },
+  { id: "act-13", title: "Children's Day with Infocepts Foundation", category: "Social Welfare", description: "Collaboration with Infocepts Foundation to conduct educational workshops and distribute stationery in rural schools.", imageUrl: "/images/gallery/children day x infocepts foundation.jpeg" },
+  { id: "act-14", title: "Harit Maharashtra Tree Plantation", category: "Environment", description: "Participating in the state-wide Harit Maharashtra campaign, planting native trees in deforested areas around Nagpur.", imageUrl: "/images/gallery/harit maharashtra campaign.jpeg" },
+  { id: "act-15", title: "Tree Plantation Drive with Infocepts", category: "Environment", description: "A joint plantation drive with Infocepts Foundation targeting green canopy expansion near the adopted villages.", imageUrl: "/images/gallery/tree plantation drive x infocepts foundation.jpeg" }
 ];
 
 // 4. Special NSS Camp Timeline Items

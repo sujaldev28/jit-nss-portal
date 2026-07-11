@@ -49,46 +49,38 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-white space-y-6">
-          {/* Logo & Accreditation Badges Row */}
+          {/* Hero Logo Banner: JIT — NSS — College Name — NBA — NAAC */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 bg-slate-900/60 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl max-w-xl sm:max-w-2xl mx-auto shadow-2xl"
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-slate-900/65 backdrop-blur-md border border-white/10 px-5 py-3.5 rounded-2xl max-w-3xl mx-auto shadow-2xl"
           >
-            {/* JIT Badge */}
-            <div className="flex items-center gap-1.5">
-              <img src="/images/logos/jit.png" alt="JIT Logo" className="h-9 sm:h-11 w-auto object-contain" />
-              <div className="text-left hidden sm:block">
-                <p className="text-[9px] font-extrabold leading-none text-white uppercase">JIT</p>
-                <p className="text-[7px] text-slate-400 leading-none">Nagpur</p>
-              </div>
+            {/* JIT Logo */}
+            <img src="/images/logos/jit.png" alt="JIT Logo" className="h-10 sm:h-12 w-auto object-contain" />
+
+            {/* NSS Logo */}
+            <img src="/images/logos/nss.png" alt="NSS Logo" className="h-10 sm:h-12 w-auto object-contain border-l border-white/15 pl-3 sm:pl-5" />
+
+            {/* College Name */}
+            <div className="flex flex-col items-center text-center border-l border-white/15 pl-3 sm:pl-5">
+              <p className="text-white font-extrabold text-[11px] sm:text-sm leading-tight tracking-wide uppercase">
+                Jhulelal Institute of Technology
+              </p>
+              <p className="text-slate-400 text-[8px] sm:text-[10px] font-semibold tracking-widest uppercase">
+                Nagpur · NSS Unit
+              </p>
             </div>
 
-            {/* NSS Badge */}
-            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
-              <img src="/images/logos/nss.png" alt="NSS Logo" className="h-9 sm:h-11 w-auto object-contain" />
-              <div className="text-left hidden sm:block">
-                <p className="text-[9px] font-extrabold leading-none text-white uppercase">NSS</p>
-                <p className="text-[7px] text-slate-400 leading-none">Unit</p>
-              </div>
+            {/* NBA Logo (College achievement) */}
+            <div className="flex flex-col items-center border-l border-white/15 pl-3 sm:pl-5">
+              <img src="/images/logos/nba.png" alt="NBA Accredited" className="h-10 sm:h-12 w-auto object-contain" />
+              <p className="text-blue-400 text-[7px] font-bold uppercase tracking-wider mt-0.5">NBA</p>
             </div>
 
-            {/* NAAC A+ Badge */}
-            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
-              <img src="/images/logos/naac.png" alt="NAAC A+ Badge" className="h-9 sm:h-11 w-auto object-contain" />
-              <div className="text-left hidden sm:block">
-                <p className="text-[9px] font-extrabold leading-none text-nss-gold uppercase">NAAC A+</p>
-                <p className="text-[7px] text-slate-400 leading-none">Grade</p>
-              </div>
-            </div>
-
-            {/* NBA Badge */}
-            <div className="flex items-center gap-1.5 border-l border-white/10 pl-4">
-              <img src="/images/logos/nba.png" alt="NBA Badge" className="h-9 sm:h-11 w-auto object-contain" />
-              <div className="text-left hidden sm:block">
-                <p className="text-[9px] font-extrabold leading-none text-blue-400 uppercase">NBA</p>
-                <p className="text-[7px] text-slate-400 leading-none">Accredited</p>
-              </div>
+            {/* NAAC Logo (College achievement) */}
+            <div className="flex flex-col items-center border-l border-white/15 pl-3 sm:pl-5">
+              <img src="/images/logos/naac.png" alt="NAAC A+ Grade" className="h-10 sm:h-12 w-auto object-contain" />
+              <p className="text-nss-gold text-[7px] font-bold uppercase tracking-wider mt-0.5">NAAC A+</p>
             </div>
           </motion.div>
 
