@@ -216,12 +216,6 @@ export const MAJOR_CAMPAIGNS = [
 // 7. Leadership Profiles
 export const LEADERSHIP_PROFILES: FacultyLeader[] = [
   {
-    id: "lead-1",
-    name: "Dr. Narendra Bawane",
-    position: "Principal",
-    bio: "Principal Details Coming Soon"
-  },
-  {
     id: "lead-2",
     name: "Dr. Uma Thakur",
     position: "Dean Student Development",
