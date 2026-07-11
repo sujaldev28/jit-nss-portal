@@ -97,7 +97,7 @@ export default function JoinNssPage() {
       interests: data.interests,
       availability: data.availability,
       whyJoin: data.whyJoin,
-      photoUrl: data.photoUrl || "https://api.dicebear.com/7.x/avataaars/svg?seed=" + data.name,
+      photoUrl: data.photoUrl || "https://ui-avatars.com/api/?name=" + encodeURIComponent(data.name) + "&background=0f172a&color=fff&size=256",
       submittedAt: new Date().toISOString().split("T")[0],
       status: "Pending"
     };

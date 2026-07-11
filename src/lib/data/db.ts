@@ -220,14 +220,14 @@ export const LEADERSHIP_PROFILES: FacultyLeader[] = [
     name: "Dr. Uma Thakur",
     position: "Dean Student Development",
     email: "dean.studentdevp@jitnagpur.edu.in",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=UmaThakur"
+    photo: "/images/Faculty/Uma Patel Thakur mam.png"
   },
   {
     id: "lead-3",
     name: "Prof. Rani Rewatkar",
     position: "NSS Programme Officer",
     email: "r.rewatkar@jitnagpur.edu.in",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=RaniRewatkar"
+    photo: "https://ui-avatars.com/api/?name=Rani+Rewatkar&background=0f172a&color=fff&size=256"
   }
 ];
 
@@ -645,7 +645,7 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: "cm-25",
-    name: "Shrawani",
+    name: "Shrawani Bonde",
     position: "Jr. Lead Designer (2nd Year)",
     category: "Junior Committee",
     description: "Assists in designing promotional materials. Supports the design team with creative ideas."
@@ -673,7 +673,7 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: "cm-29",
-    name: "Punami Likhar",
+    name: "Punam Likhar",
     position: "Content Strategist (2nd Year)",
     category: "Junior Committee",
     description: "Plans engaging content for NSS platforms. Creates impactful messages for campaigns."
@@ -727,47 +727,43 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
     category: "Junior Committee",
     description: "Helps maintain order during events. Assists in volunteer coordination."
   },
+
+
+
   {
-    id: "cm-37",
-    name: "Neha Turkar",
+    id: "cm-38",
+    name: "Lipika Marchive",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Ensures discipline and proper event management. Encourages responsible participation."
   },
   {
-    id: "cm-38",
+    id: "cm-39",
     name: "Samiksha Nandeshwar",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Builds community connections through NSS initiatives. Encourages public participation."
   },
   {
-    id: "cm-39",
+    id: "cm-40",
     name: "Tanushri Agade",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Supports awareness campaigns and outreach programs. Strengthens community engagement."
   },
   {
-    id: "cm-40",
+    id: "cm-41",
     name: "Neha Turkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
     description: "Organizes cultural events and performances. Promotes creativity and teamwork."
   },
   {
-    id: "cm-41",
+    id: "cm-42",
     name: "Drishti Borkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
     description: "Assists in planning cultural activities. Helps make NSS events vibrant and engaging."
-  },
-  {
-    id: "cm-42",
-    name: "Lipika Marchive",
-    position: "Executive Member (2nd Year)",
-    category: "Executive Members",
-    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-43",

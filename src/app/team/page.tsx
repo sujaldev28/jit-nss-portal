@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -189,7 +189,7 @@ export default function TeamPage() {
                 </div>
               </div>
               <Link
-                href="/committee"
+                href="/core-committee"
                 className="w-full rounded-full bg-nss-red px-6 py-3 text-xs font-extrabold text-white shadow-lg hover:bg-red-700 hover:scale-105 transition-all inline-flex items-center justify-center gap-2"
               >
                 Enter Committee Reveal
