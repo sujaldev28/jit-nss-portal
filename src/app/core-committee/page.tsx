@@ -21,8 +21,385 @@ const CATEGORY_META: Record<string, { color: string; bg: string; border: string;
 };
 
 const FACULTY_CONFIG: Record<string, { gradient: string; border: string; accent: string; icon: string }> = {
-  "Dean Student Development": { gradient: "from-blue-600 to-indigo-700", border: "border-blue-500/30", accent: "text-blue-400", icon: "grad" },
   "NSS Programme Officer": { gradient: "from-rose-600 to-red-700", border: "border-rose-500/30", accent: "text-rose-400", icon: "shield" },
+};
+
+export type CardThemeId = "classic-blue" | "nss-maroon" | "emerald-green" | "dark-professional" | "light-minimal" | "royal-purple";
+export type CardBgType = "solid" | "gradient" | "pattern" | "texture";
+
+export interface CardThemeConfig {
+  name: string;
+  cardBgClass: Record<CardBgType, string>;
+  cardBorderClass: string;
+  headerBorderClass: string;
+  badgeClass: string;
+  accentTextClass: string;
+  titleTextClass: string;
+  subTextClass: string;
+  quoteBoxClass: string;
+  canvasColors: {
+    primaryAccent: string;
+    secondaryAccent: string;
+    textMain: string;
+    textSub: string;
+    badgeBg: string;
+    badgeBorder: string;
+    borderMain: string;
+    fillBackground: (ctx: CanvasRenderingContext2D, width: number, height: number, bgType: CardBgType) => void;
+  };
+}
+
+export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
+  "classic-blue": {
+    name: "Classic Blue",
+    cardBgClass: {
+      solid: "bg-[#0a1128] text-white",
+      gradient: "bg-gradient-to-b from-[#101f42] via-[#0a1128] to-[#060a17] text-white",
+      pattern: "bg-[#0a1128] bg-[radial-gradient(#1e3a8a_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
+      texture: "bg-[#0a1128] bg-[linear-gradient(to_right,#1e3a8a18_1px,transparent_1px),linear-gradient(to_bottom,#1e3a8a18_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+    },
+    cardBorderClass: "border border-blue-500/30 border-t-4 border-t-amber-400 shadow-2xl",
+    headerBorderClass: "border-blue-500/20",
+    badgeClass: "bg-amber-400/10 border border-amber-400/30 text-amber-300",
+    accentTextClass: "text-amber-400 font-bold",
+    titleTextClass: "text-white font-extrabold",
+    subTextClass: "text-blue-200/80 font-medium",
+    quoteBoxClass: "bg-blue-950/40 border border-blue-500/20 text-blue-100 italic",
+    canvasColors: {
+      primaryAccent: "#fbbf24",
+      secondaryAccent: "#60a5fa",
+      textMain: "#ffffff",
+      textSub: "#bfdbfe",
+      badgeBg: "rgba(251, 191, 36, 0.15)",
+      badgeBorder: "rgba(251, 191, 36, 0.4)",
+      borderMain: "#1e3a8a",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#0a1128";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#101f42");
+          g.addColorStop(0.5, "#0a1128");
+          g.addColorStop(1, "#060a17");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#0a1128";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(30, 58, 138, 0.35)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath();
+              ctx.arc(x, y, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#0a1128";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(30, 58, 138, 0.22)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "nss-maroon": {
+    name: "NSS Maroon",
+    cardBgClass: {
+      solid: "bg-[#1a050c] text-white",
+      gradient: "bg-gradient-to-b from-[#330a16] via-[#1a050c] to-[#0d0205] text-white",
+      pattern: "bg-[#1a050c] bg-[radial-gradient(#881337_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
+      texture: "bg-[#1a050c] bg-[linear-gradient(to_right,#88133718_1px,transparent_1px),linear-gradient(to_bottom,#88133718_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+    },
+    cardBorderClass: "border border-rose-500/30 border-t-4 border-t-[#ffd54f] shadow-2xl",
+    headerBorderClass: "border-rose-500/20",
+    badgeClass: "bg-[#ffd54f]/10 border border-[#ffd54f]/30 text-[#ffd54f]",
+    accentTextClass: "text-[#ffd54f] font-bold",
+    titleTextClass: "text-white font-extrabold",
+    subTextClass: "text-rose-200/80 font-medium",
+    quoteBoxClass: "bg-rose-950/40 border border-rose-500/20 text-rose-100 italic",
+    canvasColors: {
+      primaryAccent: "#ffd54f",
+      secondaryAccent: "#f43f5e",
+      textMain: "#ffffff",
+      textSub: "#fecdd3",
+      badgeBg: "rgba(255, 213, 79, 0.15)",
+      badgeBorder: "rgba(255, 213, 79, 0.4)",
+      borderMain: "#881337",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#1a050c";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#330a16");
+          g.addColorStop(0.5, "#1a050c");
+          g.addColorStop(1, "#0d0205");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#1a050c";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(136, 19, 55, 0.35)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#1a050c";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(136, 19, 55, 0.22)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "emerald-green": {
+    name: "Emerald Green",
+    cardBgClass: {
+      solid: "bg-[#04140e] text-white",
+      gradient: "bg-gradient-to-b from-[#0a291d] via-[#04140e] to-[#020a07] text-white",
+      pattern: "bg-[#04140e] bg-[radial-gradient(#065f46_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
+      texture: "bg-[#04140e] bg-[linear-gradient(to_right,#065f4618_1px,transparent_1px),linear-gradient(to_bottom,#065f4618_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+    },
+    cardBorderClass: "border border-emerald-500/30 border-t-4 border-t-emerald-400 shadow-2xl",
+    headerBorderClass: "border-emerald-500/20",
+    badgeClass: "bg-emerald-400/10 border border-emerald-400/30 text-emerald-300",
+    accentTextClass: "text-emerald-400 font-bold",
+    titleTextClass: "text-white font-extrabold",
+    subTextClass: "text-emerald-200/80 font-medium",
+    quoteBoxClass: "bg-emerald-950/40 border border-emerald-500/20 text-emerald-100 italic",
+    canvasColors: {
+      primaryAccent: "#34d399",
+      secondaryAccent: "#10b981",
+      textMain: "#ffffff",
+      textSub: "#a7f3d0",
+      badgeBg: "rgba(52, 211, 153, 0.15)",
+      badgeBorder: "rgba(52, 211, 153, 0.4)",
+      borderMain: "#065f46",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#04140e";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#0a291d");
+          g.addColorStop(0.5, "#04140e");
+          g.addColorStop(1, "#020a07");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#04140e";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(6, 95, 70, 0.35)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#04140e";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(6, 95, 70, 0.22)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "dark-professional": {
+    name: "Dark Professional",
+    cardBgClass: {
+      solid: "bg-[#09090b] text-white",
+      gradient: "bg-gradient-to-b from-[#18181b] via-[#09090b] to-[#000000] text-white",
+      pattern: "bg-[#09090b] bg-[radial-gradient(#3f3f46_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
+      texture: "bg-[#09090b] bg-[linear-gradient(to_right,#3f3f4618_1px,transparent_1px),linear-gradient(to_bottom,#3f3f4618_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+    },
+    cardBorderClass: "border border-zinc-700/50 border-t-4 border-t-amber-400 shadow-2xl",
+    headerBorderClass: "border-zinc-800",
+    badgeClass: "bg-zinc-800 border border-zinc-600 text-amber-400",
+    accentTextClass: "text-amber-400 font-bold",
+    titleTextClass: "text-white font-extrabold",
+    subTextClass: "text-zinc-400 font-medium",
+    quoteBoxClass: "bg-zinc-900/60 border border-zinc-800 text-zinc-300 italic",
+    canvasColors: {
+      primaryAccent: "#facc15",
+      secondaryAccent: "#60a5fa",
+      textMain: "#ffffff",
+      textSub: "#d1d5db",
+      badgeBg: "rgba(250, 204, 21, 0.15)",
+      badgeBorder: "rgba(250, 204, 21, 0.4)",
+      borderMain: "#3f3f46",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#18181b");
+          g.addColorStop(0.5, "#09090b");
+          g.addColorStop(1, "#000000");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(63, 63, 70, 0.35)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(63, 63, 70, 0.25)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "light-minimal": {
+    name: "Light Minimal",
+    cardBgClass: {
+      solid: "bg-white text-slate-900",
+      gradient: "bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900",
+      pattern: "bg-white bg-[radial-gradient(#cbd5e1_1.5px,transparent_1.5px)] [background-size:18px_18px] text-slate-900",
+      texture: "bg-slate-50 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:24px_24px] text-slate-900"
+    },
+    cardBorderClass: "border border-slate-200 border-t-4 border-t-slate-900 shadow-2xl",
+    headerBorderClass: "border-slate-200",
+    badgeClass: "bg-slate-100 border border-slate-300 text-slate-900",
+    accentTextClass: "text-amber-700 font-bold",
+    titleTextClass: "text-slate-950 font-extrabold",
+    subTextClass: "text-slate-600 font-medium",
+    quoteBoxClass: "bg-slate-50 border border-slate-200 text-slate-700 italic",
+    canvasColors: {
+      primaryAccent: "#d97706",
+      secondaryAccent: "#0f172a",
+      textMain: "#0f172a",
+      textSub: "#475569",
+      badgeBg: "rgba(15, 23, 42, 0.08)",
+      badgeBorder: "rgba(15, 23, 42, 0.25)",
+      borderMain: "#cbd5e1",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#f8fafc");
+          g.addColorStop(0.5, "#ffffff");
+          g.addColorStop(1, "#f1f5f9");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(203, 213, 225, 0.6)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(226, 232, 240, 0.8)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "royal-purple": {
+    name: "Royal Purple",
+    cardBgClass: {
+      solid: "bg-[#130722] text-white",
+      gradient: "bg-gradient-to-b from-[#250d42] via-[#130722] to-[#0a0314] text-white",
+      pattern: "bg-[#130722] bg-[radial-gradient(#581c87_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
+      texture: "bg-[#130722] bg-[linear-gradient(to_right,#581c8718_1px,transparent_1px),linear-gradient(to_bottom,#581c8718_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+    },
+    cardBorderClass: "border border-purple-500/30 border-t-4 border-t-purple-400 shadow-2xl",
+    headerBorderClass: "border-purple-500/20",
+    badgeClass: "bg-purple-400/10 border border-purple-400/30 text-purple-300",
+    accentTextClass: "text-purple-400 font-bold",
+    titleTextClass: "text-white font-extrabold",
+    subTextClass: "text-purple-200/80 font-medium",
+    quoteBoxClass: "bg-purple-950/40 border border-purple-500/20 text-purple-100 italic",
+    canvasColors: {
+      primaryAccent: "#c084fc",
+      secondaryAccent: "#a855f7",
+      textMain: "#ffffff",
+      textSub: "#e9d5ff",
+      badgeBg: "rgba(192, 132, 252, 0.15)",
+      badgeBorder: "rgba(192, 132, 252, 0.4)",
+      borderMain: "#581c87",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#130722";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#250d42");
+          g.addColorStop(0.5, "#130722");
+          g.addColorStop(1, "#0a0314");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#130722";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(88, 28, 135, 0.35)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#130722";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(88, 28, 135, 0.22)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 36) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 36) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  }
 };
 
 const MemberAvatar = ({ name }: { name: string }) => {
@@ -43,7 +420,6 @@ export default function CommitteeRevealPage() {
   const { committeeMembers = [], leadership = [] } = useNssData();
   const [showFullTeam, setShowFullTeam] = useState(false);
   const teamSectionRef = useRef<HTMLDivElement>(null);
-
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
     "Advisory": true,
     "Core Committee": true,
@@ -79,7 +455,9 @@ export default function CommitteeRevealPage() {
   const [imageOffsetY, setImageOffsetY] = useState<number>(0);
   const [customDept, setCustomDept] = useState("");
   const [customYear, setCustomYear] = useState("3rd Year");
-  const [aspectRatio, setAspectRatio] = useState<"post" | "story" | "linkedin">("post"); // post = 1:1, story = 9:16, linkedin = 1.91:1
+  const [aspectRatio, setAspectRatio] = useState<"id" | "post" | "story" | "linkedin">("id"); // id = 3:4, post = 1:1, story = 9:16, linkedin = 1.91:1
+  const [cardTheme, setCardTheme] = useState<CardThemeId>("classic-blue");
+  const [cardBg, setCardBg] = useState<CardBgType>("gradient");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -221,27 +599,31 @@ export default function CommitteeRevealPage() {
       const file = e.target.files[0];
       const url = URL.createObjectURL(file);
       setUploadedImage(url);
-      // Reset zoom/offset settings
       setImageZoom(1.2);
       setImageOffsetX(0);
       setImageOffsetY(0);
     }
   };
 
-  // HTML5 Canvas Card Renderer
+  // HTML5 Canvas Card Renderer (Theme & Ratio Aware)
   const handleDownloadCard = () => {
     if (!selectedMember) return;
 
-    // Define size parameters based on ratio selection
     let width = 1080;
-    let height = 1080; // Default 1:1
+    let height = 1440; // Default ID (3:4)
 
-    if (aspectRatio === "story") {
+    if (aspectRatio === "post") {
+      width = 1080;
+      height = 1080;
+    } else if (aspectRatio === "story") {
       width = 1080;
       height = 1920;
     } else if (aspectRatio === "linkedin") {
       width = 1200;
       height = 630;
+    } else if (aspectRatio === "id") {
+      width = 1080;
+      height = 1440;
     }
 
     const canvas = document.createElement("canvas");
@@ -250,37 +632,19 @@ export default function CommitteeRevealPage() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Draw deep luxury forest-teal gradient background
-    const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) / 1.4);
-    bgGrad.addColorStop(0, "#0d2b27"); // deep teal
-    bgGrad.addColorStop(1, "#030807"); // very dark teal black
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, width, height);
+    const theme = CARD_THEMES[cardTheme] || CARD_THEMES["classic-blue"];
 
-    // Decorative mesh pattern on background
-    ctx.strokeStyle = "rgba(255,213,79,0.02)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i < width; i += 60) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i, height);
-      ctx.stroke();
-    }
-    for (let j = 0; j < height; j += 60) {
-      ctx.beginPath();
-      ctx.moveTo(0, j);
-      ctx.lineTo(width, j);
-      ctx.stroke();
-    }
+    // Draw background using active theme and background type
+    theme.canvasColors.fillBackground(ctx, width, height, cardBg);
 
-    // Draw double gold borders
-    ctx.strokeStyle = "#FFD54F"; // NSS Gold
-    ctx.lineWidth = 6;
+    // Draw professional border frame
+    ctx.strokeStyle = theme.canvasColors.cardBorder;
+    ctx.lineWidth = 4;
     ctx.strokeRect(30, 30, width - 60, height - 60);
 
-    ctx.strokeStyle = "rgba(255, 213, 79, 0.4)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(40, 40, width - 80, height - 80);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(42, 42, width - 84, height - 84);
 
     // Load Logos & Photos and draw remaining layout
     const nssLogo = new Image();
@@ -291,7 +655,6 @@ export default function CommitteeRevealPage() {
     const checkAssetsAndDraw = () => {
       assetsLoaded++;
       if (assetsLoaded === 3) {
-        // All loaded, draw now
         drawAllLayout();
       }
     };
@@ -303,150 +666,127 @@ export default function CommitteeRevealPage() {
     nssLogo.onerror = checkAssetsAndDraw;
     jitLogo.onerror = checkAssetsAndDraw;
     memberPhoto.onerror = () => {
-      // Fallback to avatar if failed to load
       memberPhoto.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
     };
 
-    // Trigger load of logos
     nssLogo.src = "/images/logos/nss.png";
     jitLogo.src = "/images/logos/jit.png";
     memberPhoto.src = uploadedImage || `/images/commitee/${selectedMember.name}.png`;
 
     const drawAllLayout = () => {
-      // 1. Draw Logos in top portion
-      const logoY = aspectRatio === "story" ? 180 : 100;
+      const logoY = aspectRatio === "story" ? 140 : (aspectRatio === "id" ? 110 : 80);
       
-      // Draw NSS Logo Left
-      ctx.drawImage(nssLogo, 80, logoY, 90, 90);
-      // Draw JIT Logo Right
-      ctx.drawImage(jitLogo, width - 170, logoY, 90, 78);
+      // Draw Logos
+      ctx.drawImage(nssLogo, 75, logoY - 10, 85, 85);
+      ctx.drawImage(jitLogo, width - 160, logoY - 10, 85, 75);
 
-      // JIT & NSS Header text
+      // Header Text
       ctx.textAlign = "center";
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY, NAGPUR", width / 2, logoY + 30);
+      ctx.fillStyle = theme.canvasColors.textPrimary;
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY, NAGPUR", width / 2, logoY + 15);
       
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillStyle = "#C8102E"; // Accent Red
-      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, logoY + 60);
+      ctx.font = "bold 19px sans-serif";
+      ctx.fillStyle = theme.canvasColors.accent;
+      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, logoY + 44);
+
+      ctx.font = "bold 13px sans-serif";
+      ctx.fillStyle = theme.canvasColors.textSecondary;
+      ctx.fillText("OFFICIAL APPOINTMENT & IDENTITY CARD · 2026–2027", width / 2, logoY + 68);
+
+      // Motto divider
+      ctx.strokeStyle = theme.canvasColors.cardBorder;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(120, logoY + 95);
+      ctx.lineTo(width - 120, logoY + 95);
+      ctx.stroke();
 
       ctx.font = "bold 14px sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,0.6)";
-      ctx.fillText("OFFICIAL LEADER APPOINTMENT 2026–27", width / 2, logoY + 85);
+      ctx.fillStyle = theme.canvasColors.accent;
+      ctx.fillText(`MOTTO: "NOT ME BUT YOU"`, width / 2, logoY + 120);
 
-      // Draw Main Layout elements based on Ratio
-      if (aspectRatio === "story") {
-        // VERTICAL STORY LAYOUT (9:16)
-        // 2. Draw Member Photo Box (Square with gold border)
-        const photoSize = 380;
+      if (aspectRatio === "id" || aspectRatio === "story") {
+        const photoSize = aspectRatio === "id" ? 340 : 380;
+        const photoY = aspectRatio === "id" ? 330 : 380;
         const photoX = width / 2 - photoSize / 2;
-        const photoY = 480;
 
-        ctx.strokeStyle = "#FFD54F";
+        ctx.strokeStyle = theme.canvasColors.accent;
         ctx.lineWidth = 4;
         ctx.strokeRect(photoX, photoY, photoSize, photoSize);
 
-        // Clip member photo inside square
         ctx.save();
         ctx.beginPath();
         ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
         ctx.clip();
 
-        // Draw zoomed & translated portrait photo
         const drawW = photoSize * imageZoom;
         const drawH = photoSize * imageZoom;
-        
-        // Offset mapping: 150px display translates to canvas coordinates
         const canvasOffsetX = imageOffsetX * (photoSize / 150);
         const canvasOffsetY = imageOffsetY * (photoSize / 150);
-        
-        const drawX = (width / 2 - drawW / 2) + canvasOffsetX;
+        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
         const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
         
         ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
         ctx.restore();
 
-        // 3. User Details
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "black 42px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), width / 2, 950);
+        const textStartY = photoY + photoSize + 60;
+        ctx.fillStyle = theme.canvasColors.textPrimary;
+        ctx.font = "bold 38px sans-serif";
+        ctx.fillText(selectedMember.name.toUpperCase(), width / 2, textStartY);
 
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 26px sans-serif";
-        ctx.fillText(selectedMember.position, width / 2, 1000);
+        ctx.fillStyle = theme.canvasColors.accent;
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText(selectedMember.position, width / 2, textStartY + 45);
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-        ctx.font = "semibold 18px sans-serif";
-        ctx.fillText(customDept, width / 2, 1050);
-        ctx.fillText(`Academic Year: ${customYear}`, width / 2, 1085);
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.font = "17px sans-serif";
+        ctx.fillText(`Department: ${customDept}`, width / 2, textStartY + 85);
+        ctx.fillText(`Academic Year: ${customYear}`, width / 2, textStartY + 115);
 
-        // Verified appointment badge
-        ctx.fillStyle = "rgba(255,213,79,0.15)";
-        ctx.fillRect(width / 2 - 160, 1140, 320, 50);
-        ctx.strokeStyle = "rgba(255,213,79,0.3)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(width / 2 - 160, 1140, 320, 50);
+        const badgeY = textStartY + 155;
+        ctx.fillStyle = theme.canvasColors.cardBorder;
+        ctx.fillRect(width / 2 - 170, badgeY, 340, 44);
+        ctx.strokeStyle = theme.canvasColors.accent;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(width / 2 - 170, badgeY, 340, 44);
         
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", width / 2, 1172);
+        ctx.fillStyle = theme.canvasColors.textPrimary;
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED LEADER ⭐", width / 2, badgeY + 27);
 
-        // Motto
-        ctx.fillStyle = "rgba(255,255,255,0.9)";
-        ctx.font = "bold 22px sans-serif";
-        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 1280);
-
-        // QR Code Placeholder
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(width / 2 - 60, 1370, 120, 120);
-        ctx.fillStyle = "#000000";
-        // Simple stylized pattern to look like a QR code
-        for (let x = 0; x < 6; x++) {
-          for (let y = 0; y < 6; y++) {
-            if ((x + y) % 2 === 0) {
-              ctx.fillRect(width / 2 - 60 + x * 20, 1370 + y * 20, 20, 20);
-            }
-          }
-        }
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(width / 2 - 20, 1410, 40, 40);
-        ctx.fillStyle = "#C8102E";
-        ctx.fillRect(width / 2 - 10, 1420, 20, 20);
-
-        // Signatures
-        ctx.strokeStyle = "rgba(255,255,255,0.2)";
-        ctx.lineWidth = 2;
+        const sigY = height - 150;
+        ctx.strokeStyle = theme.canvasColors.cardBorder;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(100, 1680); ctx.lineTo(350, 1680);
-        ctx.moveTo(width - 350, 1680); ctx.lineTo(width - 100, 1680);
+        ctx.moveTo(110, sigY); ctx.lineTo(360, sigY);
+        ctx.moveTo(width - 360, sigY); ctx.lineTo(width - 110, sigY);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(255,255,255,0.6)";
-        ctx.font = "14px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 225, 1710);
-        ctx.fillText("NSS PROGRAM OFFICER", 225, 1730);
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.font = "13px sans-serif";
+        ctx.fillText("PROF. RANI REWATKAR", 235, sigY + 25);
+        ctx.font = "11px sans-serif";
+        ctx.fillText("NSS PROGRAM OFFICER", 235, sigY + 44);
 
-        ctx.fillText("DR. NARENDRA BAWANE", width - 225, 1710);
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 225, 1730);
+        ctx.font = "13px sans-serif";
+        ctx.fillText("DR. NARENDRA BAWANE", width - 235, sigY + 25);
+        ctx.font = "11px sans-serif";
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 235, sigY + 44);
 
-        // Footer watermark
-        ctx.font = "bold 13px sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.3)";
-        ctx.fillText("JIT NSS Student Committee 2026–27 · Verified Appointment Record", width / 2, 1850);
+        ctx.font = "11px sans-serif";
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.fillText("JIT NSS Student Committee 2026–2027 · Verified Official Appointment Document", width / 2, height - 45);
 
       } else if (aspectRatio === "post") {
-        // SQUARE POST LAYOUT (1:1)
-        const photoSize = 280;
+        const photoSize = 300;
         const photoX = 100;
-        const photoY = 260;
+        const photoY = 280;
 
-        // Portrait frame
-        ctx.strokeStyle = "#FFD54F";
+        ctx.strokeStyle = theme.canvasColors.accent;
         ctx.lineWidth = 3;
         ctx.strokeRect(photoX, photoY, photoSize, photoSize);
 
-        // Clip portrait
         ctx.save();
         ctx.beginPath();
         ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
@@ -462,80 +802,62 @@ export default function CommitteeRevealPage() {
         ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
         ctx.restore();
 
-        // Right details area
         ctx.textAlign = "left";
-        ctx.fillStyle = "#FFFFFF";
+        ctx.fillStyle = theme.canvasColors.textPrimary;
         ctx.font = "bold 34px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), 420, 310);
+        ctx.fillText(selectedMember.name.toUpperCase(), 440, 340);
 
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillText(selectedMember.position, 420, 350);
+        ctx.fillStyle = theme.canvasColors.accent;
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText(selectedMember.position, 440, 385);
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-        ctx.font = "15px sans-serif";
-        ctx.fillText(`Dept: ${customDept}`, 420, 395);
-        ctx.fillText(`Year: ${customYear}`, 420, 425);
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.font = "16px sans-serif";
+        ctx.fillText(`Dept: ${customDept}`, 440, 435);
+        ctx.fillText(`Year: ${customYear}`, 440, 465);
 
-        // Appointment Badge
-        ctx.fillStyle = "rgba(255,213,79,0.15)";
-        ctx.fillRect(420, 465, 240, 40);
-        ctx.strokeStyle = "rgba(255,213,79,0.3)";
+        ctx.fillStyle = theme.canvasColors.cardBorder;
+        ctx.fillRect(440, 505, 260, 40);
+        ctx.strokeStyle = theme.canvasColors.accent;
         ctx.lineWidth = 1;
-        ctx.strokeRect(420, 465, 240, 40);
+        ctx.strokeRect(440, 505, 260, 40);
         
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED", 440, 489);
+        ctx.fillStyle = theme.canvasColors.textPrimary;
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", 460, 530);
 
-        // Quote
         ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(255,255,255,0.95)";
-        ctx.font = "bold 18px sans-serif";
-        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 620);
-
-        // QR Code Placeholder
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(width - 200, 420, 100, 100);
-        ctx.fillStyle = "#000000";
-        for (let x = 0; x < 5; x++) {
-          for (let y = 0; y < 5; y++) {
-            if ((x + y) % 2 === 0) ctx.fillRect(width - 200 + x * 20, 420 + y * 20, 20, 20);
-          }
-        }
-
-        // Signatures
-        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.strokeStyle = theme.canvasColors.cardBorder;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(100, 780); ctx.lineTo(350, 780);
-        ctx.moveTo(width - 350, 780); ctx.lineTo(width - 100, 780);
+        ctx.moveTo(110, 830); ctx.lineTo(360, 830);
+        ctx.moveTo(width - 360, 830); ctx.lineTo(width - 110, 830);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fillStyle = theme.canvasColors.textSecondary;
         ctx.font = "12px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 225, 805);
-        ctx.fillText("NSS PROGRAM OFFICER", 225, 820);
+        ctx.fillText("PROF. RANI REWATKAR", 235, 855);
+        ctx.font = "11px sans-serif";
+        ctx.fillText("NSS PROGRAM OFFICER", 235, 870);
 
-        ctx.fillText("DR. NARENDRA BAWANE", width - 225, 805);
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 225, 820);
+        ctx.font = "12px sans-serif";
+        ctx.fillText("DR. NARENDRA BAWANE", width - 235, 855);
+        ctx.font = "11px sans-serif";
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 235, 870);
 
-        // Footer watermark
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.3)";
-        ctx.fillText("JIT NSS Student Committee 2026–27 · Official Appointment Ceremony Record", width / 2, 1010);
+        ctx.font = "11px sans-serif";
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.fillText("JIT NSS Student Committee 2026–2027 · Verified Official Document", width / 2, 1020);
 
       } else {
-        // LINKEDIN LANDSCAPE LAYOUT (1.91:1)
-        const photoSize = 220;
-        const photoX = 100;
-        const photoY = 220;
+        const photoSize = 240;
+        const photoX = 110;
+        const photoY = 240;
 
-        ctx.strokeStyle = "#FFD54F";
+        ctx.strokeStyle = theme.canvasColors.accent;
         ctx.lineWidth = 3;
         ctx.strokeRect(photoX, photoY, photoSize, photoSize);
 
-        // Clip portrait
         ctx.save();
         ctx.beginPath();
         ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
@@ -551,70 +873,50 @@ export default function CommitteeRevealPage() {
         ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
         ctx.restore();
 
-        // Right details area
         ctx.textAlign = "left";
-        ctx.fillStyle = "#FFFFFF";
+        ctx.fillStyle = theme.canvasColors.textPrimary;
         ctx.font = "bold 32px sans-serif";
-        ctx.fillText(selectedMember.name.toUpperCase(), 370, 260);
+        ctx.fillText(selectedMember.name.toUpperCase(), 390, 280);
 
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 18px sans-serif";
-        ctx.fillText(selectedMember.position, 370, 300);
+        ctx.fillStyle = theme.canvasColors.accent;
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(selectedMember.position, 390, 320);
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-        ctx.font = "14px sans-serif";
-        ctx.fillText(`Dept: ${customDept}`, 370, 345);
-        ctx.fillText(`Year: ${customYear}`, 370, 370);
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.font = "15px sans-serif";
+        ctx.fillText(`Dept: ${customDept}`, 390, 365);
+        ctx.fillText(`Year: ${customYear}`, 390, 390);
 
-        // Badge
-        ctx.fillStyle = "rgba(255,213,79,0.15)";
-        ctx.fillRect(370, 400, 240, 36);
-        ctx.strokeStyle = "rgba(255,213,79,0.3)";
+        ctx.fillStyle = theme.canvasColors.cardBorder;
+        ctx.fillRect(390, 425, 260, 38);
+        ctx.strokeStyle = theme.canvasColors.accent;
         ctx.lineWidth = 1;
-        ctx.strokeRect(370, 400, 240, 36);
-        ctx.fillStyle = "#FFD54F";
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillText("⭐ OFFICIALLY APPOINTED", 385, 422);
+        ctx.strokeRect(390, 425, 260, 38);
+        ctx.fillStyle = theme.canvasColors.textPrimary;
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", 410, 448);
 
-        // QR Code Placeholder
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(width - 180, 220, 80, 80);
-        ctx.fillStyle = "#000000";
-        for (let x = 0; x < 4; x++) {
-          for (let y = 0; y < 4; y++) {
-            if ((x + y) % 2 === 0) ctx.fillRect(width - 180 + x * 20, 220 + y * 20, 20, 20);
-          }
-        }
-
-        // Motto
         ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(255,255,255,0.95)";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 490);
-
-        // Signatures
-        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.strokeStyle = theme.canvasColors.cardBorder;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(100, 550); ctx.lineTo(300, 550);
-        ctx.moveTo(width - 300, 550); ctx.lineTo(width - 100, 550);
+        ctx.moveTo(110, 535); ctx.lineTo(310, 535);
+        ctx.moveTo(width - 310, 535); ctx.lineTo(width - 110, 535);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fillStyle = theme.canvasColors.textSecondary;
         ctx.font = "11px sans-serif";
-        ctx.fillText("PROF. RANI REWATKAR", 200, 570);
-        ctx.fillText("NSS PROGRAM OFFICER", 200, 582);
+        ctx.fillText("PROF. RANI REWATKAR", 210, 555);
+        ctx.fillText("NSS PROGRAM OFFICER", 210, 568);
 
-        ctx.fillText("DR. NARENDRA BAWANE", width - 200, 570);
-        ctx.fillText("PRINCIPAL / JIT HEAD", width - 200, 582);
+        ctx.fillText("DR. NARENDRA BAWANE", width - 210, 555);
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 210, 568);
 
-        // Footer watermark
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.3)";
-        ctx.fillText("JIT NSS Student Committee 2026–27 · Official Appointment Ceremony Record", width / 2, 608);
+        ctx.font = "11px sans-serif";
+        ctx.fillStyle = theme.canvasColors.textSecondary;
+        ctx.fillText("JIT NSS Student Committee 2026–2027 · Official Record", width / 2, 605);
       }
 
-      // 4. Download file
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}_${aspectRatio}.png`;

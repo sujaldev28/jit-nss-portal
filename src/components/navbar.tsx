@@ -40,7 +40,7 @@ export default function Navbar() {
       links: [
         { name: "About NSS Movement", href: "/about-nss", icon: Users },
         { name: "JIT NSS Unit Info", href: "/about-jit", icon: HelpCircle },
-        { name: "Committee Reveal", href: "/core-committee", icon: Users },
+        { name: "Team JIT NSS", href: "/core-committee", icon: Users },
       ]
     },
     {
