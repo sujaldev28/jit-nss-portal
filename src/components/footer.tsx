@@ -32,7 +32,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-neutral-950 text-slate-350 border-t border-border/80">
+    <footer className="w-full bg-neutral-950 text-slate-300 border-t border-border/80">
       
       {/* Top Banner: Accreditations & Partnerships */}
       <div className="bg-white/[0.02] py-6 border-b border-white/[0.05]">
@@ -82,7 +82,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
                     <span className="h-1 w-1 rounded-full bg-nss-red"></span>
                     {link.name}
                   </Link>
@@ -97,7 +97,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {portals.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
                     <span className="h-1 w-1 rounded-full bg-nss-blue"></span>
                     {link.name}
                   </Link>
@@ -147,7 +147,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright and Credits */}
-        <div className="mt-12 pt-6 border-t border-slate-850 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             &copy; {currentYear} JIT NSS Unit. All Rights Reserved. Designed & Developed for Jhulelal Institute of Technology.
           </div>

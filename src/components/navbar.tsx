@@ -86,10 +86,10 @@ export default function Navbar() {
             />
           </div>
           <div className="hidden flex-col md:flex">
-            <span className="text-xs font-bold uppercase tracking-wider text-nss-blue dark:text-blue-400">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-gradient-primary">
               JIT NSS UNIT
             </span>
-            <span className="text-[10px] text-muted-foreground leading-none">
+            <span className="text-[10px] text-muted-foreground leading-none font-medium">
               Jhulelal Institute of Technology, Nagpur
             </span>
           </div>
@@ -99,8 +99,8 @@ export default function Navbar() {
         <nav className="hidden items-center gap-6 lg:flex">
           <Link 
             href="/" 
-            className={`text-sm font-medium transition-colors hover:text-nss-red ${
-              pathname === "/" ? "text-nss-blue dark:text-blue-400 font-semibold" : "text-foreground/80"
+            className={`text-sm font-medium transition-all relative py-1 hover:text-primary after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full ${
+              pathname === "/" ? "text-primary font-bold after:w-full" : "text-foreground/80"
             }`}
           >
             Home
@@ -113,7 +113,7 @@ export default function Navbar() {
               onMouseEnter={() => setActiveDropdown(group.title)}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-nss-red py-2">
+              <button className="flex items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary py-2 cursor-pointer">
                 {group.title}
                 <ChevronDown className="h-4 w-4 transition-transform duration-200" />
               </button>
@@ -150,8 +150,8 @@ export default function Navbar() {
 
           <Link 
             href="/contact" 
-            className={`text-sm font-medium transition-colors hover:text-nss-red ${
-              pathname === "/contact" ? "text-nss-blue dark:text-blue-400 font-semibold" : "text-foreground/80"
+            className={`text-sm font-medium transition-all relative py-1 hover:text-primary after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full ${
+              pathname === "/contact" ? "text-primary font-bold after:w-full" : "text-foreground/80"
             }`}
           >
             Contact

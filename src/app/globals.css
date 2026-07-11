@@ -21,7 +21,7 @@
   
   /* Muted: Soft Cool Gray-Green */
   --muted: #ecf3f1;
-  --muted-foreground: #475c57;
+  --muted-foreground: #2d3f3a;
   
   /* Accent: Coral Sunset (Youth & Active Hope) */
   --accent: #e2583e;
@@ -259,5 +259,14 @@ h1, h2, h3, h4, h5, h6 {
 .text-outline {
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
   color: transparent;
+}
+
+/* Global Link Inheritance Resets */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:visited {
+  color: inherit;
 }
 

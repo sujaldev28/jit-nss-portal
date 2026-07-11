@@ -47,7 +47,7 @@ export default function HomePage() {
     <div className="relative w-full overflow-hidden">
       
       {/* 1. Fullscreen Hero Section */}
-      <section className="relative h-[90vh] min-h-[600px] w-full bg-mesh-gradient-premium flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[90vh] w-full bg-mesh-gradient-premium flex items-center justify-center overflow-hidden py-16 lg:py-20">
         {/* Animated Aurora blobs in the background */}
         <div className="absolute top-1/4 left-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
@@ -92,7 +92,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-6 md:gap-8 bg-card/45 backdrop-blur-xl border border-border/40 px-6 py-4 rounded-3xl max-w-4xl mx-auto shadow-xl"
+            className="flex flex-wrap items-center justify-center gap-4 md:gap-6 max-w-5xl mx-auto"
           >
             {[
               { src: "/images/logos/jit.png", alt: "JIT Logo" },
@@ -101,12 +101,16 @@ export default function HomePage() {
               { src: "/images/logos/naac.png", alt: "NAAC Logo" },
               { src: "/images/logos/nba.png", alt: "NBA Logo" }
             ].map((logo) => (
-              <img
+              <div
                 key={logo.alt}
-                src={logo.src}
-                alt={logo.alt}
-                className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:drop-shadow-[0_0_10px_rgba(255,213,79,0.4)]"
-              />
+                className="bg-card/75 dark:bg-card/35 backdrop-blur-md px-5 py-3 sm:px-6 sm:py-4 rounded-2xl border border-border/50 shadow-sm hover:shadow-md transition-all hover:scale-105 duration-305 flex items-center justify-center min-w-[70px] sm:min-w-[90px]"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 hover:scale-110 hover:-translate-y-0.5"
+                />
+              </div>
             ))}
           </motion.div>
 
@@ -117,7 +121,7 @@ export default function HomePage() {
             transition={{ delay: 0.25, duration: 0.5 }}
             className="space-y-1 text-center"
           >
-            <h2 className="text-xl sm:text-2xl font-bold tracking-wider text-white">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-wider text-foreground">
               Jhulelal Institute of Technology
             </h2>
             <p className="text-[10px] sm:text-xs uppercase font-extrabold tracking-widest text-muted-foreground/80">
@@ -132,7 +136,7 @@ export default function HomePage() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="space-y-1 text-center"
           >
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white uppercase leading-none font-heading">
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground uppercase leading-none font-heading">
               National Service Scheme (NSS)
             </h1>
             <p className="text-[11px] sm:text-xs uppercase font-extrabold tracking-widest text-accent font-bold">
@@ -146,10 +150,10 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.55, duration: 0.6 }}
-              className="text-6xl sm:text-8xl font-black tracking-tighter uppercase leading-none text-center"
+              className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-none text-center"
             >
               <span className="text-foreground block font-heading">Not Me</span>
-              <span className="text-gradient-accent block text-6xl sm:text-8xl mt-1 font-heading">But You</span>
+              <span className="text-gradient-accent block text-5xl md:text-7xl lg:text-8xl mt-1 font-heading">But You</span>
             </motion.h1>
 
             <motion.p
@@ -167,18 +171,18 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-2"
+            className="flex flex-wrap items-center justify-center gap-4 pt-2 max-w-4xl mx-auto w-full px-2"
           >
             <Link
               href="/join-nss"
-              className="rounded-full bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 transition-all hover:bg-accent/90 hover:scale-105 hover:shadow-accent/40 hover:-translate-y-0.5"
+              className="rounded-full bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 transition-all hover:bg-accent/90 hover:scale-105 hover:shadow-accent/40 hover:-translate-y-0.5 text-center w-full sm:w-auto"
             >
               Join NSS
             </Link>
             
             <Link
               href="/activities"
-              className="rounded-full bg-card/45 border border-border px-8 py-3.5 text-xs font-bold text-foreground backdrop-blur-md transition-all hover:bg-card hover:-translate-y-0.5 hover:scale-105"
+              className="rounded-full bg-card/45 border border-border px-8 py-3.5 text-xs font-bold text-foreground backdrop-blur-md transition-all hover:bg-card hover:-translate-y-0.5 hover:scale-105 text-center w-full sm:w-auto"
             >
               Explore Our Journey
             </Link>
@@ -186,7 +190,7 @@ export default function HomePage() {
             {/* Shimmering Pulsing Highlight Reveal Button */}
             <Link
               href="/core-committee"
-              className="rounded-full border border-nss-gold/30 px-8 py-3.5 text-xs font-bold text-white shadow-lg btn-reveal-shimmer-pulse bg-gradient-to-r from-accent via-nss-gold to-accent transition-all hover:-translate-y-1 hover:scale-105 inline-flex items-center gap-2"
+              className="rounded-full border border-nss-gold/30 px-6 sm:px-8 py-3.5 text-xs font-bold text-white shadow-lg btn-reveal-shimmer-pulse bg-gradient-to-r from-accent via-nss-gold to-accent transition-all hover:-translate-y-1 hover:scale-105 inline-flex items-center justify-center gap-2 text-center w-full sm:w-auto"
             >
               <Sparkles className="h-4 w-4 text-white shrink-0 animate-pulse" />
               Reveal Student Committee 2026–27
@@ -569,7 +573,7 @@ export default function HomePage() {
             Get Involved
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-none tracking-tight">Become an NSS Volunteer</h2>
-          <p className="text-slate-350 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-medium">
+          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-medium">
             Participate in nation building and rural service. Inductions are open annually. Get ready to earn incentive marks and build core leadership traits.
           </p>
           <div className="pt-2">

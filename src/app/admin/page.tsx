@@ -873,7 +873,7 @@ export default function AdminDashboardPage() {
                             <div>
                               <span className="uppercase text-primary font-bold">{member.position}</span>
                               <span className="mx-2">&bull;</span>
-                              <span className="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-350 px-2 py-0.5 rounded text-[8px] uppercase tracking-wide">{member.category}</span>
+                              <span className="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[8px] uppercase tracking-wide">{member.category}</span>
                             </div>
                             <p className="text-slate-500 font-medium italic mt-1">{member.description}</p>
                           </div>
