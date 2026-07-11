@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Tent, Eye, Target, Award, ArrowRight, Volume2, Calendar, MapPin
+  Tent, Eye, Target, Award, ArrowRight, Calendar, MapPin, X, Clock
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import { STUDENT_BENEFITS, MAJOR_CAMPAIGNS } from "@/lib/data/db";
@@ -12,10 +12,14 @@ import { STUDENT_BENEFITS, MAJOR_CAMPAIGNS } from "@/lib/data/db";
 export default function HomePage() {
   const { pastEvents, news } = useNssData();
   const [heroIndex, setHeroIndex] = useState(0);
+  const [showJoinModal, setShowJoinModal] = useState(false);
 
   const heroBanners = [
     "/images/gallery/7days nss camp.jpeg",
-    "/images/gallery/independence day.jpeg"
+    "/images/gallery/cyber awarness program.jpeg",
+    "/images/gallery/environment day.jpeg",
+    "/images/gallery/harit maharashtra campaign.jpeg",
+    "/images/gallery/children day x infocepts foundation.jpeg"
   ];
 
   useEffect(() => {
@@ -84,22 +88,16 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          {/* Full College Name Banner */}
+          {/* NSS Title Banner */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="space-y-1.5 max-w-2xl mx-auto pt-2"
+            className="space-y-1.5 max-w-2xl mx-auto pt-4"
           >
-            <span className="text-[9px] uppercase font-bold tracking-widest text-nss-red bg-nss-red/10 border border-nss-red/20 px-3.5 py-1 rounded-full">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-widest text-white leading-tight uppercase">
               National Service Scheme
-            </span>
-            <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight uppercase mt-2">
-              Jhulelal Institute of Technology, Nagpur
             </h2>
-            <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-              Autonomous Institute &bull; Affiliated to RTMNU Nagpur
-            </p>
           </motion.div>
 
           <motion.h1 
@@ -118,12 +116,12 @@ export default function HomePage() {
             transition={{ delay: 0.45 }}
             className="flex flex-wrap items-center justify-center gap-4 pt-4"
           >
-            <Link
-              href="/join-nss"
+            <button
+              onClick={() => setShowJoinModal(true)}
               className="rounded-full bg-nss-red px-8 py-3 text-xs font-bold text-white shadow-lg transition-all hover:bg-red-700 hover:scale-105"
             >
               Join NSS Unit
-            </Link>
+            </button>
             <Link
               href="/activities"
               className="rounded-full bg-white/10 border border-white/20 px-8 py-3 text-xs font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20"
@@ -133,30 +131,6 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        {/* Stats card banner at bottom */}
-        <div className="absolute bottom-6 left-0 right-0 z-20 hidden lg:block">
-          <div className="mx-auto max-w-5xl px-4">
-            <div className="grid grid-cols-4 gap-4 bg-slate-900/85 backdrop-blur-md rounded-2xl p-5 border border-white/10 shadow-2xl">
-              <div className="text-center border-r border-white/10">
-                <p className="text-xl font-bold text-nss-gold">100 Students</p>
-                <p className="text-[9px] uppercase tracking-widest text-slate-400">Official Strength</p>
-              </div>
-              <div className="text-center border-r border-white/10">
-                <p className="text-xl font-bold text-nss-gold">Registered</p>
-                <p className="text-[9px] uppercase tracking-widest text-slate-400">Under RTMNU Nagpur</p>
-              </div>
-              <div className="text-center border-r border-white/10">
-                <p className="text-xl font-bold text-nss-gold">2 adopted</p>
-                <p className="text-[9px] uppercase tracking-widest text-slate-400">Villages (Lonara & Ghumthala)</p>
-              </div>
-              <div className="text-center">
-                <p className="text-xl font-bold text-nss-gold">Regular & Special</p>
-                <p className="text-[9px] uppercase tracking-widest text-slate-400">NSS Camp Campaigns</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Wave Separator */}
         <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-10">
           <svg className="relative block w-full h-[40px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -164,6 +138,30 @@ export default function HomePage() {
           </svg>
         </div>
       </section>
+
+      {/* Stats card banner — below hero, not overlapping buttons */}
+      <div className="hidden lg:block bg-background pt-2 pb-6">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="grid grid-cols-4 gap-4 bg-slate-900 rounded-2xl p-5 border border-white/10 shadow-2xl">
+            <div className="text-center border-r border-white/10">
+              <p className="text-xl font-bold text-nss-gold">100 Students</p>
+              <p className="text-[9px] uppercase tracking-widest text-slate-400">Official Strength</p>
+            </div>
+            <div className="text-center border-r border-white/10">
+              <p className="text-xl font-bold text-nss-gold">Registered</p>
+              <p className="text-[9px] uppercase tracking-widest text-slate-400">Under RTMNU Nagpur</p>
+            </div>
+            <div className="text-center border-r border-white/10">
+              <p className="text-xl font-bold text-nss-gold">5 Adopted</p>
+              <p className="text-[9px] uppercase tracking-widest text-slate-400">Villages across Nagpur</p>
+            </div>
+            <div className="text-center">
+              <p className="text-xl font-bold text-nss-gold">Regular & Special</p>
+              <p className="text-[9px] uppercase tracking-widest text-slate-400">NSS Camp Campaigns</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Mobile Stats */}
       <section className="bg-background py-6 border-b border-border lg:hidden">
@@ -177,12 +175,34 @@ export default function HomePage() {
             <p className="text-[9px] text-muted-foreground uppercase">NSS Registered Unit</p>
           </div>
           <div className="bg-card border border-border p-3.5 rounded-xl">
-            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">2 Villages</p>
-            <p className="text-[9px] text-muted-foreground uppercase">Lonara & Ghumthala</p>
+            <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">5 Villages</p>
+            <p className="text-[9px] text-muted-foreground uppercase">Adopted across Nagpur</p>
           </div>
           <div className="bg-card border border-border p-3.5 rounded-xl">
             <p className="text-xl font-extrabold text-nss-blue dark:text-blue-400">Annual Camp</p>
             <p className="text-[9px] text-muted-foreground uppercase">Special NSS Camp</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Team Reveal Banner */}
+      <section className="bg-[#0B1F4D] border-y border-white/10 py-10 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-[#0B1F4D] to-[#071333] opacity-90 z-0" />
+        <div className="mx-auto max-w-4xl px-4 relative z-10 text-center space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Meet the Core Committee — <span className="text-nss-gold">Tenure 2026-27</span>
+          </h2>
+          <p className="text-sm text-slate-300 max-w-2xl mx-auto">
+            Discover the dedicated student leaders driving our vision forward this academic year.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/core-committee"
+              className="inline-flex items-center gap-2 rounded-full bg-nss-red px-8 py-3.5 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(200,16,46,0.4)] hover:shadow-[0_0_30px_rgba(200,16,46,0.6)] transition-all hover:scale-105 hover:bg-red-700 animate-[pulse_3s_ease-in-out_infinite]"
+            >
+              Reveal the Team
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -441,15 +461,65 @@ export default function HomePage() {
             Participate in nation building and rural service. Inductions are open annually. Get ready to earn incentive marks and build core leadership traits.
           </p>
           <div className="pt-2">
-            <Link
-              href="/join-nss"
-              className="rounded-full bg-nss-red px-8 py-3.5 text-xs font-bold text-white shadow-xl hover:bg-red-700"
+            <button
+              onClick={() => setShowJoinModal(true)}
+              className="rounded-full bg-nss-red px-8 py-3.5 text-xs font-bold text-white shadow-xl hover:bg-red-700 transition-all hover:scale-105"
             >
               Enroll Online Application
-            </Link>
+            </button>
           </div>
         </div>
       </section>
+
+      {/* Join NSS Closed Modal */}
+      <AnimatePresence>
+        {showJoinModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowJoinModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ type: "spring", damping: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#0B1F4D] border border-white/10 rounded-3xl p-8 max-w-sm w-full text-center space-y-5 shadow-2xl relative"
+            >
+              <button
+                onClick={() => setShowJoinModal(false)}
+                className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <div className="flex justify-center">
+                <div className="h-16 w-16 rounded-full bg-nss-gold/15 border border-nss-gold/30 flex items-center justify-center">
+                  <Clock className="h-8 w-8 text-nss-gold" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-xl font-extrabold text-white">Registrations Closed</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  NSS inductions for <strong className="text-nss-gold">2026–27</strong> are now closed.
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Please wait for the next academic year&apos;s enrollment cycle.
+                  New inductions will be announced on this portal.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowJoinModal(false)}
+                className="w-full rounded-full bg-nss-red/80 hover:bg-nss-red px-6 py-2.5 text-xs font-bold text-white transition-all"
+              >
+                Got it, I&apos;ll wait!
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );
