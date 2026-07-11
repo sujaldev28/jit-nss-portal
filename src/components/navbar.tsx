@@ -19,6 +19,7 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -29,6 +30,18 @@ export default function Navbar() {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
   }, [pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowComingSoon(false);
+      }
+    };
+    if (showComingSoon) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showComingSoon]);
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
@@ -55,10 +68,10 @@ export default function Navbar() {
     {
       title: "Resources & Portal",
       links: [
-        { name: "Camp Reports", href: "/camp-reports", icon: FileText },
+        { name: "Camp Reports", href: "/camp-reports", icon: FileText, comingSoon: true },
         { name: "Verification Portal", href: "/certificates-verification", icon: ShieldCheck },
-        { name: "Downloads Center", href: "/downloads", icon: FileText },
-        { name: "News & Bulletins", href: "/news", icon: Clock },
+        { name: "Downloads Center", href: "/downloads", icon: FileText, comingSoon: true },
+        { name: "News & Bulletins", href: "/news", icon: Clock, comingSoon: true },
       ]
     }
   ];
@@ -126,12 +139,19 @@ export default function Navbar() {
                     transition={{ duration: 0.15 }}
                     className="absolute left-0 mt-1 w-64 rounded-xl border border-border bg-card p-2 shadow-lg ring-1 ring-black/5"
                   >
-                    {group.links.map((link) => {
+                    {group.links.map((link: any) => {
                       const Icon = link.icon;
+                      const handleClick = (e: React.MouseEvent) => {
+                        if (link.comingSoon) {
+                          e.preventDefault();
+                          setShowComingSoon(true);
+                        }
+                      };
                       return (
                         <Link
                           key={link.href}
-                          href={link.href}
+                          href={link.comingSoon ? "#" : link.href}
+                          onClick={handleClick}
                           className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted ${
                             pathname === link.href ? "bg-muted text-primary font-semibold" : "text-foreground/80"
                           }`}
@@ -223,12 +243,20 @@ export default function Navbar() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {group.title}
                   </h3>
-                  {group.links.map((link) => {
+                  {group.links.map((link: any) => {
                     const Icon = link.icon;
+                    const handleClick = (e: React.MouseEvent) => {
+                      if (link.comingSoon) {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        setShowComingSoon(true);
+                      }
+                    };
                     return (
                       <Link
                         key={link.href}
-                        href={link.href}
+                        href={link.comingSoon ? "#" : link.href}
+                        onClick={handleClick}
                         className={`flex items-center gap-3 py-1.5 text-sm font-medium ${
                           pathname === link.href ? "text-primary" : "text-foreground/80 hover:text-primary"
                         }`}
@@ -276,7 +304,48 @@ export default function Navbar() {
       </AnimatePresence>
     </header>
 
+    {/* Coming Soon Modal */}
+    <AnimatePresence>
+      {showComingSoon && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowComingSoon(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          />
 
+          {/* Modal Body */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-2xl z-10 text-center space-y-6"
+          >
+            <div className="space-y-3">
+              <h3 className="text-2xl font-extrabold text-foreground flex items-center justify-center gap-2">
+                <span>🚧</span> Coming Soon
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                This feature is currently under development and will be available in a future update.
+                <br /><br />
+                We're working to bring you camp reports, downloadable resources, and the latest NSS news & bulletins soon. Thank you for your patience!
+              </p>
+            </div>
+
+            <button
+              onClick={() => setShowComingSoon(false)}
+              className="w-full rounded-full bg-nss-red px-6 py-2.5 text-sm font-bold text-white shadow-md hover:bg-red-700 hover:scale-[1.02] active:scale-98 transition-all cursor-pointer"
+            >
+              Got it
+            </button>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   </>
   );
 }

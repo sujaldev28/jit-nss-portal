@@ -24,14 +24,14 @@ const FACULTY_CONFIG: Record<string, { gradient: string; border: string; accent:
   "NSS Programme Officer": { gradient: "from-rose-600 to-red-700", border: "border-rose-500/30", accent: "text-rose-400", icon: "shield" },
 };
 
-export type CardThemeId = "classic-blue" | "nss-maroon" | "emerald-green" | "dark-professional" | "light-minimal" | "royal-purple";
+export type CardThemeId = "nss-maroon" | "institutional-blue" | "emerald-green" | "royal-purple" | "light-professional" | "dark-professional";
 export type CardBgType = "solid" | "gradient" | "pattern" | "texture";
 
 export interface CardThemeConfig {
   name: string;
   cardBgClass: Record<CardBgType, string>;
   cardBorderClass: string;
-  headerBorderClass: string;
+  borderColorClass: string;
   badgeClass: string;
   accentTextClass: string;
   titleTextClass: string;
@@ -50,81 +50,21 @@ export interface CardThemeConfig {
 }
 
 export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
-  "classic-blue": {
-    name: "Classic Blue",
-    cardBgClass: {
-      solid: "bg-[#0a1128] text-white",
-      gradient: "bg-gradient-to-b from-[#101f42] via-[#0a1128] to-[#060a17] text-white",
-      pattern: "bg-[#0a1128] bg-[radial-gradient(#1e3a8a_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
-      texture: "bg-[#0a1128] bg-[linear-gradient(to_right,#1e3a8a18_1px,transparent_1px),linear-gradient(to_bottom,#1e3a8a18_1px,transparent_1px)] bg-[size:24px_24px] text-white"
-    },
-    cardBorderClass: "border border-blue-500/30 border-t-4 border-t-amber-400 shadow-2xl",
-    headerBorderClass: "border-blue-500/20",
-    badgeClass: "bg-amber-400/10 border border-amber-400/30 text-amber-300",
-    accentTextClass: "text-amber-400 font-bold",
-    titleTextClass: "text-white font-extrabold",
-    subTextClass: "text-blue-200/80 font-medium",
-    quoteBoxClass: "bg-blue-950/40 border border-blue-500/20 text-blue-100 italic",
-    canvasColors: {
-      primaryAccent: "#fbbf24",
-      secondaryAccent: "#60a5fa",
-      textMain: "#ffffff",
-      textSub: "#bfdbfe",
-      badgeBg: "rgba(251, 191, 36, 0.15)",
-      badgeBorder: "rgba(251, 191, 36, 0.4)",
-      borderMain: "#1e3a8a",
-      fillBackground: (ctx, w, h, bgType) => {
-        if (bgType === "solid") {
-          ctx.fillStyle = "#0a1128";
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#101f42");
-          g.addColorStop(0.5, "#0a1128");
-          g.addColorStop(1, "#060a17");
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "pattern") {
-          ctx.fillStyle = "#0a1128";
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(30, 58, 138, 0.35)";
-          for (let x = 0; x < w; x += 28) {
-            for (let y = 0; y < h; y += 28) {
-              ctx.beginPath();
-              ctx.arc(x, y, 2, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        } else {
-          ctx.fillStyle = "#0a1128";
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(30, 58, 138, 0.22)";
-          ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
-          }
-          for (let j = 0; j < h; j += 36) {
-            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
-          }
-        }
-      }
-    }
-  },
   "nss-maroon": {
     name: "NSS Maroon",
     cardBgClass: {
-      solid: "bg-[#1a050c] text-white",
-      gradient: "bg-gradient-to-b from-[#330a16] via-[#1a050c] to-[#0d0205] text-white",
-      pattern: "bg-[#1a050c] bg-[radial-gradient(#881337_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
-      texture: "bg-[#1a050c] bg-[linear-gradient(to_right,#88133718_1px,transparent_1px),linear-gradient(to_bottom,#88133718_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+      solid: "bg-[#4A0E17] text-white",
+      gradient: "bg-gradient-to-br from-[#6b1420] via-[#4A0E17] to-[#2b050a] text-white",
+      pattern: "bg-[#4A0E17] bg-[radial-gradient(#ffd54f15_1.5px,transparent_1.5px)] [background-size:20px_20px] text-white",
+      texture: "bg-[#4A0E17] bg-[linear-gradient(to_right,#ffd54f05_1px,transparent_1px),linear-gradient(to_bottom,#ffd54f05_1px,transparent_1px)] bg-[size:32px_32px] text-white"
     },
-    cardBorderClass: "border border-rose-500/30 border-t-4 border-t-[#ffd54f] shadow-2xl",
-    headerBorderClass: "border-rose-500/20",
+    cardBorderClass: "border-2 border-[#ffd54f]/35 shadow-2xl",
+    borderColorClass: "border-[#ffd54f]/35",
     badgeClass: "bg-[#ffd54f]/10 border border-[#ffd54f]/30 text-[#ffd54f]",
-    accentTextClass: "text-[#ffd54f] font-bold",
-    titleTextClass: "text-white font-extrabold",
-    subTextClass: "text-rose-200/80 font-medium",
-    quoteBoxClass: "bg-rose-950/40 border border-rose-500/20 text-rose-100 italic",
+    accentTextClass: "text-[#ffd54f]",
+    titleTextClass: "text-white font-black",
+    subTextClass: "text-rose-200/80",
+    quoteBoxClass: "bg-rose-950/20 border border-[#ffd54f]/20 text-rose-100",
     canvasColors: {
       primaryAccent: "#ffd54f",
       secondaryAccent: "#f43f5e",
@@ -135,33 +75,91 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
       borderMain: "#881337",
       fillBackground: (ctx, w, h, bgType) => {
         if (bgType === "solid") {
-          ctx.fillStyle = "#1a050c";
+          ctx.fillStyle = "#4A0E17";
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#330a16");
-          g.addColorStop(0.5, "#1a050c");
-          g.addColorStop(1, "#0d0205");
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#6b1420");
+          g.addColorStop(0.5, "#4A0E17");
+          g.addColorStop(1, "#2b050a");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "pattern") {
-          ctx.fillStyle = "#1a050c";
+          ctx.fillStyle = "#4A0E17";
           ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(136, 19, 55, 0.35)";
+          ctx.fillStyle = "rgba(255, 213, 79, 0.15)";
           for (let x = 0; x < w; x += 28) {
             for (let y = 0; y < h; y += 28) {
               ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
             }
           }
         } else {
-          ctx.fillStyle = "#1a050c";
+          ctx.fillStyle = "#4A0E17";
           ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(136, 19, 55, 0.22)";
+          ctx.strokeStyle = "rgba(255, 213, 79, 0.05)";
           ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
+          for (let i = 0; i < w; i += 32) {
             ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
           }
-          for (let j = 0; j < h; j += 36) {
+          for (let j = 0; j < h; j += 32) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "institutional-blue": {
+    name: "Institutional Blue",
+    cardBgClass: {
+      solid: "bg-[#0B132B] text-white",
+      gradient: "bg-gradient-to-br from-[#1c2a4f] via-[#0B132B] to-[#050a17] text-white",
+      pattern: "bg-[#0B132B] bg-[radial-gradient(#fbbf2415_1.5px,transparent_1.5px)] [background-size:20px_20px] text-white",
+      texture: "bg-[#0B132B] bg-[linear-gradient(to_right,#fbbf2405_1px,transparent_1px),linear-gradient(to_bottom,#fbbf2405_1px,transparent_1px)] bg-[size:32px_32px] text-white"
+    },
+    cardBorderClass: "border-2 border-blue-500/35 shadow-2xl",
+    borderColorClass: "border-blue-400/35",
+    badgeClass: "bg-amber-400/10 border border-amber-400/30 text-amber-300",
+    accentTextClass: "text-amber-400",
+    titleTextClass: "text-white font-black",
+    subTextClass: "text-blue-200/80",
+    quoteBoxClass: "bg-blue-950/20 border border-blue-500/20 text-blue-100",
+    canvasColors: {
+      primaryAccent: "#fbbf24",
+      secondaryAccent: "#60a5fa",
+      textMain: "#ffffff",
+      textSub: "#bfdbfe",
+      badgeBg: "rgba(251, 191, 36, 0.15)",
+      badgeBorder: "rgba(251, 191, 36, 0.4)",
+      borderMain: "#1e3a8a",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#0B132B";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#1c2a4f");
+          g.addColorStop(0.5, "#0B132B");
+          g.addColorStop(1, "#050a17");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#0B132B";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.15)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#0B132B";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.05)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 32) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 32) {
             ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
           }
         }
@@ -171,18 +169,18 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
   "emerald-green": {
     name: "Emerald Green",
     cardBgClass: {
-      solid: "bg-[#04140e] text-white",
-      gradient: "bg-gradient-to-b from-[#0a291d] via-[#04140e] to-[#020a07] text-white",
-      pattern: "bg-[#04140e] bg-[radial-gradient(#065f46_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
-      texture: "bg-[#04140e] bg-[linear-gradient(to_right,#065f4618_1px,transparent_1px),linear-gradient(to_bottom,#065f4618_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+      solid: "bg-[#04140E] text-white",
+      gradient: "bg-gradient-to-br from-[#0c3123] via-[#04140E] to-[#010503] text-white",
+      pattern: "bg-[#04140E] bg-[radial-gradient(#34d39915_1.5px,transparent_1.5px)] [background-size:20px_20px] text-white",
+      texture: "bg-[#04140E] bg-[linear-gradient(to_right,#34d39905_1px,transparent_1px),linear-gradient(to_bottom,#34d39905_1px,transparent_1px)] bg-[size:32px_32px] text-white"
     },
-    cardBorderClass: "border border-emerald-500/30 border-t-4 border-t-emerald-400 shadow-2xl",
-    headerBorderClass: "border-emerald-500/20",
+    cardBorderClass: "border-2 border-emerald-500/35 shadow-2xl",
+    borderColorClass: "border-emerald-400/35",
     badgeClass: "bg-emerald-400/10 border border-emerald-400/30 text-emerald-300",
-    accentTextClass: "text-emerald-400 font-bold",
-    titleTextClass: "text-white font-extrabold",
-    subTextClass: "text-emerald-200/80 font-medium",
-    quoteBoxClass: "bg-emerald-950/40 border border-emerald-500/20 text-emerald-100 italic",
+    accentTextClass: "text-emerald-400",
+    titleTextClass: "text-white font-black",
+    subTextClass: "text-emerald-200/80",
+    quoteBoxClass: "bg-emerald-950/20 border border-emerald-500/20 text-emerald-100",
     canvasColors: {
       primaryAccent: "#34d399",
       secondaryAccent: "#10b981",
@@ -196,16 +194,16 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
           ctx.fillStyle = "#04140e";
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#0a291d");
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#0c3123");
           g.addColorStop(0.5, "#04140e");
-          g.addColorStop(1, "#020a07");
+          g.addColorStop(1, "#010503");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "pattern") {
           ctx.fillStyle = "#04140e";
           ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(6, 95, 70, 0.35)";
+          ctx.fillStyle = "rgba(52, 211, 153, 0.15)";
           for (let x = 0; x < w; x += 28) {
             for (let y = 0; y < h; y += 28) {
               ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
@@ -214,128 +212,12 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
         } else {
           ctx.fillStyle = "#04140e";
           ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(6, 95, 70, 0.22)";
+          ctx.strokeStyle = "rgba(52, 211, 153, 0.05)";
           ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
+          for (let i = 0; i < w; i += 32) {
             ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
           }
-          for (let j = 0; j < h; j += 36) {
-            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
-          }
-        }
-      }
-    }
-  },
-  "dark-professional": {
-    name: "Dark Professional",
-    cardBgClass: {
-      solid: "bg-[#09090b] text-white",
-      gradient: "bg-gradient-to-b from-[#18181b] via-[#09090b] to-[#000000] text-white",
-      pattern: "bg-[#09090b] bg-[radial-gradient(#3f3f46_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
-      texture: "bg-[#09090b] bg-[linear-gradient(to_right,#3f3f4618_1px,transparent_1px),linear-gradient(to_bottom,#3f3f4618_1px,transparent_1px)] bg-[size:24px_24px] text-white"
-    },
-    cardBorderClass: "border border-zinc-700/50 border-t-4 border-t-amber-400 shadow-2xl",
-    headerBorderClass: "border-zinc-800",
-    badgeClass: "bg-zinc-800 border border-zinc-600 text-amber-400",
-    accentTextClass: "text-amber-400 font-bold",
-    titleTextClass: "text-white font-extrabold",
-    subTextClass: "text-zinc-400 font-medium",
-    quoteBoxClass: "bg-zinc-900/60 border border-zinc-800 text-zinc-300 italic",
-    canvasColors: {
-      primaryAccent: "#facc15",
-      secondaryAccent: "#60a5fa",
-      textMain: "#ffffff",
-      textSub: "#d1d5db",
-      badgeBg: "rgba(250, 204, 21, 0.15)",
-      badgeBorder: "rgba(250, 204, 21, 0.4)",
-      borderMain: "#3f3f46",
-      fillBackground: (ctx, w, h, bgType) => {
-        if (bgType === "solid") {
-          ctx.fillStyle = "#09090b";
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#18181b");
-          g.addColorStop(0.5, "#09090b");
-          g.addColorStop(1, "#000000");
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "pattern") {
-          ctx.fillStyle = "#09090b";
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(63, 63, 70, 0.35)";
-          for (let x = 0; x < w; x += 28) {
-            for (let y = 0; y < h; y += 28) {
-              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-        } else {
-          ctx.fillStyle = "#09090b";
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(63, 63, 70, 0.25)";
-          ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
-          }
-          for (let j = 0; j < h; j += 36) {
-            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
-          }
-        }
-      }
-    }
-  },
-  "light-minimal": {
-    name: "Light Minimal",
-    cardBgClass: {
-      solid: "bg-white text-slate-900",
-      gradient: "bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900",
-      pattern: "bg-white bg-[radial-gradient(#cbd5e1_1.5px,transparent_1.5px)] [background-size:18px_18px] text-slate-900",
-      texture: "bg-slate-50 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:24px_24px] text-slate-900"
-    },
-    cardBorderClass: "border border-slate-200 border-t-4 border-t-slate-900 shadow-2xl",
-    headerBorderClass: "border-slate-200",
-    badgeClass: "bg-slate-100 border border-slate-300 text-slate-900",
-    accentTextClass: "text-amber-700 font-bold",
-    titleTextClass: "text-slate-950 font-extrabold",
-    subTextClass: "text-slate-600 font-medium",
-    quoteBoxClass: "bg-slate-50 border border-slate-200 text-slate-700 italic",
-    canvasColors: {
-      primaryAccent: "#d97706",
-      secondaryAccent: "#0f172a",
-      textMain: "#0f172a",
-      textSub: "#475569",
-      badgeBg: "rgba(15, 23, 42, 0.08)",
-      badgeBorder: "rgba(15, 23, 42, 0.25)",
-      borderMain: "#cbd5e1",
-      fillBackground: (ctx, w, h, bgType) => {
-        if (bgType === "solid") {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#f8fafc");
-          g.addColorStop(0.5, "#ffffff");
-          g.addColorStop(1, "#f1f5f9");
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-        } else if (bgType === "pattern") {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(203, 213, 225, 0.6)";
-          for (let x = 0; x < w; x += 28) {
-            for (let y = 0; y < h; y += 28) {
-              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-        } else {
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(226, 232, 240, 0.8)";
-          ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
-          }
-          for (let j = 0; j < h; j += 36) {
+          for (let j = 0; j < h; j += 32) {
             ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
           }
         }
@@ -346,17 +228,17 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     name: "Royal Purple",
     cardBgClass: {
       solid: "bg-[#130722] text-white",
-      gradient: "bg-gradient-to-b from-[#250d42] via-[#130722] to-[#0a0314] text-white",
-      pattern: "bg-[#130722] bg-[radial-gradient(#581c87_1.5px,transparent_1.5px)] [background-size:18px_18px] text-white",
-      texture: "bg-[#130722] bg-[linear-gradient(to_right,#581c8718_1px,transparent_1px),linear-gradient(to_bottom,#581c8718_1px,transparent_1px)] bg-[size:24px_24px] text-white"
+      gradient: "bg-gradient-to-br from-[#270e47] via-[#130722] to-[#0a0214] text-white",
+      pattern: "bg-[#130722] bg-[radial-gradient(#c084fc15_1.5px,transparent_1.5px)] [background-size:20px_20px] text-white",
+      texture: "bg-[#130722] bg-[linear-gradient(to_right,#c084fc05_1px,transparent_1px),linear-gradient(to_bottom,#c084fc05_1px,transparent_1px)] bg-[size:32px_32px] text-white"
     },
-    cardBorderClass: "border border-purple-500/30 border-t-4 border-t-purple-400 shadow-2xl",
-    headerBorderClass: "border-purple-500/20",
+    cardBorderClass: "border-2 border-purple-500/35 shadow-2xl",
+    borderColorClass: "border-purple-400/35",
     badgeClass: "bg-purple-400/10 border border-purple-400/30 text-purple-300",
-    accentTextClass: "text-purple-400 font-bold",
-    titleTextClass: "text-white font-extrabold",
-    subTextClass: "text-purple-200/80 font-medium",
-    quoteBoxClass: "bg-purple-950/40 border border-purple-500/20 text-purple-100 italic",
+    accentTextClass: "text-purple-400",
+    titleTextClass: "text-white font-black",
+    subTextClass: "text-purple-200/80",
+    quoteBoxClass: "bg-purple-950/20 border border-purple-500/20 text-purple-100",
     canvasColors: {
       primaryAccent: "#c084fc",
       secondaryAccent: "#a855f7",
@@ -370,16 +252,16 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
           ctx.fillStyle = "#130722";
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "gradient") {
-          const g = ctx.createLinearGradient(0, 0, 0, h);
-          g.addColorStop(0, "#250d42");
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#270e47");
           g.addColorStop(0.5, "#130722");
-          g.addColorStop(1, "#0a0314");
+          g.addColorStop(1, "#0a0214");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
         } else if (bgType === "pattern") {
           ctx.fillStyle = "#130722";
           ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(88, 28, 135, 0.35)";
+          ctx.fillStyle = "rgba(192, 132, 252, 0.15)";
           for (let x = 0; x < w; x += 28) {
             for (let y = 0; y < h; y += 28) {
               ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
@@ -388,21 +270,135 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
         } else {
           ctx.fillStyle = "#130722";
           ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(88, 28, 135, 0.22)";
+          ctx.strokeStyle = "rgba(192, 132, 252, 0.05)";
           ctx.lineWidth = 1;
-          for (let i = 0; i < w; i += 36) {
+          for (let i = 0; i < w; i += 32) {
             ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
           }
-          for (let j = 0; j < h; j += 36) {
+          for (let j = 0; j < h; j += 32) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "light-professional": {
+    name: "Light Professional",
+    cardBgClass: {
+      solid: "bg-[#F8FAFC] text-slate-800",
+      gradient: "bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9] text-slate-800",
+      pattern: "bg-[#F8FAFC] bg-[radial-gradient(#64748b15_1.5px,transparent_1.5px)] [background-size:20px_20px] text-slate-800",
+      texture: "bg-[#F8FAFC] bg-[linear-gradient(to_right,#64748b08_1px,transparent_1px),linear-gradient(to_bottom,#64748b08_1px,transparent_1px)] bg-[size:32px_32px] text-slate-800"
+    },
+    cardBorderClass: "border-2 border-slate-300 shadow-2xl",
+    borderColorClass: "border-slate-400/35",
+    badgeClass: "bg-slate-100 border border-slate-350 text-slate-800",
+    accentTextClass: "text-blue-600",
+    titleTextClass: "text-slate-900 font-black",
+    subTextClass: "text-slate-500",
+    quoteBoxClass: "bg-slate-100 border border-slate-200 text-slate-600",
+    canvasColors: {
+      primaryAccent: "#2563eb",
+      secondaryAccent: "#1e293b",
+      textMain: "#0f172a",
+      textSub: "#475569",
+      badgeBg: "rgba(15, 23, 42, 0.08)",
+      badgeBorder: "rgba(15, 23, 42, 0.25)",
+      borderMain: "#cbd5e1",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#ffffff");
+          g.addColorStop(0.5, "#f8fafc");
+          g.addColorStop(1, "#f1f5f9");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(100, 116, 139, 0.15)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(100, 116, 139, 0.08)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 32) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 32) {
+            ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
+          }
+        }
+      }
+    }
+  },
+  "dark-professional": {
+    name: "Dark Professional",
+    cardBgClass: {
+      solid: "bg-[#09090B] text-white",
+      gradient: "bg-gradient-to-br from-[#1F1F23] via-[#09090B] to-[#020204] text-white",
+      pattern: "bg-[#09090B] bg-[radial-gradient(#facc1515_1.5px,transparent_1.5px)] [background-size:20px_20px] text-white",
+      texture: "bg-[#09090B] bg-[linear-gradient(to_right,#facc1505_1px,transparent_1px),linear-gradient(to_bottom,#facc1505_1px,transparent_1px)] bg-[size:32px_32px] text-white"
+    },
+    cardBorderClass: "border-2 border-zinc-700/50 shadow-2xl",
+    borderColorClass: "border-zinc-700/35",
+    badgeClass: "bg-zinc-800 border border-zinc-650 text-yellow-400",
+    accentTextClass: "text-yellow-400",
+    titleTextClass: "text-white font-black",
+    subTextClass: "text-zinc-400",
+    quoteBoxClass: "bg-zinc-900/40 border border-zinc-800 text-zinc-300",
+    canvasColors: {
+      primaryAccent: "#facc15",
+      secondaryAccent: "#27272a",
+      textMain: "#ffffff",
+      textSub: "#94a3b8",
+      badgeBg: "rgba(250, 204, 21, 0.12)",
+      badgeBorder: "rgba(250, 204, 21, 0.3)",
+      borderMain: "#27272a",
+      fillBackground: (ctx, w, h, bgType) => {
+        if (bgType === "solid") {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, "#1f1f23");
+          g.addColorStop(0.5, "#09090b");
+          g.addColorStop(1, "#020204");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        } else if (bgType === "pattern") {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(250, 204, 21, 0.15)";
+          for (let x = 0; x < w; x += 28) {
+            for (let y = 0; y < h; y += 28) {
+              ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.05)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < w; i += 32) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+          for (let j = 0; j < h; j += 32) {
             ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke();
           }
         }
       }
     }
   }
-};
-
-const MemberAvatar = ({ name }: { name: string }) => {
+};const MemberAvatar = ({ name }: { name: string }) => {
   const [imgSrc, setImgSrc] = useState(`/images/commitee/${name}.png`);
   
   return (
@@ -456,7 +452,7 @@ export default function CommitteeRevealPage() {
   const [customDept, setCustomDept] = useState("");
   const [customYear, setCustomYear] = useState("3rd Year");
   const [aspectRatio, setAspectRatio] = useState<"id" | "post" | "story" | "linkedin">("id"); // id = 3:4, post = 1:1, story = 9:16, linkedin = 1.91:1
-  const [cardTheme, setCardTheme] = useState<CardThemeId>("classic-blue");
+  const [cardTheme, setCardTheme] = useState<CardThemeId>("nss-maroon");
   const [cardBg, setCardBg] = useState<CardBgType>("gradient");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -609,19 +605,8 @@ export default function CommitteeRevealPage() {
   const handleDownloadCard = () => {
     if (!selectedMember) return;
 
-    let width = 1080;
-    let height = 1440; // Default ID
-
-    if (aspectRatio === "post") {
-      width = 1080;
-      height = 1080;
-    } else if (aspectRatio === "story") {
-      width = 1080;
-      height = 1920;
-    } else if (aspectRatio === "linkedin") {
-      width = 1200;
-      height = 630;
-    }
+    const width = 1080;
+    const height = 1440; // Fixed standard 3:4 ID aspect ratio
 
     const canvas = document.createElement("canvas");
     canvas.width = width;
@@ -629,313 +614,259 @@ export default function CommitteeRevealPage() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Load Assets
-    const nssLogo = new Image();
-    const jitLogo = new Image();
+    const theme = CARD_THEMES[cardTheme] || CARD_THEMES["nss-maroon"];
+
+    // 1. Draw Background
+    theme.canvasColors.fillBackground(ctx, width, height, cardBg);
+
+    // 2. Draw outer border frame (Clean & Professional)
+    ctx.strokeStyle = theme.canvasColors.primaryAccent;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(30, 30, width - 60, height - 60);
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(42, 42, width - 84, height - 84);
+
+    // Load assets (all 5 official logos plus the member photo)
+    const logoJit = new Image();
+    const logoNss = new Image();
+    const logoMyBharat = new Image();
+    const logoNaac = new Image();
+    const logoNba = new Image();
     const memberPhoto = new Image();
 
     let assetsLoaded = 0;
     const checkAssetsAndDraw = () => {
       assetsLoaded++;
-      if (assetsLoaded === 3) {
+      if (assetsLoaded === 6) {
         drawAllLayout();
       }
     };
 
-    nssLogo.onload = checkAssetsAndDraw;
-    jitLogo.onload = checkAssetsAndDraw;
+    logoJit.onload = checkAssetsAndDraw;
+    logoNss.onload = checkAssetsAndDraw;
+    logoMyBharat.onload = checkAssetsAndDraw;
+    logoNaac.onload = checkAssetsAndDraw;
+    logoNba.onload = checkAssetsAndDraw;
     memberPhoto.onload = checkAssetsAndDraw;
-    
-    nssLogo.onerror = checkAssetsAndDraw;
-    jitLogo.onerror = checkAssetsAndDraw;
+
+    logoJit.onerror = checkAssetsAndDraw;
+    logoNss.onerror = checkAssetsAndDraw;
+    logoMyBharat.onerror = checkAssetsAndDraw;
+    logoNaac.onerror = checkAssetsAndDraw;
+    logoNba.onerror = checkAssetsAndDraw;
     memberPhoto.onerror = () => {
       memberPhoto.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
     };
 
-    nssLogo.src = "/images/logos/nss.png";
-    jitLogo.src = "/images/logos/jit.png";
+    logoJit.src = "/images/logos/jit.png";
+    logoNss.src = "/images/logos/nss.png";
+    logoMyBharat.src = "/images/logos/mybharatlogo_opt_2x.png";
+    logoNaac.src = "/images/logos/naac.png";
+    logoNba.src = "/images/logos/nba.png";
     memberPhoto.src = uploadedImage || `/images/commitee/${selectedMember.name}.png`;
 
     const drawAllLayout = () => {
-      const S = width / 1080;
-      const cx = width / 2;
-      const isStory = aspectRatio === "story";
-      const isLinkedIn = aspectRatio === "linkedin";
-
-      // ── LAYER 1: RICH BACKGROUND ─────────────────────────────────────────
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, "#050d1a");
-      bgGrad.addColorStop(0.55, "#030807");
-      bgGrad.addColorStop(1, "#0d0514");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Subtle dot pattern watermark
-      ctx.fillStyle = "rgba(251,191,36,0.04)";
-      for (let gx = 0; gx < width; gx += 36 * S) {
-        for (let gy = 0; gy < height; gy += 36 * S) {
-          ctx.beginPath();
-          ctx.arc(gx, gy, 2 * S, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Gold double border frame
-      const bm = 28 * S;
-      ctx.strokeStyle = "rgba(251,191,36,0.55)";
-      ctx.lineWidth = 3 * S;
-      ctx.strokeRect(bm, bm, width - bm * 2, height - bm * 2);
-      ctx.strokeStyle = "rgba(251,191,36,0.15)";
-      ctx.lineWidth = 1 * S;
-      ctx.strokeRect(bm + 8 * S, bm + 8 * S, width - (bm + 8 * S) * 2, height - (bm + 8 * S) * 2);
-
-      // Corner star accents
-      const drawStar = (x: number, y: number, r: number) => {
-        const spikes = 5;
-        const step = Math.PI / spikes;
-        ctx.beginPath();
-        for (let i = 0; i < 2 * spikes; i++) {
-          const rad = i % 2 === 0 ? r : r * 0.42;
-          const px = x + Math.cos(i * step - Math.PI / 2) * rad;
-          const py = y + Math.sin(i * step - Math.PI / 2) * rad;
-          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-      };
-      ctx.fillStyle = "rgba(251,191,36,0.22)";
-      drawStar(62 * S, 62 * S, 22 * S);
-      drawStar(width - 62 * S, 62 * S, 18 * S);
-      drawStar(62 * S, height - 62 * S, 18 * S);
-      drawStar(width - 62 * S, height - 62 * S, 22 * S);
-
-      // ── LAYER 2: HEADER ──────────────────────────────────────────────────
-      let curY = isLinkedIn ? 60 * S : isStory ? 50 * S : 85 * S; // Moved upward further
-      const logoMargin = isStory ? 20 * S : 68 * S; // Moved closer to edge
-      const logoSize = isLinkedIn ? 75 * S : isStory ? 120 * S : 95 * S;
-
-      ctx.drawImage(jitLogo, logoMargin, curY, logoSize, logoSize * 0.9);
-      ctx.drawImage(nssLogo, width - logoMargin - logoSize, curY, logoSize, logoSize);
-
-      // Center header text
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      
-      // Calculate font size to fit gracefully between logos
-      const instFS = isStory ? 40 * S : 28 * S; // Decreased to prevent overlap
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `700 ${instFS}px "Times New Roman", serif`;
-      ctx.letterSpacing = `${1 * S}px`; // Increased letter spacing
-      const instY = curY + logoSize * 0.35;
-      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY", cx, instY);
-      
-      ctx.fillStyle = "#D4AF37";
-      const subFS = isStory ? 60 * S : 17 * S; // Increased even more
-      ctx.font = `700 ${subFS}px "Times New Roman", serif`; // Bolder
-      ctx.letterSpacing = `${1.5 * S}px`; // Increased letter spacing
-      const subY = instY + (instFS / 2) + (subFS / 2) + (isStory ? 22 * S : 4 * S); // Added more vertical spacing
-      ctx.fillText("National Service Scheme", cx, subY);
-      ctx.letterSpacing = "0px"; // Reset
 
-      // Header divider
-      curY += logoSize + (isLinkedIn ? 16 * S : isStory ? 35 * S : 34 * S);
-      ctx.strokeStyle = "rgba(251,191,36,0.45)";
-      ctx.lineWidth = 1.5 * S;
+      // --- HEADER SECTION ---
+      let y = 80;
+
+      // Draw horizontal row of 5 logos centered with identical visual height
+      const logos = [logoJit, logoNss, logoMyBharat, logoNaac, logoNba];
+      const logoH = 50;
+      const logoGap = 20;
+      let totalLogosW = 0;
+      const computedWidths = logos.map(img => {
+        const w = (img.width / img.height) * logoH;
+        totalLogosW += w;
+        return w;
+      });
+      totalLogosW += logoGap * (logos.length - 1);
+
+      let curX = (width - totalLogosW) / 2;
+      logos.forEach((img, i) => {
+        const w = computedWidths[i];
+        ctx.drawImage(img, curX, y, w, logoH);
+        curX += w + logoGap;
+      });
+
+      y += logoH + 40;
+
+      // College Name
+      ctx.fillStyle = theme.canvasColors.textMain;
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY", width / 2, y);
+      y += 32;
+
+      // Unit Name
+      ctx.fillStyle = theme.canvasColors.primaryAccent;
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, y);
+      y += 28;
+
+      // Motto (Plain text: Not Me But You)
+      ctx.fillStyle = theme.canvasColors.textSub;
+      ctx.font = "italic 16px sans-serif";
+      ctx.fillText("Not Me But You", width / 2, y);
+      y += 35;
+
+      // Header Divider (Equal left and right margins)
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(logoMargin, curY);
-      ctx.lineTo(width - logoMargin, curY);
+      ctx.moveTo(100, y);
+      ctx.lineTo(width - 100, y);
       ctx.stroke();
-      curY += isLinkedIn ? 18 * S : isStory ? 40 * S : 36 * S;
 
-      // ── BADGE ────────────────────────────────────────────────────────────
-      const badgeW = isLinkedIn ? 280 * S : isStory ? 360 * S : 310 * S;
-      const badgeH = isLinkedIn ? 38 * S : isStory ? 58 * S : 46 * S;
-      const badgeGrad = ctx.createLinearGradient(cx - badgeW / 2, 0, cx + badgeW / 2, 0);
-      badgeGrad.addColorStop(0, "rgba(16,185,129,0.35)");
-      badgeGrad.addColorStop(1, "rgba(251,191,36,0.25)");
-      ctx.fillStyle = badgeGrad;
-      ctx.beginPath();
-      ctx.roundRect(cx - badgeW / 2, curY, badgeW, badgeH, badgeH / 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(251,191,36,0.7)";
-      ctx.lineWidth = 1.5 * S;
-      ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `bold ${isStory ? 20 * S : 15 * S}px "Times New Roman", serif`;
-      ctx.fillText("✦  OFFICIALLY APPOINTED  ✦", cx, curY + badgeH / 2);
-      curY += badgeH + (isLinkedIn ? 18 * S : isStory ? 45 * S : 50 * S);
+      y += 65; // Increased spacing
 
-      // ── LAYER 3: PROFILE PHOTO ───────────────────────────────────────────
-      const photoRadius = isLinkedIn ? width * 0.13 : isStory ? width * 0.31 : width * 0.22;
-      const photoCY = curY + photoRadius;
+      // --- MEMBER PROFILE SECTION ---
+      const photoSize = 220; // circular radius or size
+      const photoCX = width / 2;
+      const photoCY = y + photoSize / 2;
 
-      // Radial glow behind photo
-      const glowRad = ctx.createRadialGradient(cx, photoCY, photoRadius * 0.1, cx, photoCY, photoRadius * 2.2);
-      glowRad.addColorStop(0, "rgba(251,191,36,0.25)");
-      glowRad.addColorStop(0.5, "rgba(251,130,36,0.10)");
-      glowRad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = glowRad;
-      ctx.fillRect(cx - photoRadius * 2.5, photoCY - photoRadius * 2.5, photoRadius * 5, photoRadius * 5);
-
-      // Drop shadow gold ring
-      ctx.shadowColor = "rgba(251,191,36,0.6)";
-      ctx.shadowBlur = 30 * S;
-      ctx.beginPath();
-      ctx.arc(cx, photoCY, photoRadius + 5 * S, 0, Math.PI * 2);
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 5 * S;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.shadowColor = "transparent";
-
-      // Circular clipped photo
+      // Drawing photo frame with border
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, photoCY, photoRadius, 0, Math.PI * 2);
+      ctx.arc(photoCX, photoCY, photoSize / 2, 0, Math.PI * 2);
+      ctx.closePath();
       ctx.clip();
-      const dW = photoRadius * 2 * imageZoom;
-      const dH = photoRadius * 2 * imageZoom;
-      const offX = imageOffsetX * (photoRadius * 2 / 150);
-      const offY = imageOffsetY * (photoRadius * 2 / 150);
-      ctx.drawImage(memberPhoto, cx - photoRadius - dW / 2 + photoRadius + offX, photoCY - dH / 2 + offY, dW, dH);
+
+      const drawW = photoSize * imageZoom;
+      const drawH = photoSize * imageZoom;
+      const canvasOffsetX = imageOffsetX * (photoSize / 150);
+      const canvasOffsetY = imageOffsetY * (photoSize / 150);
+      const drawX = (photoCX - drawW / 2) + canvasOffsetX;
+      const drawY = (photoCY - drawH / 2) + canvasOffsetY;
+
+      ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
       ctx.restore();
 
-      curY = photoCY + photoRadius + (isLinkedIn ? 22 * S : isStory ? 55 * S : 55 * S);
-
-      // ── NAME (ADAPTIVE TYPOGRAPHY) ───────────────────────────────────────
-      let baseNameFS = isLinkedIn ? 36 * S : isStory ? 70 * S : 48 * S;
-      ctx.fillStyle = "#ffffff";
-      ctx.textBaseline = "middle";
-      const nameStr = selectedMember.name.toUpperCase();
-      
-      if (isStory && nameStr.length > 18) {
-        const parts = nameStr.split(" ");
-        if (parts.length > 1) {
-          const mid = Math.ceil(parts.length / 2);
-          const line1 = parts.slice(0, mid).join(" ");
-          const line2 = parts.slice(mid).join(" ");
-          const fs = baseNameFS * 0.85;
-          ctx.font = `900 ${fs}px "Times New Roman", serif`;
-          
-          const w1 = ctx.measureText(line1).width;
-          ctx.fillText("⭐", cx - w1/2 - 45 * S, curY);
-          ctx.fillText(line1, cx, curY);
-          ctx.fillText("⭐", cx + w1/2 + 45 * S, curY);
-          
-          curY += fs * 1.5; // Increased line-height
-          ctx.fillText(line2, cx, curY);
-          curY += fs * 1.5; // Increased line-height
-        } else {
-          const fs = baseNameFS * 0.7;
-          ctx.font = `900 ${fs}px "Times New Roman", serif`;
-          const w = ctx.measureText(nameStr).width;
-          ctx.fillText("⭐", cx - w/2 - 45 * S, curY);
-          ctx.fillText(nameStr, cx, curY);
-          ctx.fillText("⭐", cx + w/2 + 45 * S, curY);
-          curY += fs * 1.5;
-        }
-      } else {
-        ctx.font = `900 ${baseNameFS}px "Times New Roman", serif`;
-        const w = ctx.measureText(nameStr).width;
-        ctx.fillText("⭐", cx - w/2 - 50 * S, curY);
-        ctx.fillText(nameStr, cx, curY);
-        ctx.fillText("⭐", cx + w/2 + 50 * S, curY);
-        curY += baseNameFS * 1.4;
-      }
-
-      // ── ROLE ─────────────────────────────────────────────────────────────
-      curY += isStory ? 15 * S : 0;
-      const roleFontSize = isLinkedIn ? 20 * S : isStory ? 45 * S : 24 * S;
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = `bold ${roleFontSize}px "Times New Roman", serif`;
-      ctx.fillText(selectedMember.position.toUpperCase(), cx, curY);
-      curY += roleFontSize * 1.8;
-
-      // ── CONGRATS ─────────────────────────────────────────────────────────
-      const congFS = isStory ? 38 * S : 24 * S; 
-      curY += isStory ? 35 * S : 20 * S; // margin-top
-      ctx.fillStyle = "#E0E0E0";
-      ctx.font = `500 ${congFS}px "Times New Roman", serif`;
-      ctx.fillText("Congratulations & welcome to Team JIT NSS 2026-27", cx, curY);
-      curY += isStory ? 35 * S : 20 * S; // margin-bottom
-      curY += congFS; // To account for text height
-
-      // ── DEPT / YEAR CHIPS ────────────────────────────────────────────────
-      const chipFS = isStory ? 28 * S : 18 * S;
-      ctx.font = `600 ${chipFS}px "Times New Roman", serif`;
-      const dept = customDept || "Your Department";
-      const yr = customYear || "2nd Year";
-      const chipH = isStory ? chipFS * 2.5 : chipFS * 2.2;
-      const deptW = ctx.measureText(dept).width + (isStory ? 45 * S : 28 * S);
-      const yrW = ctx.measureText(yr).width + (isStory ? 45 * S : 28 * S);
-      const gap = isStory ? 20 * S : 14 * S;
-      const chipTotalW = deptW + yrW + gap;
-      const chipStartX = cx - chipTotalW / 2;
-
-      const drawChip = (text: string, x: number, w: number) => {
-        ctx.fillStyle = "rgba(255,255,255,0.07)";
-        ctx.beginPath();
-        ctx.roundRect(x, curY - chipH * 0.68, w, chipH, chipH / 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(251,191,36,0.3)";
-        ctx.lineWidth = 1 * S;
-        ctx.stroke();
-        ctx.fillStyle = "#94a3b8";
-        ctx.textAlign = "center";
-        ctx.font = `600 ${chipFS}px "Times New Roman", serif`;
-        ctx.fillText(text, x + w / 2, curY);
-      };
-      drawChip(dept, chipStartX, deptW);
-      drawChip(yr, chipStartX + deptW + gap, yrW);
-      curY += chipH * 1.6 + (isStory ? 55 * S : isLinkedIn ? 12 * S : 45 * S); 
-
-      // ── FOOTER ───────────────────────────────────────────────────────────
-      // Divider
-      ctx.strokeStyle = "rgba(251,191,36,0.4)";
-      ctx.lineWidth = 1.5 * S;
+      // Outer gold circle ring
+      ctx.strokeStyle = theme.canvasColors.primaryAccent;
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.moveTo(120 * S, curY);
-      ctx.lineTo(width - 120 * S, curY);
+      ctx.arc(photoCX, photoCY, photoSize / 2 + 3, 0, Math.PI * 2);
       ctx.stroke();
-      curY += isLinkedIn ? 16 * S : isStory ? 40 * S : 35 * S;
 
-      // Motto
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = `italic bold ${isLinkedIn ? 17 * S : isStory ? 65 * S : 20 * S}px "Times New Roman", serif`; // Increased by ~25%
-      ctx.textAlign = "center";
-      ctx.fillText('" Not Me, But You "', cx, curY);
-      curY += isLinkedIn ? 22 * S : isStory ? 55 * S : 42 * S; // Increased spacing slightly
+      y += photoSize + 55; // Increased spacing
 
-      // Crest row
-      const flSize = isLinkedIn ? 22 * S : isStory ? 65 * S : 28 * S; // Increased icons by ~18%
-      const flText = "JIT NSS UNIT  •  TENURE 2026-27";
-      ctx.font = `bold ${isLinkedIn ? 12 * S : isStory ? 31 * S : 14 * S}px "Times New Roman", serif`; // Increased by ~20%
-      const flW = ctx.measureText(flText).width;
-      const flTotal = flSize * 2 + 20 * S + flW;
-      const flX = cx - flTotal / 2;
-      ctx.drawImage(jitLogo, flX, curY - flSize / 2, flSize, flSize * 0.9);
-      ctx.drawImage(nssLogo, flX + flSize + 10 * S, curY - flSize / 2, flSize, flSize);
-      ctx.fillStyle = "#94a3b8";
+      // Member Name (Most Prominent, All Uppercase)
+      ctx.fillStyle = theme.canvasColors.textMain;
+      ctx.font = "black 38px sans-serif";
+      ctx.fillText(selectedMember.name.toUpperCase(), width / 2, y);
+      y += 45;
+
+      // Member Role (Clean designation without academic year)
+      const cleanDesignation = selectedMember.position.replace(/\s*\(\d+(?:st|nd|rd|th)\s+Year\)/i, "");
+      ctx.fillStyle = theme.canvasColors.primaryAccent;
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(cleanDesignation.toUpperCase(), width / 2, y);
+      y += 35;
+
+      // Department & Year (Muted, separate block below designation)
+      ctx.fillStyle = theme.canvasColors.textSub;
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText((customDept || "Computer Science & Engineering").toUpperCase(), width / 2, y);
+      y += 24;
+
+      ctx.fillStyle = theme.canvasColors.primaryAccent;
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(customYear.toUpperCase(), width / 2, y);
+      y += 65; // Increased spacing
+
+      // --- APPOINTMENT MESSAGE BOX ---
+      const msgBoxW = width - 200;
+      const msgBoxH = 220;
+      const msgBoxX = (width - msgBoxW) / 2;
+      const msgBoxY = y;
+
+      // Draw message box background
+      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.beginPath();
+      ctx.roundRect(msgBoxX, msgBoxY, msgBoxW, msgBoxH, 16);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+      ctx.stroke();
+
+      // Congratulations! Title
+      ctx.fillStyle = theme.canvasColors.primaryAccent;
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("Congratulations!", width / 2, msgBoxY + 35);
+
+      // Body text wrapping helper with dynamic word-by-word highlighting
+      ctx.font = "14px sans-serif";
+      
+      const bodyTextFull = `You have been appointed as ${cleanDesignation} of the Jhulelal Institute of Technology NSS Unit for the academic year 2026–27. Your dedication, leadership, and commitment to community service have earned you this responsibility. We wish you a successful and impactful tenure as you uphold the values of the National Service Scheme.`;
+
+      const wrapText = (text: string, x: number, startY: number, maxWidth: number, lineHeight: number, highlightPhrase: string, highlightColor: string) => {
+        const words = text.split(" ");
+        let line = "";
+        let curY = startY;
+        for (let n = 0; n < words.length; n++) {
+          let testLine = line + words[n] + " ";
+          let metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            // Draw line word by word to allow highlighting of designation
+            let wordX = x - ctx.measureText(line.trim()).width / 2;
+            const lineWords = line.trim().split(" ");
+            lineWords.forEach((word) => {
+              const isHighlight = highlightPhrase && highlightPhrase.toLowerCase().includes(word.toLowerCase().replace(/[^a-z0-9]/gi, ""));
+              ctx.fillStyle = isHighlight ? highlightColor : theme.canvasColors.textMain;
+              ctx.fillText(word, wordX + ctx.measureText(word).width / 2, curY);
+              wordX += ctx.measureText(word + " ").width;
+            });
+            line = words[n] + " ";
+            curY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        
+        let wordX = x - ctx.measureText(line.trim()).width / 2;
+        const lineWords = line.trim().split(" ");
+        lineWords.forEach((word) => {
+          const isHighlight = highlightPhrase && highlightPhrase.toLowerCase().includes(word.toLowerCase().replace(/[^a-z0-9]/gi, ""));
+          ctx.fillStyle = isHighlight ? highlightColor : theme.canvasColors.textMain;
+          ctx.fillText(word, wordX + ctx.measureText(word).width / 2, curY);
+          wordX += ctx.measureText(word + " ").width;
+        });
+      };
+
+      wrapText(bodyTextFull, width / 2, msgBoxY + 75, msgBoxW - 60, 24, cleanDesignation, theme.canvasColors.primaryAccent);
+
+      // --- FOOTER SECTION ---
+      y = height - 100; // Position divider 100px from the bottom
+      
+      // Divider
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+      ctx.beginPath();
+      ctx.moveTo(100, y);
+      ctx.lineTo(width - 100, y);
+      ctx.stroke();
+
+      y += 40; // Position text 60px from the bottom
+
+      // Footer Text: Academic Year (Left) & Motto (Right)
       ctx.textAlign = "left";
-      ctx.fillText(flText, flX + flSize * 2 + 20 * S, curY);
-      curY += flSize + (isLinkedIn ? 8 * S : isStory ? 25 * S : 24 * S);
+      ctx.fillStyle = theme.canvasColors.textSub;
+      ctx.font = "bold 14px sans-serif";
+      ctx.fillText("TENURE 2026–27", 100, y);
 
-      // Social handle
-      ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(251,191,36,0.75)";
-      ctx.font = `bold ${isLinkedIn ? 13 * S : isStory ? 30 * S : 15 * S}px "Times New Roman", serif`; // Increased by ~25%
-      ctx.fillText("📷  @nss_jitnagpur   |   Follow us on Instagram & Facebook", cx, curY + (isStory ? 10 * S : 10 * S));
+      ctx.textAlign = "right";
+      ctx.fillStyle = theme.canvasColors.primaryAccent;
+      ctx.fillText("JIT NSS UNIT", width - 100, y);
 
-      // Download
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}_${aspectRatio}.png`;
+      link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}.png`;
       link.href = dataUrl;
       link.click();
     };
-  };
-
-  const handleCopyLink = () => {
+  };  const handleCopyLink = () => {
     if (!selectedMember) return;
     const shareText = `🎉 I have been officially appointed as "${selectedMember.position}" in the NSS JIT Student Committee for 2026–27! 🚩 Join us in serving the community. "Not Me But You." Check out JIT NSS: ${window.location.origin}`;
     navigator.clipboard.writeText(shareText).then(() => {
@@ -978,6 +909,8 @@ export default function CommitteeRevealPage() {
     setNotFound(false);
   };
 
+  const activeThemeConfig = CARD_THEMES[cardTheme] || CARD_THEMES["nss-maroon"];
+
   return (
     <div className="bg-[#030807] text-slate-100 min-h-screen relative overflow-x-hidden py-16 px-4">
       {/* Dynamic Obsidian & Sage-Teal mesh gradients background */}
@@ -990,7 +923,31 @@ export default function CommitteeRevealPage() {
         .animate-float {
           animation: float-particle 10s infinite linear;
         }
-      `}</style>
+        
+        /* Fixed card proportional scaling wrapper */
+        .card-scale-wrapper {
+          transform-origin: center top;
+          transition: transform 0.2s ease;
+        }
+        @media (max-width: 440px) {
+          .card-scale-wrapper {
+            transform: scale(0.85);
+            margin-bottom: -80px;
+          }
+        }
+        @media (max-width: 380px) {
+          .card-scale-wrapper {
+            transform: scale(0.75);
+            margin-bottom: -130px;
+          }
+        }
+        @media (max-width: 340px) {
+          .card-scale-wrapper {
+            transform: scale(0.65);
+            margin-bottom: -180px;
+          }
+        }
+            `}</style>
 
       {/* Floating ambient halo lighting */}
       <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/10 blur-[120px] pointer-events-none z-0" />
@@ -1192,88 +1149,159 @@ export default function CommitteeRevealPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 
                 {/* 1. Official Preview Appointment Card */}
-                <div className="space-y-4">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block text-center md:text-left">
+                <div className="space-y-4 flex flex-col items-center">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block text-center">
                     Live Appointment Card Preview
                   </span>
                   
-                  {/* Appointment Certificate Design Box */}
-                  <div className="border border-border/80 rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-card/50 shadow-2xl flex flex-col justify-between min-h-[420px] border-t-accent">
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/[0.01] to-white/[0.03] pointer-events-none" />
-                    
-                    {/* Officially Appointed Badge */}
-                    <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full text-emerald-400">
-                      <ShieldCheck className="h-4 w-4" />
-                      <span className="text-[8px] uppercase tracking-wider font-bold">Officially Appointed</span>
-                    </div>
-
-                    {/* Logo & Institution Header */}
-                    <div className="flex items-center gap-4 border-b border-border/30 pb-4">
-                      <img src="/images/logos/nss.png" alt="NSS Logo" className="h-10 w-10 object-contain shrink-0" />
-                      <div className="text-left leading-none space-y-1">
-                        <h4 className="text-[10px] font-bold text-white">JHULELAL INSTITUTE OF TECHNOLOGY</h4>
-                        <p className="text-[9px] text-muted-foreground font-semibold">National Service Scheme (NSS) Unit</p>
-                        <p className="text-[8px] text-accent/80 font-bold uppercase tracking-wider">Student Committee Appointment 2026–27</p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-6 my-6 items-center sm:items-start text-center sm:text-left">
-                      {/* Interactive Crop Image Frame */}
-                      <div className="relative h-28 w-28 rounded-2xl border border-white/10 overflow-hidden bg-slate-950/80 flex items-center justify-center shrink-0 shadow-lg">
-                        <img 
-                          src={uploadedImage || `/images/commitee/${selectedMember.name}.png`} 
-                          alt={selectedMember.name}
-                          style={{
-                            transform: `scale(${imageZoom}) translate(${imageOffsetX}px, ${imageOffsetY}px)`,
-                            transition: "none"
-                          }}
-                          className="h-full w-full object-cover"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
-                          }}
-                        />
-                      </div>
-
-                      {/* Detail attributes */}
-                      <div className="space-y-3 min-w-0">
-                        <div className="space-y-1">
-                          <h3 className="text-xl font-bold tracking-tight text-white leading-tight">
-                            {selectedMember.name}
-                          </h3>
-                          <p className="text-xs font-bold text-accent uppercase tracking-wider">
-                            {selectedMember.position}
+                  {/* Rebuilt Premium ID/Appointment Card Container - Fixed aspect-[3/4.2] and scale wrapper for responsiveness */}
+                  <div className="card-scale-wrapper w-[380px] h-[532px] shrink-0">
+                    <div className={`w-full h-full rounded-3xl overflow-hidden shadow-2xl p-7 flex flex-col justify-between border transition-all duration-300 ${activeThemeConfig.cardBorderClass} ${activeThemeConfig.cardBgClass[cardBg]}`}>
+                      
+                      {/* Header: Institution Branding with 5 Logos in same order as Hero */}
+                      <div className="text-center space-y-3 pb-3 border-b border-white/10 relative z-10">
+                        {/* 5 Logos centered, identical visual height, equal spacing */}
+                        <div className="flex items-center justify-center gap-3">
+                          <img src="/images/logos/jit.png" alt="JIT Logo" className="h-6 w-auto object-contain" />
+                          <img src="/images/logos/nss.png" alt="NSS Logo" className="h-6 w-auto object-contain" />
+                          <img src="/images/logos/mybharatlogo_opt_2x.png" alt="MY Bharat Logo" className="h-6 w-auto object-contain" />
+                          <img src="/images/logos/naac.png" alt="NAAC Logo" className="h-6 w-auto object-contain" />
+                          <img src="/images/logos/nba.png" alt="NBA Logo" className="h-6 w-auto object-contain" />
+                        </div>
+                        
+                        <div className="space-y-0.5">
+                          <h2 className="text-[11px] font-extrabold tracking-wider uppercase">
+                            Jhulelal Institute of Technology
+                          </h2>
+                          <p className={`text-[9px] uppercase font-bold tracking-widest ${activeThemeConfig.accentTextClass}`}>
+                            National Service Scheme (NSS) Unit
+                          </p>
+                          <p className={`text-[8px] font-semibold opacity-85 ${activeThemeConfig.subTextClass}`}>
+                            Not Me But You
                           </p>
                         </div>
-                        <div className="text-[10px] text-muted-foreground font-semibold space-y-1">
-                          <p>Department: <strong className="text-white">{customDept || "Computer Science & Engineering"}</strong></p>
-                          <p>Academic Year: <strong className="text-white">{customYear}</strong></p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Motto and Signatures Footer */}
-                    <div className="border-t border-border/30 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                      <div className="text-center sm:text-left space-y-1 leading-none">
-                        <p className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">Official Motto</p>
-                        <p className="text-xs font-bold text-accent">&ldquo;NOT ME BUT YOU&rdquo;</p>
                       </div>
 
-                      <div className="flex gap-1.5 items-center">
-                        <img src="/images/logos/jit.png" alt="JIT Logo" className="h-8 object-contain" />
-                        <span className="h-4 w-[1px] bg-border/40" />
-                        <div className="h-8 w-8 bg-white/10 rounded flex items-center justify-center p-1 select-none">
-                          <span className="text-[8px] font-bold text-white leading-none text-center">QR</span>
+                      {/* Member Profile Section */}
+                      <div className="flex flex-col items-center text-center my-4 space-y-3 relative z-10 flex-1 justify-center">
+                        {/* Profile picture with whitespace around it */}
+                        <div className={`relative h-24 w-24 rounded-full border-2 overflow-hidden shadow-lg flex items-center justify-center shrink-0 ${activeThemeConfig.borderColorClass} my-1`}>
+                          <img 
+                            src={uploadedImage || `/images/commitee/${selectedMember.name}.png`} 
+                            alt={selectedMember.name}
+                            style={{
+                              transform: `scale(${imageZoom}) translate(${imageOffsetX}px, ${imageOffsetY}px)`,
+                              transition: "none"
+                            }}
+                            className="h-full w-full object-cover"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
+                            }}
+                          />
                         </div>
+
+                        {/* Visual hierarchy spacing */}
+                        <div className="space-y-2">
+                          <h3 className={`text-base sm:text-lg font-black tracking-tight leading-tight ${activeThemeConfig.titleTextClass}`}>
+                            {selectedMember.name.toUpperCase()}
+                          </h3>
+                          <p className={`text-xs uppercase font-extrabold tracking-wider ${activeThemeConfig.accentTextClass}`}>
+                            {selectedMember.position.replace(/\s*\(\d+(?:st|nd|rd|th)\s+Year\)/i, "")}
+                          </p>
+                          
+                          {/* Visual separation of designation from Department & Year */}
+                          <div className="pt-1.5 space-y-0.5">
+                            <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-wider">
+                              {customDept || "Computer Science & Engineering"}
+                            </p>
+                            <p className={`text-[9px] font-bold ${activeThemeConfig.accentTextClass}`}>
+                              {customYear}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Dedicated Appointment Message */}
+                      <div className={`p-4 rounded-2xl border text-center space-y-1 relative z-10 ${activeThemeConfig.quoteBoxClass} mb-0`}>
+                        <h4 className={`text-[10px] font-black uppercase tracking-wider ${activeThemeConfig.accentTextClass}`}>
+                          Congratulations!
+                        </h4>
+                        <p className="text-[9px] leading-relaxed text-foreground/90">
+                          You have been appointed as <span className={`font-extrabold ${activeThemeConfig.accentTextClass}`}>{selectedMember.position.replace(/\s*\(\d+(?:st|nd|rd|th)\s+Year\)/i, "")}</span> of the Jhulelal Institute of Technology NSS Unit for the academic year 2026–27. Your dedication, leadership, and commitment to community service have earned you this responsibility. We wish you a successful and impactful tenure as you uphold the values of the National Service Scheme.
+                        </p>
+                      </div>
+
+                      {/* Footer */}
+                      <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[8px] sm:text-[9px] font-bold uppercase tracking-wider opacity-75 relative z-10">
+                        <span>Tenure 2026-27</span>
+                        <span className={activeThemeConfig.accentTextClass}>JIT NSS UNIT</span>
                       </div>
                     </div>
                   </div>
                 </div>
-
                 {/* 2. Customization Panel Controls */}
                 <div className="space-y-6 bg-card/30 border border-border/80 rounded-3xl p-6 sm:p-8 shadow-lg">
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <Sparkles className="h-4.5 w-4.5 text-accent" /> Customize Share Card
                   </h3>
+
+                  {/* Theme Selector */}
+                  <div className="space-y-3">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                      Select Card Theme
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {Object.keys(CARD_THEMES).map((themeId) => {
+                        const theme = CARD_THEMES[themeId as CardThemeId];
+                        return (
+                          <button
+                            key={themeId}
+                            onClick={() => setCardTheme(themeId as any)}
+                            className={`rounded-xl border p-2.5 text-[10px] font-bold text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                              cardTheme === themeId 
+                                ? "bg-accent border-accent text-white" 
+                                : "bg-muted border-border/80 text-muted-foreground hover:text-white"
+                            }`}
+                          >
+                            <span 
+                              className="h-2.5 w-2.5 rounded-full inline-block shrink-0" 
+                              style={{ 
+                                backgroundColor: theme.canvasColors.primaryAccent 
+                              }} 
+                            />
+                            {theme.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Background Selector */}
+                  <div className="space-y-3">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                      Select Background Style
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: "solid", name: "Clean Solid" },
+                        { id: "gradient", name: "Elegant Gradient" },
+                        { id: "pattern", name: "Subtle Pattern" },
+                        { id: "texture", name: "Minimal Texture" }
+                      ].map((style) => (
+                        <button
+                          key={style.id}
+                          onClick={() => setCardBg(style.id as any)}
+                          className={`rounded-xl border px-3 py-2 text-[10px] font-bold text-center transition-all cursor-pointer ${
+                            cardBg === style.id 
+                              ? "bg-accent border-accent text-white" 
+                              : "bg-muted border-border/80 text-muted-foreground hover:text-white"
+                          }`}
+                        >
+                          {style.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Photo Uploader */}
                   <div className="space-y-3">
@@ -1296,7 +1324,7 @@ export default function CommitteeRevealPage() {
                     </button>
                   </div>
 
-                  {/* Cropper Sliders (only if custom photo/avatar is used) */}
+                  {/* Cropper Sliders */}
                   <div className="space-y-4 pt-1">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-[10px] font-bold uppercase text-muted-foreground">
@@ -1371,31 +1399,6 @@ export default function CommitteeRevealPage() {
                     </div>
                   </div>
 
-                  {/* Canvas Aspect Ratio Selector */}
-                  <div className="space-y-3 pt-2">
-                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                      Select Download Ratio
-                    </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { id: "story", name: "Instagram Story (9:16)" },
-                        { id: "linkedin", name: "LinkedIn Post" }
-                      ].map((ratio) => (
-                        <button
-                          key={ratio.id}
-                          onClick={() => setAspectRatio(ratio.id as "post" | "story" | "linkedin")}
-                          className={`rounded-xl border px-3 py-2 text-[10px] font-bold text-center transition-all cursor-pointer ${
-                            aspectRatio === ratio.id 
-                              ? "bg-accent border-accent text-white" 
-                              : "bg-muted border-border/80 text-muted-foreground hover:text-white"
-                          }`}
-                        >
-                          {ratio.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
                   <button
                     onClick={handleDownloadCard}
                     className="w-full rounded-2xl bg-accent px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
@@ -1404,7 +1407,6 @@ export default function CommitteeRevealPage() {
                   </button>
                 </div>
               </div>
-
               {/* Share actions & Reset button container */}
               <div className="border-t border-border/30 pt-8 max-w-2xl mx-auto space-y-6 text-center">
                 <div className="space-y-3">
