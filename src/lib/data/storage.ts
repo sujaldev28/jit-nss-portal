@@ -32,14 +32,14 @@ const KEYS = {
   ACTIVITIES: "jit_nss_activities",
   CAMP_TIMELINE: "jit_nss_camp_timeline",
   ADOPTED_VILLAGES: "jit_nss_adopted_villages",
-  LEADERSHIP: "jit_nss_leadership",
-  PAST_EVENTS: "jit_nss_past_events",
+  LEADERSHIP: "jit_nss_leadership_v3",
+  PAST_EVENTS: "jit_nss_past_events_v3",
   UPCOMING_OBSERVANCES: "jit_nss_upcoming_observances",
   DOWNLOADS: "jit_nss_downloads",
   CERTIFICATES: "jit_nss_certificates",
   NEWS: "jit_nss_news",
   JOIN_REQUESTS: "jit_nss_join_requests",
-  COMMITTEE: "jit_nss_committee"
+  COMMITTEE: "jit_nss_committee_v3"
 };
 
 export function initializeStorage() {

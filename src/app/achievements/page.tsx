@@ -33,17 +33,17 @@ export default function AchievementsPage() {
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
             <Trophy className="h-8 w-8 text-nss-gold mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">Registered</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Under RTMNU Nagpur</p>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Under RTMNU Nagpur</p>
           </div>
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
             <UserCheck className="h-8 w-8 text-nss-gold mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">100 Students</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Official Volunteer Strength</p>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Official Volunteer Strength</p>
           </div>
           <div className="relative z-10 text-center space-y-2">
             <ShieldCheck className="h-8 w-8 text-nss-gold mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">Autonomous</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-350">Jhulelal Institute of Technology</p>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Jhulelal Institute of Technology</p>
           </div>
         </div>
 

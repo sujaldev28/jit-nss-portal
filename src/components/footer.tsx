@@ -32,25 +32,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[#030712] text-slate-300 border-t border-slate-800">
+    <footer className="w-full bg-neutral-950 text-slate-300 border-t border-border/80">
       
-      {/* Top Banner: Accreditations & Partnerships */}
-      <div className="bg-slate-900/50 py-6 border-b border-slate-800/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-6">
-            <span className="text-xs uppercase font-bold tracking-widest text-slate-500">Recognitions</span>
-            <div className="flex gap-4 items-center">
-              <img src="/images/logos/naac.png" alt="Accredited with Grade A+ by NAAC" className="h-10 object-contain brightness-95 opacity-80" />
-              <img src="/images/logos/nba.png" alt="Accredited by National Board of Accreditation (NBA)" className="h-10 object-contain brightness-95 opacity-80" />
-              <img src="/images/logos/mybharatlogo_opt_2x.png" alt="My Bharat Partner" className="h-8 object-contain brightness-95 opacity-80" />
-            </div>
-          </div>
-          <div className="text-xs text-slate-500 flex items-center gap-1">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            Authorized Official Digital Presence
-          </div>
-        </div>
-      </div>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -82,7 +65,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
                     <span className="h-1 w-1 rounded-full bg-nss-red"></span>
                     {link.name}
                   </Link>
@@ -97,7 +80,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {portals.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
                     <span className="h-1 w-1 rounded-full bg-nss-blue"></span>
                     {link.name}
                   </Link>
@@ -147,7 +130,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright and Credits */}
-        <div className="mt-12 pt-6 border-t border-slate-850 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             &copy; {currentYear} JIT NSS Unit. All Rights Reserved. Designed & Developed for Jhulelal Institute of Technology.
           </div>

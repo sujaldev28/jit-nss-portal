@@ -1,16 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as zod from "zod";
 import { 
   UserCheck, AlertCircle, CheckCircle, ArrowLeft, 
-  Send, User, Mail, Phone, BookOpen, GraduationCap, ShieldAlert 
+  Send, User, Mail, Phone, BookOpen, GraduationCap, ShieldAlert,
+  Clock, X
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import Link from "next/link";
 import { JoinRequest } from "@/lib/data/db";
+import { motion, AnimatePresence } from "framer-motion";
 
 // Form Validation Schema
 const joinSchema = zod.object({
@@ -32,15 +34,32 @@ export default function JoinNssPage() {
   const { submitJoinRequest } = useNssData();
   const [submitted, setSubmitted] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [showClosedModal, setShowClosedModal] = useState(false);
+
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowClosedModal(false);
+      }
+    };
+    if (showClosedModal) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showClosedModal]);
 
   const departments = [
-    "Computer Science & Engineering",
-    "Electronics & Telecommunication",
-    "Mechanical Engineering",
-    "Information Technology",
-    "Applied Sciences & Humanities",
-    "MBA / Management Studies",
-    "Polytechnic / Diploma"
+    "APPLIED SCIENCE & HUMANITIES",
+    "ELECTRONICS & TELECOMMUNICATION ENGINEERING",
+    "ELECTRONICS AND COMPUTER ENGINEERING",
+    "ADVANCED COMMUNICATION TECHNOLOGY",
+    "COMPUTER SCIENCE AND ENGINEERING",
+    "ELECTRICAL ENGINEERING",
+    "MASTER OF BUSINESS ADMINISTRATION (MBA)",
+    "CSE (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)",
+    "ELECTRONICS AND COMPUTER SCIENCE",
+    "CSE (ARTIFICIAL INTELLIGENCE AND DATA SCIENCE)",
+    "MECHANICAL ENGINEERING"
   ];
 
   const years = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
@@ -81,31 +100,9 @@ export default function JoinNssPage() {
     }
   };
 
-  const onSubmit = async (data: JoinFormData) => {
-    // Simulate API delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    // Create new join request
-    const newReq: JoinRequest = {
-      id: `req-${Date.now()}`,
-      name: data.name,
-      department: data.department,
-      year: data.year,
-      email: data.email,
-      phone: data.phone,
-      skills: data.skills,
-      interests: data.interests,
-      availability: data.availability,
-      whyJoin: data.whyJoin,
-      photoUrl: data.photoUrl || "https://api.dicebear.com/7.x/avataaars/svg?seed=" + data.name,
-      submittedAt: new Date().toISOString().split("T")[0],
-      status: "Pending"
-    };
-
-    submitJoinRequest(newReq);
-    setSubmitted(true);
-    reset();
-    setImagePreview(null);
+  const onSubmit = (data: JoinFormData) => {
+    // Intercept form submission and show the closed popup modal
+    setShowClosedModal(true);
   };
 
   return (
@@ -171,7 +168,7 @@ export default function JoinNssPage() {
                   <input
                     type="text"
                     {...register("name")}
-                    placeholder="e.g. Sujal Dev"
+                    placeholder="Enter your full name"
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 pl-10 pr-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                 </div>
@@ -225,7 +222,7 @@ export default function JoinNssPage() {
                     <input
                       type="email"
                       {...register("email")}
-                      placeholder="e.g. sujal@gmail.com"
+                      placeholder="Enter your email address"
                       className="w-full rounded-xl border border-border bg-muted/20 py-2.5 pl-10 pr-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                   </div>
@@ -242,7 +239,7 @@ export default function JoinNssPage() {
                     <input
                       type="tel"
                       {...register("phone")}
-                      placeholder="e.g. 9876543210"
+                      placeholder="Enter your 10-digit mobile number"
                       className="w-full rounded-xl border border-border bg-muted/20 py-2.5 pl-10 pr-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                   </div>
@@ -262,7 +259,7 @@ export default function JoinNssPage() {
                 <input
                   type="text"
                   {...register("skills")}
-                  placeholder="e.g. Public speaking, graphic design, content writing, event coordination"
+                  placeholder="Enter your special skills or hobbies"
                   className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                 />
                 {errors.skills && (
@@ -316,7 +313,7 @@ export default function JoinNssPage() {
                 <textarea
                   rows={4}
                   {...register("whyJoin")}
-                  placeholder="Explain why you wish to join the NSS Unit and what you expect to contribute..."
+                  placeholder="Describe your motivation for joining JIT NSS"
                   className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                 />
                 {errors.whyJoin && (
@@ -362,6 +359,56 @@ export default function JoinNssPage() {
         </div>
 
       </div>
+
+      {/* Registrations Closed Modal */}
+      <AnimatePresence>
+        {showClosedModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-neutral-950/65 backdrop-blur-sm"
+            onClick={() => setShowClosedModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-card border border-border/80 rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl relative"
+            >
+              <button
+                onClick={() => setShowClosedModal(false)}
+                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <div className="flex justify-center">
+                <div className="h-16 w-16 rounded-2xl bg-nss-gold/10 border border-nss-gold/25 flex items-center justify-center">
+                  <Clock className="h-8 w-8 text-nss-gold" />
+                </div>
+              </div>
+              <div className="space-y-3 text-center">
+                <h3 className="text-2xl font-extrabold text-foreground tracking-tight">Registrations Closed</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed font-medium">
+                  NSS inductions for the <strong className="text-foreground">2026–27</strong> academic session are now closed.
+                </p>
+                <p className="text-xs text-muted-foreground/80 leading-relaxed font-medium">
+                  Please wait for the next academic year&apos;s enrollment cycle. New induction announcements will be published on this portal.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowClosedModal(false)}
+                className="w-full rounded-2xl bg-accent px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-accent/90 transition-all cursor-pointer"
+              >
+                Got it, I&apos;ll wait!
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

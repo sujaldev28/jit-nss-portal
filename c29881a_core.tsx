@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,8 +10,23 @@ import {
 import useNssData from "@/hooks/use-nss-data";
 import { CommitteeMember } from "@/lib/data/db";
 
+const MemberAvatar = ({ name }: { name: string }) => {
+  const [imgSrc, setImgSrc] = useState(`/images/commitee/${name}.png`);
+  
+  return (
+    <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-white/10 overflow-hidden mx-auto mb-4 shadow-lg shrink-0 flex items-center justify-center relative">
+      <img 
+        src={imgSrc} 
+        alt={name} 
+        className="h-full w-full object-cover z-10"
+        onError={() => setImgSrc(`https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0f172a&color=fff&size=256`)}
+      />
+    </div>
+  );
+};
+
 export default function CommitteeRevealPage() {
-  const { committeeMembers = [] } = useNssData();
+  const { committeeMembers = [], leadership = [] } = useNssData();
   
   // Interaction states
   const [searchQuery, setSearchQuery] = useState("");
@@ -235,7 +250,7 @@ export default function CommitteeRevealPage() {
       // Academic Year footer
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "bold 11px sans-serif";
-      ctx.fillText("NSS Student Committee 2026–27", 400, 395);
+      ctx.fillText("NSS Student Committee 2026ΓÇô27", 400, 395);
 
       // Program Officer Signature line
       ctx.strokeStyle = "rgba(255,255,255,0.15)";
@@ -291,7 +306,7 @@ export default function CommitteeRevealPage() {
 
   const handleCopyLink = () => {
     if (!selectedMember) return;
-    const shareText = `🎉 I have been officially appointed as "${selectedMember.position}" in the NSS Jhulelal Institute of Technology (JIT) Student Committee for 2026–27! 🚩 Join us in serving the community. "Not Me But You."`;
+    const shareText = `≡ƒÄë I have been officially appointed as "${selectedMember.position}" in the NSS Jhulelal Institute of Technology (JIT) Student Committee for 2026ΓÇô27! ≡ƒÜ⌐ Join us in serving the community. "Not Me But You."`;
     navigator.clipboard.writeText(shareText).then(() => {
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);
@@ -300,11 +315,11 @@ export default function CommitteeRevealPage() {
 
   const handleShareAchievement = () => {
     if (!selectedMember) return;
-    const shareText = `🎉 Appointed as ${selectedMember.position} - NSS JIT 2026-27`;
+    const shareText = `≡ƒÄë Appointed as ${selectedMember.position} - NSS JIT 2026-27`;
     if (navigator.share) {
       navigator.share({
         title: "Official NSS JIT Appointment",
-        text: `I have been officially appointed as "${selectedMember.position}" in the JIT NSS Student Committee 2026–27!`,
+        text: `I have been officially appointed as "${selectedMember.position}" in the JIT NSS Student Committee 2026ΓÇô27!`,
         url: window.location.origin
       }).catch(err => console.log(err));
     } else {
@@ -371,7 +386,7 @@ export default function CommitteeRevealPage() {
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase text-white leading-none"
           >
-            NSS JIT Student Committee <span className="text-nss-gold block sm:inline">2026–27</span>
+            NSS JIT Student Committee <span className="text-nss-gold block sm:inline">2026ΓÇô27</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -381,6 +396,24 @@ export default function CommitteeRevealPage() {
           >
             &ldquo;Every volunteer serves with dedication. Today, a few are entrusted to lead.&rdquo;
           </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="pt-4 flex justify-center"
+          >
+            <a 
+              href="/results/NSS_Committee_Results_2026_27.pdf" 
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/10 border border-white/20 hover:bg-white/20 hover:border-nss-gold px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all inline-flex items-center gap-2 group"
+            >
+              <Download className="h-4 w-4 group-hover:text-nss-gold transition-colors" />
+              Download Official Results PDF
+            </a>
+          </motion.div>
         </div>
 
         {/* Core interactive experience section */}
@@ -400,7 +433,7 @@ export default function CommitteeRevealPage() {
                 <div className="space-y-3">
                   <h2 className="text-xl sm:text-2xl font-bold text-white">Find Your Name</h2>
                   <p className="text-xs text-slate-400">
-                    Search your name to discover your official appointment in the NSS Student Committee 2026–27.
+                    Search your name to discover your official appointment in the NSS Student Committee 2026ΓÇô27.
                   </p>
                 </div>
 
@@ -479,7 +512,7 @@ export default function CommitteeRevealPage() {
                     <div>
                       <p className="text-xs font-extrabold text-white">Thank you for your interest.</p>
                       <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">
-                        The searched name is not part of the officially announced NSS Student Committee 2026–27. Keep serving and volunteering!
+                        The searched name is not part of the officially announced NSS Student Committee 2026ΓÇô27. Keep serving and volunteering!
                       </p>
                     </div>
                   </motion.div>
@@ -579,7 +612,7 @@ export default function CommitteeRevealPage() {
                   <div className="border-t border-white/5 pt-6 mt-6 flex items-center justify-between gap-4">
                     <div className="text-left">
                       <p className="text-[9px] uppercase font-bold text-slate-450 tracking-wider">Academic Year</p>
-                      <p className="text-xs font-bold text-white">NSS Student Committee 2026–27</p>
+                      <p className="text-xs font-bold text-white">NSS Student Committee 2026ΓÇô27</p>
                     </div>
 
                     {/* Logos row */}
@@ -595,7 +628,7 @@ export default function CommitteeRevealPage() {
                   <div className="space-y-0.5">
                     <p className="text-xs text-slate-450 font-bold uppercase tracking-widest">Congratulations!</p>
                     <p className="text-[11px] text-slate-400">
-                      You have been officially appointed to the **National Service Scheme Student Committee 2026–27**.
+                      You have been officially appointed to the **National Service Scheme Student Committee 2026ΓÇô27**.
                     </p>
                   </div>
                   
@@ -651,57 +684,239 @@ export default function CommitteeRevealPage() {
         </div>
 
         {/* Directory Listing section (browse complete committee) */}
-        <div className="space-y-8">
+        <div className="space-y-12">
           <div className="text-center space-y-2">
             <h2 className="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight">
               Explore the Entire Committee
             </h2>
             <p className="text-xs text-slate-400">
-              Browse the officially designated leaders serving JIT NSS for the academic year 2026–27.
+              Browse the officially designated leaders serving JIT NSS for the academic year 2026ΓÇô27.
             </p>
           </div>
 
-          {/* Categorized lists */}
-          {["Advisory", "Core Committee", "Junior Committee", "Executive Members"].map((category) => {
-            const members = committeeMembers.filter(m => m.category === category);
-            if (members.length === 0) return null;
-
-            return (
-              <div key={category} className="space-y-4">
-                <h3 className="text-xs uppercase font-extrabold tracking-widest text-nss-gold border-b border-white/5 pb-2">
-                  {category} ({members.length})
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {members.map((member) => (
+          {/* HIERARCHICAL LAYOUT */}
+          <div className="space-y-10">
+            
+            {/* Faculty Coordinators Section */}
+            {leadership && leadership.length > 0 && (
+              <div className="pb-8 border-b border-white/10">
+                <div className="text-center space-y-2 mb-8">
+                  <h3 className="text-lg sm:text-xl font-bold text-nss-gold uppercase tracking-widest">
+                    Programme Officers & Administration
+                  </h3>
+                </div>
+                <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
+                  {leadership.map(leader => (
                     <motion.div
-                      key={member.id}
-                      whileHover={{ y: -3, scale: 1.01 }}
-                      className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md group relative flex flex-col justify-between"
+                      key={leader.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-nss-gold/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(251,191,36,0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
                     >
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-start gap-2">
-                          <h4 className="font-extrabold text-sm text-white group-hover:text-nss-gold transition-colors">
-                            {member.name}
-                          </h4>
-                          {/* Checked badge */}
-                          <CheckCircle2 className="h-4 w-4 text-slate-600 group-hover:text-nss-gold transition-colors shrink-0" />
-                        </div>
-
-                        <p className="text-[11px] font-extrabold text-nss-red uppercase">
-                          {member.position}
-                        </p>
-
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
-                          {member.description}
-                        </p>
+                      <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
+                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-nss-gold overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
+                        <img 
+                          src={leader.photo} 
+                          alt={leader.name} 
+                          className="h-full w-full object-cover"
+                        />
                       </div>
+                      <h4 className="font-extrabold text-base text-white mb-1">
+                        {leader.name}
+                      </h4>
+                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                        {leader.position}
+                      </p>
+                      <a href={`mailto:${leader.email}`} className="text-[10px] text-slate-400 hover:text-white transition-colors">
+                        {leader.email}
+                      </a>
                     </motion.div>
                   ))}
                 </div>
               </div>
-            );
-          })}
+            )}
+
+            {/* TIER 1: Advisory (Sujal Hadge) */}
+            {(() => {
+              const tier1 = committeeMembers.filter(m => m.name === "Sujal Hadge");
+              if (tier1.length === 0) return null;
+              return (
+                <div className="flex justify-center">
+                  {tier1.map(member => (
+                    <div key={member.id} className="w-full max-w-sm">
+                      <motion.div
+                        whileHover={{ y: -3, scale: 1.02 }}
+                        className="border border-nss-gold/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
+                        <MemberAvatar name={member.name} />
+                        <h4 className="font-extrabold text-lg text-white mb-1">
+                          {member.name}
+                        </h4>
+                        <p className="text-xs font-extrabold text-nss-gold uppercase mb-3">
+                          {member.position}
+                        </p>
+                        <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 2: President and Vice-President */}
+            {(() => {
+              const tier2 = committeeMembers.filter(m => 
+                m.position.includes("President") && !m.name.includes("Sujal")
+              );
+              if (tier2.length === 0) return null;
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                  {tier2.map(member => (
+                    <motion.div
+                      key={member.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-white/10 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-xl text-center"
+                    >
+                      <MemberAvatar name={member.name} />
+                      <h4 className="font-extrabold text-base text-white mb-1">
+                        {member.name}
+                      </h4>
+                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                        {member.position}
+                      </p>
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                        {member.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 3: General Secretary, Treasurer, Chief Coordinator, Joint Secretary */}
+            {(() => {
+              const tier3Positions = ["General Secretary", "Treasurer", "Chief Coordinator", "Joint Secretary"];
+              const tier3 = committeeMembers.filter(m => 
+                tier3Positions.some(p => m.position.includes(p))
+              ).sort((a, b) => {
+                const aPos = tier3Positions.findIndex(p => a.position.includes(p));
+                const bPos = tier3Positions.findIndex(p => b.position.includes(p));
+                return aPos - bPos;
+              });
+              if (tier3.length === 0) return null;
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {tier3.map(member => (
+                    <motion.div
+                      key={member.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-white/5 rounded-3xl p-6 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-350 shadow-lg flex flex-col justify-between text-center"
+                    >
+                      <div className="space-y-1">
+                        <MemberAvatar name={member.name} />
+                        <h4 className="font-extrabold text-sm text-white mb-1">
+                          {member.name}
+                        </h4>
+                        <p className="text-[10px] font-extrabold text-nss-gold uppercase mb-3">
+                          {member.position}
+                        </p>
+                      </div>
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                        {member.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 4: Rest of Core Committee */}
+            {(() => {
+              const usedIds = new Set(
+                committeeMembers.filter(m => 
+                  m.name === "Sujal Hadge" || 
+                  (m.position.includes("President") && !m.name.includes("Sujal")) ||
+                  m.position.includes("General Secretary") || 
+                  m.position.includes("Treasurer") ||
+                  m.position.includes("Chief Coordinator") || 
+                  m.position.includes("Joint Secretary")
+                ).map(m => m.id)
+              );
+              
+              const tier4 = committeeMembers.filter(m => 
+                m.category === "Core Committee" && !usedIds.has(m.id)
+              );
+              
+              if (tier4.length === 0) return null;
+              return (
+                <div className="pt-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {tier4.map((member) => (
+                      <motion.div
+                        key={member.id}
+                        whileHover={{ y: -3, scale: 1.01 }}
+                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                      >
+                        <div className="space-y-1 w-full">
+                          <MemberAvatar name={member.name} />
+                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                            {member.name}
+                          </h4>
+                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                            {member.position}
+                          </p>
+                        </div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Categorized lists for Junior and Executive */}
+          <div className="pt-10">
+            {["Junior Committee", "Executive Members"].map((category) => {
+              const members = committeeMembers.filter(m => m.category === category);
+              if (members.length === 0) return null;
+
+              return (
+                <div key={category} className="space-y-4 mt-8">
+                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-nss-gold border-b border-white/5 pb-2">
+                    {category} ({members.length})
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {members.map((member) => (
+                      <motion.div
+                        key={member.id}
+                        whileHover={{ y: -3, scale: 1.01 }}
+                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                      >
+                        <div className="space-y-1 w-full">
+                          <MemberAvatar name={member.name} />
+                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                            {member.name}
+                          </h4>
+                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                            {member.position}
+                          </p>
+                        </div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
       </div>

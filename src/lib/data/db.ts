@@ -220,14 +220,14 @@ export const LEADERSHIP_PROFILES: FacultyLeader[] = [
     name: "Dr. Uma Thakur",
     position: "Dean Student Development",
     email: "dean.studentdevp@jitnagpur.edu.in",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=UmaThakur"
+    photo: "/images/Faculty/Uma Patel Thakur mam.png"
   },
   {
     id: "lead-3",
     name: "Prof. Rani Rewatkar",
     position: "NSS Programme Officer",
     email: "r.rewatkar@jitnagpur.edu.in",
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=RaniRewatkar"
+    photo: "https://ui-avatars.com/api/?name=Rani+Rewatkar&background=0f172a&color=fff&size=256"
   }
 ];
 
@@ -298,7 +298,7 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
   },
   {
     id: "pe-8",
-    title: "Rural Primary School Teaching Drive",
+    title: "Children visit to College-Children's Day",
     category: "Photos",
     description: "Volunteers conducting primary educational classes, introducing basic science and hygiene habits to village kids.",
     date: "2026-01-14",
@@ -332,26 +332,9 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     location: "Koradi Road reserve forest limits",
     imageUrl: "/images/gallery/harit maharashtra campaign.jpeg"
   },
+
   {
     id: "pe-12",
-    title: "Independence Day Social Outreach",
-    category: "Events",
-    description: "Independence Day flag hoisting followed by a community outreach campaign to share national values in rural schools.",
-    date: "2025-08-15",
-    location: "JIT Main Grounds",
-    imageUrl: "/images/gallery/independence day.jpeg"
-  },
-  {
-    id: "pe-13",
-    title: "Independence Day Commemoration Rally",
-    category: "Events",
-    description: "Patriotic rally conducted by active NSS volunteers to promote national integration and civic responsibility.",
-    date: "2025-08-15",
-    location: "Lonara Village Streets",
-    imageUrl: "/images/gallery/Independance Day.jpeg"
-  },
-  {
-    id: "pe-14",
     title: "Independence Day Digital Awareness Campaign",
     category: "Events",
     description: "Creating and spreading digital awareness posters and guidelines for Independence Day observances.",
@@ -360,7 +343,7 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/independance day post.jpeg"
   },
   {
-    id: "pe-15",
+    id: "pe-13",
     title: "Kargil Vijay Diwas Memorial Service",
     category: "Awards",
     description: "Solemn assembly to pay respects to the heroic armed forces of India, followed by a local public service pledge.",
@@ -369,8 +352,8 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/kargil day.jpeg"
   },
   {
-    id: "pe-16",
-    title: "Kargil Vijay Diwas Remembrance Drive",
+    id: "pe-14",
+    title: "Kargil Vijay Diwas Remembrance ",
     category: "Events",
     description: "Volunteers presenting tribute stories and conducting patriotic awareness campaigns in local high schools.",
     date: "2025-07-26",
@@ -378,7 +361,7 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/kargil day (2).jpeg"
   },
   {
-    id: "pe-17",
+    id: "pe-15",
     title: "Plantation Awareness & Seed Distribution",
     category: "Camps",
     description: "Interactive awareness session with local villagers, detailing soil fertility and donating plant seeds for home gardens.",
@@ -387,8 +370,8 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/plant awarness with villagers.jpeg"
   },
   {
-    id: "pe-18",
-    title: "Republic Day Parade & Social Drive",
+    id: "pe-16",
+    title: "Republic Day Celebration",
     category: "Events",
     description: "Republic Day parade by NSS unit followed by a cleanliness shramdaan in public parks.",
     date: "2026-01-26",
@@ -396,7 +379,7 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/republic day.jpeg"
   },
   {
-    id: "pe-19",
+    id: "pe-17",
     title: "Tree Plantation with Infocepts Foundation",
     category: "Camps",
     description: "A joint tree planting drive executed with Infocepts Foundation, targeting green canopy expansion around the adopted villages.",
@@ -405,13 +388,103 @@ export const VERIFIED_PAST_EVENTS: PastEvent[] = [
     imageUrl: "/images/gallery/tree plantation drive x infocepts foundation.jpeg"
   },
   {
-    id: "pe-20",
+    id: "pe-18",
     title: "Tree Plantation Campaign Launch",
     category: "Photos",
     description: "Inaugurative plantation drive and campaign banner unveiling to mark the onset of monsoon green drives.",
     date: "2025-07-10",
     location: "JIT Campus perimeter",
     imageUrl: "/images/gallery/tree plantation post.jpeg"
+  },
+  {
+    id: "pe-19",
+    title: "Ekta Daud Marathon",
+    category: "Events",
+    description: "Marathon conducted as a tribute to Sardar Vallabhbhai Patel from Lonara to Bailwada (5 km).",
+    date: "2025-10-31",
+    location: "Lonara to Bailwada",
+    imageUrl: "/images/gallery/EktaDaud.png.jpg"
+  },
+  {
+    id: "pe-20",
+    title: "Gandhi Jayanti Cleanliness Drive",
+    category: "Events",
+    description: "A special cleanliness drive conducted in Gumthala village on the occasion of Gandhi Jayanti to promote hygiene.",
+    date: "2025-10-02",
+    location: "Gumthala Village",
+    imageUrl: "/images/gallery/Cleanliness drive in gumthala 2 october.png.jpg"
+  },
+  {
+    id: "pe-21",
+    title: "Digital Literacy Workshop",
+    category: "Camps",
+    description: "Educational session focusing on basic computer literacy and digital skills for village residents during the special camp.",
+    date: "2026-01-14",
+    location: "Special Camp Site",
+    imageUrl: "/images/gallery/Computer literacy in camp.png.jpg"
+  },
+  {
+    id: "pe-22",
+    title: "Morning Exercise Routine",
+    category: "Camps",
+    description: "Daily morning physical exercise session for NSS volunteers to maintain fitness and discipline during the camp.",
+    date: "2026-01-13",
+    location: "Camp Grounds",
+    imageUrl: "/images/gallery/MORNING EXRECISE IN CAMP.png.jpg"
+  },
+  {
+    id: "pe-23",
+    title: "Morning Jog & Fitness",
+    category: "health in Camp",
+    description: "Volunteers participating in an early morning jog to kickstart the day with energy and team spirit during the 7-day camp.",
+    date: "2026-01-15",
+    location: "Camp Grounds",
+    imageUrl: "/images/gallery/MORNING JOB IN CAMP.png.jpg"
+  },
+  {
+    id: "pe-24",
+    title: "Nasha Mukti Awareness Campaign",
+    category: "Awareness in Camp",
+    description: "A vital de-addiction (Nasha Mukti) awareness program educating the rural community on the harms of substance abuse.",
+    date: "2026-01-16",
+    location: "Camp Village",
+    imageUrl: "/images/gallery/Nashamukti Awareness in 7 days camp.png.jpg"
+  },
+  {
+    id: "pe-25",
+    title: "Organic Farming Workshop",
+    category: "Awareness in Camp",
+    description: "An informative session teaching villagers and volunteers about sustainable and organic farming techniques.",
+    date: "2026-01-17",
+    location: "Agricultural Fields",
+    imageUrl: "/images/gallery/Organic Farming Session in camp.png.jpg"
+  },
+  {
+    id: "pe-26",
+    title: "Drawing Competition for Kids",
+    category: "Events in Camp",
+    description: "A creative drawing competition organized for village children during the special NSS camp to encourage artistic expression.",
+    date: "2026-01-18",
+    location: "Village School",
+    imageUrl: "/images/gallery/Special Camp Drawing Compe.png.jpg"
+  },
+  {
+    id: "pe-27",
+    title: "Sports Equipment Donation",
+    category: "Social Welfare in Camp",
+    description: "Donation of sports utilities and equipment in collaboration with Infocepts to promote physical activities among youth.",
+    date: "2026-01-16",
+    location: "Camp Village",
+    imageUrl: "/images/gallery/Sports utilities donation in colaboration with infocepts 7 days camp.png.jpg"
+  },
+  {
+    id: "pe-28",
+    title: "Mega Tree Plantation",
+    category: "Environment",
+    description: "A massive tree plantation drive conducted jointly with Infocepts to enhance the green cover and fight climate change.",
+    date: "2025-07-20",
+    location: "Village Outskirts",
+    imageUrl: "/images/gallery/Tree plantation With infocepts.jpg"
   }
 ];
 
@@ -645,7 +718,7 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: "cm-25",
-    name: "Shrawani",
+    name: "Shrawani Bonde",
     position: "Jr. Lead Designer (2nd Year)",
     category: "Junior Committee",
     description: "Assists in designing promotional materials. Supports the design team with creative ideas."
@@ -673,7 +746,7 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     id: "cm-29",
-    name: "Punami Likhar",
+    name: "Punam Likhar",
     position: "Content Strategist (2nd Year)",
     category: "Junior Committee",
     description: "Plans engaging content for NSS platforms. Creates impactful messages for campaigns."
@@ -727,47 +800,43 @@ export const DEFAULT_COMMITTEE_MEMBERS: CommitteeMember[] = [
     category: "Junior Committee",
     description: "Helps maintain order during events. Assists in volunteer coordination."
   },
+
+
+
   {
-    id: "cm-37",
-    name: "Neha Turkar",
+    id: "cm-38",
+    name: "Lipika Marchive",
     position: "Discipline Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Ensures discipline and proper event management. Encourages responsible participation."
   },
   {
-    id: "cm-38",
+    id: "cm-39",
     name: "Samiksha Nandeshwar",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Builds community connections through NSS initiatives. Encourages public participation."
   },
   {
-    id: "cm-39",
+    id: "cm-40",
     name: "Tanushri Agade",
     position: "Outreach Co-ordinator (2nd Year)",
     category: "Junior Committee",
     description: "Supports awareness campaigns and outreach programs. Strengthens community engagement."
   },
   {
-    id: "cm-40",
+    id: "cm-41",
     name: "Neha Turkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
     description: "Organizes cultural events and performances. Promotes creativity and teamwork."
   },
   {
-    id: "cm-41",
+    id: "cm-42",
     name: "Drishti Borkar",
     position: "Cultural Coordinator (2nd Year)",
     category: "Junior Committee",
     description: "Assists in planning cultural activities. Helps make NSS events vibrant and engaging."
-  },
-  {
-    id: "cm-42",
-    name: "Lipika Marchive",
-    position: "Executive Member (2nd Year)",
-    category: "Executive Members",
-    description: "Actively supports NSS events and community service activities. Works with the team to ensure successful program execution."
   },
   {
     id: "cm-43",

@@ -117,12 +117,7 @@ export default function AdminDashboardPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === "admin" && password === "jitnss") {
-      setIsAuthenticated(true);
-      setAuthError("");
-    } else {
-      setAuthError("Invalid username or password. (Use admin / jitnss)");
-    }
+    setAuthError("You are not authorized. This portal is currently locked for future development.");
   };
 
   const handleLogout = () => {
@@ -251,7 +246,7 @@ export default function AdminDashboardPage() {
               <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Username</label>
               <input
                 type="text"
-                placeholder="admin"
+                placeholder="Enter username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full rounded-xl border border-border bg-muted/30 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
@@ -262,7 +257,7 @@ export default function AdminDashboardPage() {
               <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Password</label>
               <input
                 type="password"
-                placeholder="jitnss"
+                placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-xl border border-border bg-muted/30 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
@@ -807,7 +802,7 @@ export default function AdminDashboardPage() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Sujal Dev"
+                        placeholder="Enter student full name"
                         value={newCommitteeMember.name}
                         onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, name: e.target.value })}
                         className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
@@ -819,7 +814,7 @@ export default function AdminDashboardPage() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. NSS President / Student Lead"
+                        placeholder="Enter official position (e.g. President)"
                         value={newCommitteeMember.position}
                         onChange={(e) => setNewCommitteeMember({ ...newCommitteeMember, position: e.target.value })}
                         className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 font-semibold"
@@ -873,7 +868,7 @@ export default function AdminDashboardPage() {
                             <div>
                               <span className="uppercase text-primary font-bold">{member.position}</span>
                               <span className="mx-2">&bull;</span>
-                              <span className="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-350 px-2 py-0.5 rounded text-[8px] uppercase tracking-wide">{member.category}</span>
+                              <span className="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[8px] uppercase tracking-wide">{member.category}</span>
                             </div>
                             <p className="text-slate-500 font-medium italic mt-1">{member.description}</p>
                           </div>

@@ -36,9 +36,8 @@ export default function ContactPage() {
     reset();
   };
 
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent("Hello JIT NSS Team, I would like to enquire about your social service activities.");
-    window.open(`https://wa.me/918208639771?text=${text}`, "_blank");
+  const handleEmailSupport = () => {
+    window.location.href = "mailto:nss@jitnagpur.edu.in?subject=JIT%20NSS%20Enquiry";
   };
 
   return (
@@ -77,18 +76,11 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-nss-blue flex-shrink-0 mt-0.5 dark:text-blue-400" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Contact Phone</h3>
-                    <p className="leading-relaxed">+91 8208639771</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-nss-gold flex-shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Email</h3>
-                    <a href="mailto:principal@jitnagpur.edu.in" className="leading-relaxed hover:underline text-nss-blue dark:text-blue-400 font-semibold">
-                      principal@jitnagpur.edu.in
+                    <h3 className="font-bold text-foreground mb-0.5">Email Address</h3>
+                    <a href="mailto:nss@jitnagpur.edu.in" className="leading-relaxed hover:underline text-nss-blue dark:text-blue-400 font-semibold">
+                      nss@jitnagpur.edu.in
                     </a>
                   </div>
                 </li>
@@ -96,31 +88,42 @@ export default function ContactPage() {
                   <Clock className="h-5 w-5 text-nss-blue flex-shrink-0 mt-0.5 dark:text-blue-400" />
                   <div>
                     <h3 className="font-bold text-foreground mb-0.5">Office Hours</h3>
-                    <p className="leading-relaxed">Monday &ndash; Saturday: 09:30 AM &ndash; 04:30 PM (Closed on Sundays)</p>
+                    <p className="leading-relaxed">Monday &ndash; Friday: 09:30 AM &ndash; 04:30 PM (Closed on Saturdays & Sundays)</p>
                   </div>
                 </li>
               </ul>
 
               <div className="pt-4 border-t border-muted">
                 <button
-                  onClick={handleWhatsApp}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white shadow hover:bg-emerald-700 transition-colors"
+                  onClick={handleEmailSupport}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent py-3 text-xs font-bold text-white shadow hover:opacity-95 transition-colors cursor-pointer"
                 >
-                  <MessageSquare className="h-4.5 w-4.5" />
-                  Chat on WhatsApp Support
+                  <Mail className="h-4 w-4" />
+                  Email NSS Support
                 </button>
               </div>
             </div>
 
             {/* Simulated Google Map */}
-            <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm h-64 relative">
-              <iframe
-                title="JIT Campus Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.397637841566!2d79.08272997604558!3d21.255734980287955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m3!1d0!3d21.255735!2sJhulelal+Institute+of+Technology!5e0!3m2!1sen!2sin!4v1700000000000"
-                className="w-full h-full border-0 grayscale dark:invert"
-                allowFullScreen={false}
-                loading="lazy"
-              />
+            <div className="space-y-3">
+              <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm h-64 relative">
+                <iframe
+                  title="JIT Campus Location Map"
+                  src="https://maps.google.com/maps?q=Jhulelal%20Institute%20of%20Technology,%20Nagpur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-full border-0 grayscale dark:invert"
+                  allowFullScreen={false}
+                  loading="lazy"
+                />
+              </div>
+              <a
+                href="https://maps.app.goo.gl/ZtScdc7MxqRAYkkB6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-card border border-border py-3 text-xs font-bold text-foreground hover:bg-muted transition-colors shadow-sm cursor-pointer"
+              >
+                <MapPin className="h-4 w-4 text-nss-red" />
+                Open Campus Map in Google Maps
+              </a>
             </div>
           </div>
 
@@ -129,16 +132,16 @@ export default function ContactPage() {
             <h2 className="text-lg font-bold text-foreground">Send Message</h2>
 
             {submitted && (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 flex items-start gap-3 text-emerald-700 dark:text-emerald-400">
-                <CheckCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
+              <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-start gap-3 text-red-700 dark:text-red-400">
+                <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-extrabold text-sm leading-none">Message Sent Successfully</p>
-                  <p className="text-[10px] opacity-80 mt-1">Thank you. The Program Office will contact you shortly.</p>
+                  <p className="font-extrabold text-sm leading-none">Section Temporarily Disabled</p>
+                  <p className="text-[10px] opacity-80 mt-1">Online inquiries are temporarily disabled. Please use the &ldquo;Email NSS Support&rdquo; button to reach out to us.</p>
                   <button 
                     onClick={() => setSubmitted(false)}
-                    className="text-[10px] font-bold underline mt-2.5 block hover:opacity-80"
+                    className="text-[10px] font-bold underline mt-2.5 block hover:opacity-80 cursor-pointer"
                   >
-                    Send another query
+                    Back to form
                   </button>
                 </div>
               </div>
