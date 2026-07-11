@@ -5,13 +5,60 @@ import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { 
   Search, Award, ShieldCheck, Download, Share2, Copy, 
-  RotateCcw, Sparkles, Check, Info, ChevronRight, X, Image as ImageIcon, Upload, Move, ZoomIn
+  RotateCcw, Sparkles, Check, Info, ChevronRight, X, Image as ImageIcon, Upload, Move, ZoomIn,
+  Mail, Shield, GraduationCap, Star, ArrowRight, Users, ChevronDown, ChevronUp
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import { CommitteeMember } from "@/lib/data/db";
 
+const CATEGORY_ORDER = ["Advisory", "Core Committee", "Junior Committee", "Executive Members"];
+
+const CATEGORY_META: Record<string, { color: string; bg: string; border: string; desc: string }> = {
+  "Advisory": { color: "text-amber-500", bg: "bg-amber-500/10", border: "border-amber-500/25", desc: "Senior mentor guiding the unit with experience and strategic vision." },
+  "Core Committee": { color: "text-nss-blue dark:text-blue-400", bg: "bg-nss-blue/10", border: "border-nss-blue/25", desc: "Core leadership driving all major campaigns and decisions of the NSS Unit." },
+  "Junior Committee": { color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/25", desc: "Rising leaders managing operations, outreach, design, and documentation." },
+  "Executive Members": { color: "text-violet-500", bg: "bg-violet-500/10", border: "border-violet-500/25", desc: "Active volunteers powering every event and community service drive." }
+};
+
+const FACULTY_CONFIG: Record<string, { gradient: string; border: string; accent: string; icon: string }> = {
+  "Dean Student Development": { gradient: "from-blue-600 to-indigo-700", border: "border-blue-500/30", accent: "text-blue-400", icon: "grad" },
+  "NSS Programme Officer": { gradient: "from-rose-600 to-red-700", border: "border-rose-500/30", accent: "text-rose-400", icon: "shield" },
+};
+
+const MemberAvatar = ({ name }: { name: string }) => {
+  const [imgSrc, setImgSrc] = useState(`/images/commitee/${name}.png`);
+  
+  return (
+    <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-white/10 overflow-hidden mx-auto mb-4 shadow-lg shrink-0 flex items-center justify-center relative">
+      <img 
+        src={imgSrc} 
+        alt={name} 
+        className="h-full w-full object-cover z-10"
+        onError={() => setImgSrc(`https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0f172a&color=fff&size=256`)}
+      />
+    </div>
+  );
+};
 export default function CommitteeRevealPage() {
-  const { committeeMembers = [] } = useNssData();
+  const { committeeMembers = [], leadership = [] } = useNssData();
+  const [showFullTeam, setShowFullTeam] = useState(false);
+  const teamSectionRef = useRef<HTMLDivElement>(null);
+
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
+    "Advisory": true,
+    "Core Committee": true,
+    "Junior Committee": false,
+    "Executive Members": false,
+  });
+
+  const toggleCategory = (cat: string) => {
+    setExpandedCategories(prev => ({ ...prev, [cat]: !prev[cat] }));
+  };
+
+  const grouped = CATEGORY_ORDER.reduce<Record<string, typeof committeeMembers>>((acc, cat) => {
+    acc[cat] = committeeMembers.filter(m => m.category === cat);
+    return acc;
+  }, {});
   
   // Interaction states
   const [searchQuery, setSearchQuery] = useState("");
@@ -807,7 +854,7 @@ export default function CommitteeRevealPage() {
           )}
 
           {/* STEP 3: GRAND REVEAL EXPERIENCE */}
-          {step === "reveal" && selectedMember && (
+          {step === "reveal" && selectedMember && !showFullTeam && (
             <motion.div
               key="reveal"
               initial={{ opacity: 0, scale: 0.98 }}
@@ -1092,19 +1139,433 @@ export default function CommitteeRevealPage() {
                   </button>
                 </div>
 
-                <div className="pt-2 flex justify-center">
+                                <div className="pt-2 flex flex-wrap justify-center gap-4">
                   <button
                     onClick={handleReset}
                     className="rounded-full bg-muted border border-border hover:bg-muted/75 px-6 py-3 text-xs font-bold text-white shadow-md transition-all inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" /> Reveal Another Committee Officer
                   </button>
+
+                  {!showFullTeam && (
+                    <button
+                      onClick={() => {
+                        setShowFullTeam(true);
+                        setTimeout(() => {
+                          teamSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                      }}
+                      className="rounded-full bg-accent px-6 py-3 text-xs font-bold text-white shadow-lg transition-all hover:scale-105 inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      Meet the Complete NSS Team <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>
           )}
-
         </AnimatePresence>
+
+        {showFullTeam && (
+          <div ref={teamSectionRef} className="pt-16 border-t border-border/30 mt-16 space-y-20 fade-in">
+        {/* ΓöÇΓöÇ Faculty Members ΓöÇΓöÇ */}
+        <section className="space-y-8">
+          <div className="flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-[10px] uppercase font-extrabold tracking-widest text-muted-foreground px-3">Faculty Members</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            {leadership.map((member, idx) => {
+              const cfg = FACULTY_CONFIG[member.position] ?? {
+                gradient: "from-slate-600 to-slate-700",
+                border: "border-border",
+                accent: "text-muted-foreground",
+                icon: "users",
+              };
+              const initials = member.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("");
+
+              return (
+                <motion.div
+                  key={member.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 * idx }}
+                  className={`relative rounded-3xl border ${cfg.border} bg-card shadow-lg overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}
+                >
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${cfg.gradient}`} />
+                  <div className={`absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gradient-to-br ${cfg.gradient} opacity-[0.08] blur-3xl pointer-events-none group-hover:opacity-[0.15] transition-opacity`} />
+
+                  <div className="p-7 space-y-5">
+                    <div className="flex items-center gap-5">
+                      <div className={`relative flex-shrink-0 h-[76px] w-[76px] rounded-2xl bg-gradient-to-br ${cfg.gradient} p-0.5 shadow-md`}>
+                        <div className="h-full w-full rounded-[14px] bg-card flex items-center justify-center overflow-hidden">
+                          {member.photo ? (
+                            <img src={member.photo} alt={member.name} className="h-full w-full object-cover rounded-[14px]" />
+                          ) : (
+                            <span className="text-2xl font-black text-foreground select-none">{initials}</span>
+                          )}
+                        </div>
+                        <div className={`absolute -bottom-1.5 -right-1.5 h-5 w-5 rounded-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center shadow`}>
+                          <Star className="h-2.5 w-2.5 text-white fill-white" />
+                        </div>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-extrabold text-[15px] text-foreground leading-snug">{member.name}</h3>
+                        <div className={`inline-flex items-center gap-1.5 mt-1.5 text-[10px] font-bold uppercase tracking-wider ${cfg.accent}`}>
+                          {cfg.icon === "grad" && <GraduationCap className="h-3.5 w-3.5" />}
+                          {cfg.icon === "shield" && <Shield className="h-3.5 w-3.5" />}
+                          {cfg.icon === "users" && <Users className="h-3.5 w-3.5" />}
+                          <span>{member.position}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
+
+                    {member.bio && (
+                      <p className="text-xs text-muted-foreground leading-relaxed italic">&ldquo;{member.bio}&rdquo;</p>
+                    )}
+
+                    {member.email && (
+                      <a href={`mailto:${member.email}`} className="flex items-center gap-2.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors group/mail">
+                        <span className={`h-7 w-7 rounded-xl bg-gradient-to-br ${cfg.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                          <Mail className="h-3.5 w-3.5 text-white" />
+                        </span>
+                        <span className="truncate group-hover/mail:underline underline-offset-2">{member.email}</span>
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ΓöÇΓöÇ Student Committee ΓöÇΓöÇ */}
+        <section className="space-y-8">
+          <div className="flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-[10px] uppercase font-extrabold tracking-widest text-muted-foreground px-3">Student Committee 2026ΓÇô27</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          <div className="space-y-6">
+            {CATEGORY_ORDER.map((cat) => {
+              const members = grouped[cat] ?? [];
+              if (members.length === 0) return null;
+              const meta = CATEGORY_META[cat];
+              const isOpen = expandedCategories[cat];
+
+              return (
+                <div key={cat} className={`rounded-2xl border ${meta.border} overflow-hidden`}>
+                  {/* Category header */}
+                  <button
+                    onClick={() => toggleCategory(cat)}
+                    className="w-full flex items-center justify-between px-6 py-4 bg-card hover:bg-muted/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className={`inline-flex items-center justify-center h-7 w-7 rounded-lg ${meta.bg} ${meta.color}`}>
+                        <Users className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="text-left">
+                        <p className={`text-sm font-extrabold ${meta.color}`}>{cat}</p>
+                        <p className="text-[10px] text-muted-foreground font-semibold">{members.length} member{members.length > 1 ? "s" : ""} ┬╖ {meta.desc}</p>
+                      </div>
+                    </div>
+                    <div className={`h-6 w-6 rounded-full ${meta.bg} flex items-center justify-center flex-shrink-0`}>
+                      {isOpen ? <ChevronUp className={`h-3.5 w-3.5 ${meta.color}`} /> : <ChevronDown className={`h-3.5 w-3.5 ${meta.color}`} />}
+                    </div>
+                  </button>
+
+                  {/* Members grid */}
+                  {isOpen && (
+                    <div className="p-4 bg-background border-t border-border">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {members.map((member, i) => (
+                          <motion.div
+                            key={member.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.03 }}
+                            className={`bg-card rounded-xl border ${meta.border} p-4 space-y-2 hover:shadow-sm transition-shadow group`}
+                          >
+                            {/* Initials + name */}
+                            <div className="flex items-center gap-3">
+                              <div className={`h-9 w-9 rounded-xl ${meta.bg} flex items-center justify-center flex-shrink-0`}>
+                                <span className={`text-xs font-black ${meta.color}`}>
+                                  {member.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("")}
+                                </span>
+                              </div>
+                              <div className="min-w-0">
+                                <p className="font-bold text-sm text-foreground leading-tight truncate">{member.name}</p>
+                                <p className={`text-[10px] font-semibold uppercase tracking-wide ${meta.color} leading-tight`}>{member.position}</p>
+                              </div>
+                            </div>
+                            {/* Description */}
+                            <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2 pl-12">{member.description}</p>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Directory Listing section (browse complete committee) */}
+        <div className="space-y-12">
+          <div className="text-center space-y-2">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight">
+              Explore the Entire Committee
+            </h2>
+                        <p className="text-xs text-slate-400 mb-6">
+              Browse the officially designated leaders serving JIT NSS for the academic year 2026–27.
+            </p>
+            <div className="pt-4 flex justify-center">
+              <a 
+                href="/results/NSS_Committee_Results_2026_27.pdf" 
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-white/10 border border-white/20 hover:bg-white/20 hover:border-nss-gold px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all inline-flex items-center gap-2 group"
+              >
+                <Download className="h-4 w-4 group-hover:text-nss-gold transition-colors" />
+                Download Official Results PDF
+              </a>
+            </div>
+          </div>
+
+          {/* HIERARCHICAL LAYOUT */}
+          <div className="space-y-10">
+            
+            {/* Faculty Coordinators Section */}
+            {leadership && leadership.length > 0 && (
+              <div className="pb-8 border-b border-white/10">
+                <div className="text-center space-y-2 mb-8">
+                  <h3 className="text-lg sm:text-xl font-bold text-nss-gold uppercase tracking-widest">
+                    Programme Officers & Administration
+                  </h3>
+                </div>
+                <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
+                  {leadership.map(leader => (
+                    <motion.div
+                      key={leader.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-nss-gold/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(251,191,36,0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
+                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-nss-gold overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
+                        <img 
+                          src={leader.photo} 
+                          alt={leader.name} 
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <h4 className="font-extrabold text-base text-white mb-1">
+                        {leader.name}
+                      </h4>
+                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                        {leader.position}
+                      </p>
+                      <a href={`mailto:${leader.email}`} className="text-[10px] text-slate-400 hover:text-white transition-colors">
+                        {leader.email}
+                      </a>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TIER 1: Advisory (Sujal Hadge) */}
+            {(() => {
+              const tier1 = committeeMembers.filter(m => m.name === "Sujal Hadge");
+              if (tier1.length === 0) return null;
+              return (
+                <div className="flex justify-center">
+                  {tier1.map(member => (
+                    <div key={member.id} className="w-full max-w-sm">
+                      <motion.div
+                        whileHover={{ y: -3, scale: 1.02 }}
+                        className="border border-nss-gold/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
+                        <MemberAvatar name={member.name} />
+                        <h4 className="font-extrabold text-lg text-white mb-1">
+                          {member.name}
+                        </h4>
+                        <p className="text-xs font-extrabold text-nss-gold uppercase mb-3">
+                          {member.position}
+                        </p>
+                        <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 2: President and Vice-President */}
+            {(() => {
+              const tier2 = committeeMembers.filter(m => 
+                m.position.includes("President") && !m.name.includes("Sujal")
+              );
+              if (tier2.length === 0) return null;
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                  {tier2.map(member => (
+                    <motion.div
+                      key={member.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-white/10 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-xl text-center"
+                    >
+                      <MemberAvatar name={member.name} />
+                      <h4 className="font-extrabold text-base text-white mb-1">
+                        {member.name}
+                      </h4>
+                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                        {member.position}
+                      </p>
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                        {member.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 3: General Secretary, Treasurer, Chief Coordinator, Joint Secretary */}
+            {(() => {
+              const tier3Positions = ["General Secretary", "Treasurer", "Chief Coordinator", "Joint Secretary"];
+              const tier3 = committeeMembers.filter(m => 
+                tier3Positions.some(p => m.position.includes(p))
+              ).sort((a, b) => {
+                const aPos = tier3Positions.findIndex(p => a.position.includes(p));
+                const bPos = tier3Positions.findIndex(p => b.position.includes(p));
+                return aPos - bPos;
+              });
+              if (tier3.length === 0) return null;
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {tier3.map(member => (
+                    <motion.div
+                      key={member.id}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      className="border border-white/5 rounded-3xl p-6 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-350 shadow-lg flex flex-col justify-between text-center"
+                    >
+                      <div className="space-y-1">
+                        <MemberAvatar name={member.name} />
+                        <h4 className="font-extrabold text-sm text-white mb-1">
+                          {member.name}
+                        </h4>
+                        <p className="text-[10px] font-extrabold text-nss-gold uppercase mb-3">
+                          {member.position}
+                        </p>
+                      </div>
+                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                        {member.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* TIER 4: Rest of Core Committee */}
+            {(() => {
+              const usedIds = new Set(
+                committeeMembers.filter(m => 
+                  m.name === "Sujal Hadge" || 
+                  (m.position.includes("President") && !m.name.includes("Sujal")) ||
+                  m.position.includes("General Secretary") || 
+                  m.position.includes("Treasurer") ||
+                  m.position.includes("Chief Coordinator") || 
+                  m.position.includes("Joint Secretary")
+                ).map(m => m.id)
+              );
+              
+              const tier4 = committeeMembers.filter(m => 
+                m.category === "Core Committee" && !usedIds.has(m.id)
+              );
+              
+              if (tier4.length === 0) return null;
+              return (
+                <div className="pt-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {tier4.map((member) => (
+                      <motion.div
+                        key={member.id}
+                        whileHover={{ y: -3, scale: 1.01 }}
+                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                      >
+                        <div className="space-y-1 w-full">
+                          <MemberAvatar name={member.name} />
+                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                            {member.name}
+                          </h4>
+                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                            {member.position}
+                          </p>
+                        </div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Categorized lists for Junior and Executive */}
+          <div className="pt-10">
+            {["Junior Committee", "Executive Members"].map((category) => {
+              const members = committeeMembers.filter(m => m.category === category);
+              if (members.length === 0) return null;
+
+              return (
+                <div key={category} className="space-y-4 mt-8">
+                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-nss-gold border-b border-white/5 pb-2">
+                    {category} ({members.length})
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {members.map((member) => (
+                      <motion.div
+                        key={member.id}
+                        whileHover={{ y: -3, scale: 1.01 }}
+                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                      >
+                        <div className="space-y-1 w-full">
+                          <MemberAvatar name={member.name} />
+                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                            {member.name}
+                          </h4>
+                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                            {member.position}
+                          </p>
+                        </div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                          {member.description}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+          </div>
+        )}
+
       </div>
     </div>
   );

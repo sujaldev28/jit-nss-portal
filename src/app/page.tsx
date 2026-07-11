@@ -186,14 +186,6 @@ export default function HomePage() {
               Explore Our Journey
             </Link>
 
-            {/* Shimmering Pulsing Highlight Reveal Button */}
-            <Link
-              href="/core-committee"
-              className="rounded-full border border-nss-gold/30 px-6 sm:px-8 py-3.5 text-xs font-bold text-white shadow-lg btn-reveal-shimmer-pulse bg-gradient-to-r from-accent via-nss-gold to-accent transition-all hover:-translate-y-1 hover:scale-105 inline-flex items-center justify-center gap-2 text-center w-full sm:w-auto"
-            >
-              <Sparkles className="h-4 w-4 text-white shrink-0 animate-pulse" />
-              Reveal Student Committee 2026–27
-            </Link>
           </motion.div>
         </div>
 
@@ -271,7 +263,7 @@ export default function HomePage() {
               href="/core-committee"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-all hover:scale-105 hover:-translate-y-0.5"
             >
-              Reveal the Team
+              Meet the Team
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
