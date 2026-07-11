@@ -41,7 +41,7 @@ export default function Navbar() {
       links: [
         { name: "About NSS Movement", href: "/about-nss", icon: Users },
         { name: "JIT NSS Unit Info", href: "/about-jit", icon: HelpCircle },
-        { name: "Our Core Team", href: "/team", icon: Users },
+        { name: "Committee Reveal", href: "/core-committee", icon: Users },
       ]
     },
     {
@@ -283,41 +283,41 @@ export default function Navbar() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-neutral-950/65 backdrop-blur-sm"
           onClick={() => setShowJoinModal(false)}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ type: "spring", damping: 20 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: "spring", damping: 25 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#0B1F4D] border border-white/10 rounded-3xl p-8 max-w-sm w-full text-center space-y-5 shadow-2xl relative"
+            className="bg-card border border-border/80 rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl relative"
           >
             <button
               onClick={() => setShowJoinModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Close modal"
             >
               <X className="h-5 w-5" />
             </button>
             <div className="flex justify-center">
-              <div className="h-16 w-16 rounded-full bg-nss-gold/15 border border-nss-gold/30 flex items-center justify-center">
+              <div className="h-16 w-16 rounded-2xl bg-nss-gold/10 border border-nss-gold/25 flex items-center justify-center">
                 <Clock className="h-8 w-8 text-nss-gold" />
               </div>
             </div>
-            <div className="space-y-2">
-              <h3 className="text-xl font-extrabold text-white">Registrations Closed</h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                NSS inductions for <strong className="text-nss-gold">2026–27</strong> are now closed.
+            <div className="space-y-3">
+              <h3 className="text-2xl font-extrabold text-foreground tracking-tight">Registrations Closed</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-medium">
+                NSS inductions for <strong className="text-foreground">2026–27</strong> are now closed.
               </p>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Please wait for the next academic year&apos;s enrollment cycle.
-                New inductions will be announced on this portal.
+              <p className="text-xs text-muted-foreground/80 leading-relaxed font-medium">
+                Please wait for the next academic year&apos;s enrollment cycle. New inductions will be announced on this portal.
               </p>
             </div>
             <button
               onClick={() => setShowJoinModal(false)}
-              className="w-full rounded-full bg-nss-red/80 hover:bg-nss-red px-6 py-2.5 text-xs font-bold text-white transition-all"
+              className="w-full rounded-2xl bg-accent px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-accent/90 transition-all"
             >
               Got it, I&apos;ll wait!
             </button>

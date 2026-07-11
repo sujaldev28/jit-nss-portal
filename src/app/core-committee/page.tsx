@@ -5,28 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { 
   Search, Award, ShieldCheck, Download, Share2, Copy, 
-  RotateCcw, Sparkles, CheckCircle2, Info, ChevronRight, X 
+  RotateCcw, Sparkles, Check, Info, ChevronRight, X, Image as ImageIcon, Upload, Move, ZoomIn
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import { CommitteeMember } from "@/lib/data/db";
 
-const MemberAvatar = ({ name }: { name: string }) => {
-  const [imgSrc, setImgSrc] = useState(`/images/commitee/${name}.png`);
-  
-  return (
-    <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-white/10 overflow-hidden mx-auto mb-4 shadow-lg shrink-0 flex items-center justify-center relative">
-      <img 
-        src={imgSrc} 
-        alt={name} 
-        className="h-full w-full object-cover z-10"
-        onError={() => setImgSrc(`https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0f172a&color=fff&size=256`)}
-      />
-    </div>
-  );
-};
-
 export default function CommitteeRevealPage() {
-  const { committeeMembers = [], leadership = [] } = useNssData();
+  const { committeeMembers = [] } = useNssData();
   
   // Interaction states
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,17 +25,27 @@ export default function CommitteeRevealPage() {
   const [progress, setProgress] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
 
+  // Card customizer states
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [imageZoom, setImageZoom] = useState<number>(1.2);
+  const [imageOffsetX, setImageOffsetX] = useState<number>(0);
+  const [imageOffsetY, setImageOffsetY] = useState<number>(0);
+  const [customDept, setCustomDept] = useState("");
+  const [customYear, setCustomYear] = useState("3rd Year");
+  const [aspectRatio, setAspectRatio] = useState<"post" | "story" | "linkedin">("post"); // post = 1:1, story = 9:16, linkedin = 1.91:1
+
   const dropdownRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Filter matching members
+  // Filter suggestions (only show matches when user is typing)
   const filteredSuggestions = searchQuery.trim() === "" 
     ? [] 
     : committeeMembers.filter(member => 
         member.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
 
-  // Close dropdown on click outside
+  // Close suggestions dropdown on click outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -61,7 +56,7 @@ export default function CommitteeRevealPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Keyboard navigation for dropdown
+  // Keyboard navigation for search dropdown
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (!showDropdown || filteredSuggestions.length === 0) return;
 
@@ -76,9 +71,8 @@ export default function CommitteeRevealPage() {
       if (selectedIndex >= 0 && selectedIndex < filteredSuggestions.length) {
         handleSelectMember(filteredSuggestions[selectedIndex]);
       } else {
-        // try to match exact text
         const exactMatch = committeeMembers.find(
-          m => m.name.toLowerCase() === searchQuery.toLowerCase()
+          m => m.name.toLowerCase().trim() === searchQuery.toLowerCase().trim()
         );
         if (exactMatch) {
           handleSelectMember(exactMatch);
@@ -96,7 +90,18 @@ export default function CommitteeRevealPage() {
     setShowDropdown(false);
     setSelectedMember(member);
     setNotFound(false);
-    triggerVerificationSequence(member);
+    
+    // Attempt to extract year from position, e.g. "President (3rd Year)"
+    const yearMatch = member.position.match(/\((\d+(?:st|nd|rd|th)\s+Year)\)/i);
+    if (yearMatch) {
+      setCustomYear(yearMatch[1]);
+    } else {
+      setCustomYear("3rd Year");
+    }
+    // Set default department
+    setCustomDept("Computer Science & Engineering");
+    
+    triggerVerificationSequence();
   };
 
   const handleSearchTrigger = () => {
@@ -112,339 +117,584 @@ export default function CommitteeRevealPage() {
     }
   };
 
-  const triggerVerificationSequence = (member: CommitteeMember) => {
+  const triggerVerificationSequence = () => {
     setStep("verifying");
     setProgress(0);
     
-    // Simulate verification progress loader
     let currentProgress = 0;
     const interval = setInterval(() => {
-      currentProgress += 5;
+      currentProgress += 4;
       setProgress(currentProgress);
       if (currentProgress >= 100) {
         clearInterval(interval);
         setTimeout(() => {
           setStep("reveal");
+          
+          // Tactile vibration feedback on mobile
+          if (typeof navigator !== "undefined" && navigator.vibrate) {
+            navigator.vibrate([100, 50, 100]);
+          }
+          
           triggerConfettiCelebration();
-        }, 300);
+        }, 200);
       }
-    }, 90);
+    }, 70);
   };
 
   const triggerConfettiCelebration = () => {
-    // Canvas Confetti bursts
-    const duration = 2.5 * 1000;
-    const end = Date.now() + duration;
+    // Massive confetti burst
+    const end = Date.now() + 3 * 1000;
+    const colors = ["#C8102E", "#FFD54F", "#0f766e", "#ffffff"];
 
-    const frame = () => {
+    (function frame() {
       confetti({
-        particleCount: 3,
+        particleCount: 5,
         angle: 60,
         spread: 55,
         origin: { x: 0, y: 0.8 },
-        colors: ["#C8102E", "#FFD54F", "#0B1F4D", "#FFFFFF"]
+        colors: colors
       });
       confetti({
-        particleCount: 3,
+        particleCount: 5,
         angle: 120,
         spread: 55,
         origin: { x: 1, y: 0.8 },
-        colors: ["#C8102E", "#FFD54F", "#0B1F4D", "#FFFFFF"]
+        colors: colors
       });
 
       if (Date.now() < end) {
         requestAnimationFrame(frame);
       }
-    };
-    frame();
+    }());
   };
 
-  // HTML5 Canvas card render & download
+  // Image Upload handler
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const url = URL.createObjectURL(file);
+      setUploadedImage(url);
+      // Reset zoom/offset settings
+      setImageZoom(1.2);
+      setImageOffsetX(0);
+      setImageOffsetY(0);
+    }
+  };
+
+  // HTML5 Canvas Card Renderer
   const handleDownloadCard = () => {
     if (!selectedMember) return;
-    
+
+    // Define size parameters based on ratio selection
+    let width = 1080;
+    let height = 1080; // Default 1:1
+
+    if (aspectRatio === "story") {
+      width = 1080;
+      height = 1920;
+    } else if (aspectRatio === "linkedin") {
+      width = 1200;
+      height = 630;
+    }
+
     const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 500;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Draw deep navy gradient background
-    const bgGrad = ctx.createRadialGradient(400, 250, 50, 400, 250, 450);
-    bgGrad.addColorStop(0, "#112a66");
-    bgGrad.addColorStop(1, "#071333");
+    // Draw deep luxury forest-teal gradient background
+    const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) / 1.4);
+    bgGrad.addColorStop(0, "#0d2b27"); // deep teal
+    bgGrad.addColorStop(1, "#030807"); // very dark teal black
     ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, 800, 500);
+    ctx.fillRect(0, 0, width, height);
 
-    // Draw double gold borders
-    ctx.strokeStyle = "#FFD54F";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(20, 20, 760, 460);
-    ctx.strokeStyle = "#d4af37";
+    // Decorative mesh pattern on background
+    ctx.strokeStyle = "rgba(255,213,79,0.02)";
     ctx.lineWidth = 1;
-    ctx.strokeRect(26, 26, 748, 448);
-
-    // Draw clean watermarked text banner
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.03)";
-    ctx.textAlign = "center";
-    for (let i = 0; i < 6; i++) {
-      ctx.fillText("NATIONAL SERVICE SCHEME JIT NAGPUR", 400, 80 + i * 70);
+    for (let i = 0; i < width; i += 60) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, height);
+      ctx.stroke();
+    }
+    for (let j = 0; j < height; j += 60) {
+      ctx.beginPath();
+      ctx.moveTo(0, j);
+      ctx.lineTo(width, j);
+      ctx.stroke();
     }
 
-    // Load logo images & render on canvas
-    const drawLogosAndRemainingText = () => {
-      // Header banner text
+    // Draw double gold borders
+    ctx.strokeStyle = "#FFD54F"; // NSS Gold
+    ctx.lineWidth = 6;
+    ctx.strokeRect(30, 30, width - 60, height - 60);
+
+    ctx.strokeStyle = "rgba(255, 213, 79, 0.4)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(40, 40, width - 80, height - 80);
+
+    // Load Logos & Photos and draw remaining layout
+    const nssLogo = new Image();
+    const jitLogo = new Image();
+    const memberPhoto = new Image();
+
+    let assetsLoaded = 0;
+    const checkAssetsAndDraw = () => {
+      assetsLoaded++;
+      if (assetsLoaded === 3) {
+        // All loaded, draw now
+        drawAllLayout();
+      }
+    };
+
+    nssLogo.onload = checkAssetsAndDraw;
+    jitLogo.onload = checkAssetsAndDraw;
+    memberPhoto.onload = checkAssetsAndDraw;
+
+    nssLogo.onerror = checkAssetsAndDraw;
+    jitLogo.onerror = checkAssetsAndDraw;
+    memberPhoto.onerror = () => {
+      // Fallback to avatar if failed to load
+      memberPhoto.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
+    };
+
+    // Trigger load of logos
+    nssLogo.src = "/images/logos/nss.png";
+    jitLogo.src = "/images/logos/jit.png";
+    memberPhoto.src = uploadedImage || `/images/commitee/${selectedMember.name}.png`;
+
+    const drawAllLayout = () => {
+      // 1. Draw Logos in top portion
+      const logoY = aspectRatio === "story" ? 180 : 100;
+      
+      // Draw NSS Logo Left
+      ctx.drawImage(nssLogo, 80, logoY, 90, 90);
+      // Draw JIT Logo Right
+      ctx.drawImage(jitLogo, width - 170, logoY, 90, 78);
+
+      // JIT & NSS Header text
       ctx.textAlign = "center";
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "11px sans-serif";
-      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY, NAGPUR", 400, 55);
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY, NAGPUR", width / 2, logoY + 30);
       
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillStyle = "#C8102E"; // NSS Red
-      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", 400, 73);
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillStyle = "#C8102E"; // Accent Red
+      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, logoY + 60);
 
-      // Certificate Title
-      ctx.fillStyle = "#FFD54F"; // Gold
-      ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText("OFFICIAL LEADER APPOINTMENT", 400, 140);
-      
-      // Horizontal separator line
-      ctx.strokeStyle = "rgba(255,213,79,0.3)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(250, 160);
-      ctx.lineTo(550, 160);
-      ctx.stroke();
-
-      // Selected member name
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 32px sans-serif";
-      ctx.fillText(selectedMember.name, 400, 220);
-
-      // Position
-      ctx.fillStyle = "#FFD54F";
-      ctx.font = "bold 16px sans-serif";
-      ctx.fillText(selectedMember.position, 400, 260);
-
-      // Description text wrapping
-      ctx.fillStyle = "rgba(255,255,255,0.8)";
-      ctx.font = "italic 11px sans-serif";
-      const desc = selectedMember.description;
-      const words = desc.split(" ");
-      let line = "";
-      let y = 300;
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + " ";
-        const metrics = ctx.measureText(testLine);
-        if (metrics.width > 500 && n > 0) {
-          ctx.fillText(line, 400, y);
-          line = words[n] + " ";
-          y += 20;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line, 400, y);
-
-      // Academic Year footer
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillText("NSS Student Committee 2026–27", 400, 395);
-
-      // Program Officer Signature line
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.beginPath();
-      ctx.moveTo(100, 435);
-      ctx.lineTo(250, 435);
-      ctx.moveTo(550, 435);
-      ctx.lineTo(700, 435);
-      ctx.stroke();
-
+      ctx.font = "bold 14px sans-serif";
       ctx.fillStyle = "rgba(255,255,255,0.6)";
-      ctx.font = "9px sans-serif";
-      ctx.fillText("PROF. RANI REWATKAR", 175, 450);
-      ctx.fillText("NSS PROGRAM OFFICER", 175, 463);
-      
-      ctx.fillText("DR. NARENDRA BAWANE", 625, 450);
-      ctx.fillText("PRINCIPAL / JIT HEAD", 625, 463);
+      ctx.fillText("OFFICIAL LEADER APPOINTMENT 2026–27", width / 2, logoY + 85);
 
-      // Central Motto
-      ctx.fillStyle = "#FFD54F";
-      ctx.font = "bold 11px sans-serif";
-      ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", 400, 463);
+      // Draw Main Layout elements based on Ratio
+      if (aspectRatio === "story") {
+        // VERTICAL STORY LAYOUT (9:16)
+        // 2. Draw Member Photo Box (Square with gold border)
+        const photoSize = 380;
+        const photoX = width / 2 - photoSize / 2;
+        const photoY = 480;
 
-      // Trigger actual download link
+        ctx.strokeStyle = "#FFD54F";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
+
+        // Clip member photo inside square
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
+        ctx.clip();
+
+        // Draw zoomed & translated portrait photo
+        const drawW = photoSize * imageZoom;
+        const drawH = photoSize * imageZoom;
+        
+        // Offset mapping: 150px display translates to canvas coordinates
+        const canvasOffsetX = imageOffsetX * (photoSize / 150);
+        const canvasOffsetY = imageOffsetY * (photoSize / 150);
+        
+        const drawX = (width / 2 - drawW / 2) + canvasOffsetX;
+        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
+        
+        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
+        ctx.restore();
+
+        // 3. User Details
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "black 42px sans-serif";
+        ctx.fillText(selectedMember.name.toUpperCase(), width / 2, 950);
+
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 26px sans-serif";
+        ctx.fillText(selectedMember.position, width / 2, 1000);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.font = "semibold 18px sans-serif";
+        ctx.fillText(customDept, width / 2, 1050);
+        ctx.fillText(`Academic Year: ${customYear}`, width / 2, 1085);
+
+        // Verified appointment badge
+        ctx.fillStyle = "rgba(255,213,79,0.15)";
+        ctx.fillRect(width / 2 - 160, 1140, 320, 50);
+        ctx.strokeStyle = "rgba(255,213,79,0.3)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(width / 2 - 160, 1140, 320, 50);
+        
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED ⭐", width / 2, 1172);
+
+        // Motto
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 1280);
+
+        // QR Code Placeholder
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(width / 2 - 60, 1370, 120, 120);
+        ctx.fillStyle = "#000000";
+        // Simple stylized pattern to look like a QR code
+        for (let x = 0; x < 6; x++) {
+          for (let y = 0; y < 6; y++) {
+            if ((x + y) % 2 === 0) {
+              ctx.fillRect(width / 2 - 60 + x * 20, 1370 + y * 20, 20, 20);
+            }
+          }
+        }
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(width / 2 - 20, 1410, 40, 40);
+        ctx.fillStyle = "#C8102E";
+        ctx.fillRect(width / 2 - 10, 1420, 20, 20);
+
+        // Signatures
+        ctx.strokeStyle = "rgba(255,255,255,0.2)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(100, 1680); ctx.lineTo(350, 1680);
+        ctx.moveTo(width - 350, 1680); ctx.lineTo(width - 100, 1680);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.font = "14px sans-serif";
+        ctx.fillText("PROF. RANI REWATKAR", 225, 1710);
+        ctx.fillText("NSS PROGRAM OFFICER", 225, 1730);
+
+        ctx.fillText("DR. NARENDRA BAWANE", width - 225, 1710);
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 225, 1730);
+
+        // Footer watermark
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.3)";
+        ctx.fillText("JIT NSS Student Committee 2026–27 · Verified Appointment Record", width / 2, 1850);
+
+      } else if (aspectRatio === "post") {
+        // SQUARE POST LAYOUT (1:1)
+        const photoSize = 280;
+        const photoX = 100;
+        const photoY = 260;
+
+        // Portrait frame
+        ctx.strokeStyle = "#FFD54F";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
+
+        // Clip portrait
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
+        ctx.clip();
+
+        const drawW = photoSize * imageZoom;
+        const drawH = photoSize * imageZoom;
+        const canvasOffsetX = imageOffsetX * (photoSize / 150);
+        const canvasOffsetY = imageOffsetY * (photoSize / 150);
+        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
+        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
+        
+        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
+        ctx.restore();
+
+        // Right details area
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 34px sans-serif";
+        ctx.fillText(selectedMember.name.toUpperCase(), 420, 310);
+
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(selectedMember.position, 420, 350);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.font = "15px sans-serif";
+        ctx.fillText(`Dept: ${customDept}`, 420, 395);
+        ctx.fillText(`Year: ${customYear}`, 420, 425);
+
+        // Appointment Badge
+        ctx.fillStyle = "rgba(255,213,79,0.15)";
+        ctx.fillRect(420, 465, 240, 40);
+        ctx.strokeStyle = "rgba(255,213,79,0.3)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(420, 465, 240, 40);
+        
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED", 440, 489);
+
+        // Quote
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 620);
+
+        // QR Code Placeholder
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(width - 200, 420, 100, 100);
+        ctx.fillStyle = "#000000";
+        for (let x = 0; x < 5; x++) {
+          for (let y = 0; y < 5; y++) {
+            if ((x + y) % 2 === 0) ctx.fillRect(width - 200 + x * 20, 420 + y * 20, 20, 20);
+          }
+        }
+
+        // Signatures
+        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(100, 780); ctx.lineTo(350, 780);
+        ctx.moveTo(width - 350, 780); ctx.lineTo(width - 100, 780);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.font = "12px sans-serif";
+        ctx.fillText("PROF. RANI REWATKAR", 225, 805);
+        ctx.fillText("NSS PROGRAM OFFICER", 225, 820);
+
+        ctx.fillText("DR. NARENDRA BAWANE", width - 225, 805);
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 225, 820);
+
+        // Footer watermark
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.3)";
+        ctx.fillText("JIT NSS Student Committee 2026–27 · Official Appointment Ceremony Record", width / 2, 1010);
+
+      } else {
+        // LINKEDIN LANDSCAPE LAYOUT (1.91:1)
+        const photoSize = 220;
+        const photoX = 100;
+        const photoY = 220;
+
+        ctx.strokeStyle = "#FFD54F";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
+
+        // Clip portrait
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(photoX + 2, photoY + 2, photoSize - 4, photoSize - 4);
+        ctx.clip();
+
+        const drawW = photoSize * imageZoom;
+        const drawH = photoSize * imageZoom;
+        const canvasOffsetX = imageOffsetX * (photoSize / 150);
+        const canvasOffsetY = imageOffsetY * (photoSize / 150);
+        const drawX = (photoX + photoSize / 2 - drawW / 2) + canvasOffsetX;
+        const drawY = (photoY + photoSize / 2 - drawH / 2) + canvasOffsetY;
+        
+        ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
+        ctx.restore();
+
+        // Right details area
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 32px sans-serif";
+        ctx.fillText(selectedMember.name.toUpperCase(), 370, 260);
+
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(selectedMember.position, 370, 300);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.font = "14px sans-serif";
+        ctx.fillText(`Dept: ${customDept}`, 370, 345);
+        ctx.fillText(`Year: ${customYear}`, 370, 370);
+
+        // Badge
+        ctx.fillStyle = "rgba(255,213,79,0.15)";
+        ctx.fillRect(370, 400, 240, 36);
+        ctx.strokeStyle = "rgba(255,213,79,0.3)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(370, 400, 240, 36);
+        ctx.fillStyle = "#FFD54F";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("⭐ OFFICIALLY APPOINTED", 385, 422);
+
+        // QR Code Placeholder
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(width - 180, 220, 80, 80);
+        ctx.fillStyle = "#000000";
+        for (let x = 0; x < 4; x++) {
+          for (let y = 0; y < 4; y++) {
+            if ((x + y) % 2 === 0) ctx.fillRect(width - 180 + x * 20, 220 + y * 20, 20, 20);
+          }
+        }
+
+        // Motto
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.font = "bold 16px sans-serif";
+        ctx.fillText("MOTTO: \"NOT ME BUT YOU\"", width / 2, 490);
+
+        // Signatures
+        ctx.strokeStyle = "rgba(255,255,255,0.15)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(100, 550); ctx.lineTo(300, 550);
+        ctx.moveTo(width - 300, 550); ctx.lineTo(width - 100, 550);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.font = "11px sans-serif";
+        ctx.fillText("PROF. RANI REWATKAR", 200, 570);
+        ctx.fillText("NSS PROGRAM OFFICER", 200, 582);
+
+        ctx.fillText("DR. NARENDRA BAWANE", width - 200, 570);
+        ctx.fillText("PRINCIPAL / JIT HEAD", width - 200, 582);
+
+        // Footer watermark
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.3)";
+        ctx.fillText("JIT NSS Student Committee 2026–27 · Official Appointment Ceremony Record", width / 2, 608);
+      }
+
+      // 4. Download file
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}.png`;
+      link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}_${aspectRatio}.png`;
       link.href = dataUrl;
       link.click();
     };
-
-    // Load circular logos asynchronously onto the canvas
-    let logosLoaded = 0;
-    const nssLogo = new Image();
-    const jitLogo = new Image();
-    
-    const onLogoLoad = () => {
-      logosLoaded++;
-      if (logosLoaded === 2) {
-        ctx.drawImage(nssLogo, 60, 40, 60, 60);
-        ctx.drawImage(jitLogo, 680, 40, 60, 52);
-        drawLogosAndRemainingText();
-      }
-    };
-
-    nssLogo.onload = onLogoLoad;
-    jitLogo.onload = onLogoLoad;
-    
-    // Set fallback paths to prevent cross-origin issues
-    nssLogo.src = "/images/logos/nss.png";
-    jitLogo.src = "/images/logos/jit.png";
   };
 
   const handleCopyLink = () => {
     if (!selectedMember) return;
-    const shareText = `🎉 I have been officially appointed as "${selectedMember.position}" in the NSS Jhulelal Institute of Technology (JIT) Student Committee for 2026–27! 🚩 Join us in serving the community. "Not Me But You."`;
+    const shareText = `🎉 I have been officially appointed as "${selectedMember.position}" in the NSS JIT Student Committee for 2026–27! 🚩 Join us in serving the community. "Not Me But You." Check out JIT NSS: ${window.location.origin}`;
     navigator.clipboard.writeText(shareText).then(() => {
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);
     });
   };
 
-  const handleShareAchievement = () => {
+  const handleSocialShare = (platform: string) => {
     if (!selectedMember) return;
-    const shareText = `🎉 Appointed as ${selectedMember.position} - NSS JIT 2026-27`;
-    if (navigator.share) {
-      navigator.share({
-        title: "Official NSS JIT Appointment",
-        text: `I have been officially appointed as "${selectedMember.position}" in the JIT NSS Student Committee 2026–27!`,
-        url: window.location.origin
-      }).catch(err => console.log(err));
-    } else {
-      handleCopyLink();
+    const shareText = encodeURIComponent(`🎉 I have been appointed as "${selectedMember.position}" in the JIT NSS Student Committee 2026–27! 🚩 "Not Me But You."`);
+    const websiteUrl = encodeURIComponent(window.location.origin);
+    
+    let url = "";
+    switch (platform) {
+      case "whatsapp":
+        url = `https://api.whatsapp.com/send?text=${shareText}%20${websiteUrl}`;
+        break;
+      case "linkedin":
+        url = `https://www.linkedin.com/sharing/share-offsite/?url=${websiteUrl}`;
+        break;
+      case "x":
+        url = `https://x.com/intent/tweet?text=${shareText}&url=${websiteUrl}`;
+        break;
+      case "facebook":
+        url = `https://www.facebook.com/sharer/sharer.php?u=${websiteUrl}`;
+        break;
+    }
+    
+    if (url) {
+      window.open(url, "_blank");
     }
   };
 
   const handleReset = () => {
     setSearchQuery("");
     setSelectedMember(null);
+    setUploadedImage(null);
     setStep("search");
     setNotFound(false);
   };
 
   return (
-    <div className="bg-[#0B1F4D] text-slate-100 min-h-screen relative overflow-x-hidden py-16 px-4">
-      {/* Premium custom background styles */}
+    <div className="bg-[#030807] text-slate-100 min-h-screen relative overflow-x-hidden py-16 px-4">
+      {/* Dynamic Obsidian & Sage-Teal mesh gradients background */}
       <style>{`
-        @keyframes float-logo {
-          0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.03; }
-          50% { transform: translate(15px, -25px) rotate(90deg); opacity: 0.05; }
-          100% { transform: translate(0px, 0px) rotate(180deg); opacity: 0.03; }
+        @keyframes float-particle {
+          0% { transform: translateY(0px) scale(1); opacity: 0.15; }
+          50% { transform: translateY(-50px) scale(1.2); opacity: 0.35; }
+          100% { transform: translateY(-100px) scale(1); opacity: 0; }
         }
-        @keyframes gradient-bg {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .reveal-bg {
-          background: radial-gradient(circle at top, #112d6a 0%, #06112d 70%);
-          background-size: 200% 200%;
-          animation: gradient-bg 15s ease infinite;
+        .animate-float {
+          animation: float-particle 10s infinite linear;
         }
       `}</style>
 
-      {/* Background container */}
-      <div className="absolute inset-0 z-0 pointer-events-none reveal-bg" />
-      
-      {/* Floating watermarked logo */}
-      <div 
-        className="absolute top-1/4 left-1/10 w-96 h-96 z-0 bg-[url('/images/logos/nss.png')] bg-no-repeat bg-contain opacity-5 pointer-events-none"
-        style={{ animation: "float-logo 20s linear infinite" }}
-      />
-      
-      <div 
-        className="absolute bottom-1/4 right-1/10 w-96 h-96 z-0 bg-[url('/images/logos/jit.png')] bg-no-repeat bg-contain opacity-5 pointer-events-none"
-        style={{ animation: "float-logo 25s linear infinite" }}
-      />
+      {/* Floating ambient halo lighting */}
+      <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/10 blur-[120px] pointer-events-none z-0" />
+      <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-accent/10 blur-[120px] pointer-events-none z-0" />
 
-      <div className="max-w-4xl mx-auto relative z-10 space-y-16">
-        
-        {/* Title and Intro */}
-        <div className="text-center space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-1 bg-nss-red/20 border border-nss-red/40 text-nss-red text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full"
-          >
-            <Sparkles className="h-3 w-3" /> Selection Announcement
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase text-white leading-none"
-          >
-            NSS JIT Student Committee <span className="text-nss-gold block sm:inline">2026–27</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xs sm:text-sm text-slate-300 italic max-w-xl mx-auto"
-          >
-            &ldquo;Every volunteer serves with dedication. Today, a few are entrusted to lead.&rdquo;
-          </motion.p>
+      {/* Simulated floating sparkles/particles */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        {[...Array(12)].map((_, i) => (
+          <div 
+            key={i} 
+            className="absolute h-1.5 w-1.5 bg-accent/20 rounded-full animate-float"
+            style={{
+              top: `${Math.random() * 90 + 5}%`,
+              left: `${Math.random() * 95}%`,
+              animationDelay: `${Math.random() * 8}s`,
+              animationDuration: `${Math.random() * 6 + 7}s`
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10 space-y-12">
+        <AnimatePresence mode="wait">
           
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="pt-4 flex justify-center"
-          >
-            <a 
-              href="/results/NSS_Committee_Results_2026_27.pdf" 
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-white/10 border border-white/20 hover:bg-white/20 hover:border-nss-gold px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all inline-flex items-center gap-2 group"
+          {/* STEP 1: MYSTERIOUS ENTRY SEARCH EXPERIENCE */}
+          {step === "search" && (
+            <motion.div
+              key="search"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-10 text-center py-10"
             >
-              <Download className="h-4 w-4 group-hover:text-nss-gold transition-colors" />
-              Download Official Results PDF
-            </a>
-          </motion.div>
-        </div>
+              {/* Header */}
+              <div className="space-y-4 max-w-2xl mx-auto">
+                <span className="inline-flex items-center gap-1.5 bg-accent/10 border border-accent/20 text-accent text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full">
+                  <Sparkles className="h-3.5 w-3.5 animate-pulse" /> Official Appointment Ceremony
+                </span>
+                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none font-heading">
+                  OFFICIAL STUDENT COMMITTEE REVEAL 2026–27
+                </h1>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium">
+                  Search your name to discover your official role in the JIT NSS Student Committee.
+                </p>
+              </div>
 
-        {/* Core interactive experience section */}
-        <div className="bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-          
-          <AnimatePresence mode="wait">
-            
-            {/* Step 1: SEARCH MEMBER */}
-            {step === "search" && (
-              <motion.div
-                key="search"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                className="space-y-8 text-center max-w-lg mx-auto py-8"
-              >
-                <div className="space-y-3">
-                  <h2 className="text-xl sm:text-2xl font-bold text-white">Find Your Name</h2>
-                  <p className="text-xs text-slate-400">
-                    Search your name to discover your official appointment in the NSS Student Committee 2026–27.
-                  </p>
+              {/* Central Search Box Card */}
+              <div className="max-w-lg mx-auto bg-card/40 backdrop-blur-xl border border-border/80 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 relative">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+                
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold text-white tracking-tight">Identity Search</h3>
+                  <p className="text-xs text-muted-foreground">Type your name exactly as specified in JIT enrollment databases.</p>
                 </div>
 
-                {/* Dropdown glass input */}
                 <div className="relative" ref={dropdownRef}>
-                  <div className="flex items-center bg-white/[0.06] border border-white/15 focus-within:border-nss-gold/80 rounded-2xl px-4 py-3 transition-colors">
-                    <Search className="h-5 w-5 text-slate-400 mr-2.5" />
+                  <div className="flex items-center bg-muted/50 border border-border/80 focus-within:border-accent rounded-2xl px-4 py-3.5 transition-colors">
+                    <Search className="h-5 w-5 text-muted-foreground mr-3" />
                     <input
                       ref={inputRef}
                       type="text"
-                      placeholder="Search your name..."
+                      placeholder="Enter Your Full Name"
                       value={searchQuery}
                       onChange={(e) => {
                         setSearchQuery(e.target.value);
@@ -453,7 +703,7 @@ export default function CommitteeRevealPage() {
                       }}
                       onFocus={() => setShowDropdown(true)}
                       onKeyDown={handleKeyDown}
-                      className="bg-transparent border-none text-white focus:outline-none w-full text-sm font-semibold"
+                      className="bg-transparent border-none text-white focus:outline-none w-full text-sm font-semibold placeholder:text-muted-foreground/60"
                     />
                     {searchQuery && (
                       <button 
@@ -461,32 +711,32 @@ export default function CommitteeRevealPage() {
                           setSearchQuery("");
                           setSelectedIndex(-1);
                         }}
-                        className="text-slate-400 hover:text-white"
+                        className="text-muted-foreground hover:text-white"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     )}
                   </div>
 
-                  {/* Autocomplete Dropdown list */}
+                  {/* Autocomplete dropdown suggestions */}
                   <AnimatePresence>
                     {showDropdown && filteredSuggestions.length > 0 && (
                       <motion.div
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 5 }}
-                        className="absolute left-0 right-0 mt-2 bg-[#0e214d] border border-white/10 rounded-2xl max-h-48 overflow-y-auto z-50 shadow-2xl text-left"
+                        className="absolute left-0 right-0 mt-2 bg-[#040c0b] border border-border rounded-2xl max-h-48 overflow-y-auto z-50 shadow-2xl text-left"
                       >
                         {filteredSuggestions.map((member, i) => (
                           <button
                             key={member.id}
                             onClick={() => handleSelectMember(member)}
-                            className={`w-full px-4 py-3 text-sm text-left font-semibold text-white border-b border-white/5 last:border-none flex items-center justify-between transition-colors ${
-                              i === selectedIndex ? "bg-nss-red" : "hover:bg-white/5"
+                            className={`w-full px-4 py-3.5 text-xs text-left font-bold text-white border-b border-border/20 last:border-none flex items-center justify-between transition-colors ${
+                              i === selectedIndex ? "bg-accent" : "hover:bg-muted"
                             }`}
                           >
                             <span>{member.name}</span>
-                            <ChevronRight className="h-4 w-4 text-slate-400" />
+                            <ChevronRight className="h-4 w-4 text-muted-foreground" />
                           </button>
                         ))}
                       </motion.div>
@@ -496,429 +746,365 @@ export default function CommitteeRevealPage() {
 
                 <button
                   onClick={handleSearchTrigger}
-                  className="rounded-full bg-nss-red px-8 py-3 text-xs font-bold text-white shadow-lg hover:bg-red-700 hover:scale-105 transition-all w-full sm:w-auto"
+                  className="w-full rounded-2xl bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 transition-all hover:scale-[1.01] cursor-pointer"
                 >
-                  Verify Selection Status
+                  Reveal Selection Status
                 </button>
 
-                {/* Error interaction block */}
+                {/* Error status card */}
                 {notFound && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 flex gap-3 text-left max-w-md mx-auto"
+                    className="p-4 rounded-2xl bg-muted/40 border border-border/80 flex gap-3 text-left"
                   >
                     <Info className="h-5 w-5 text-nss-gold shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-extrabold text-white">Thank you for your interest.</p>
-                      <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">
-                        The searched name is not part of the officially announced NSS Student Committee 2026–27. Keep serving and volunteering!
+                      <p className="text-xs font-bold text-white">Record Not Found</p>
+                      <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed font-semibold">
+                        This name is not listed on the JIT NSS Student Committee 2026–27 directory. Please check spelling or contact the NSS program PO.
                       </p>
                     </div>
                   </motion.div>
                 )}
-              </motion.div>
-            )}
+              </div>
+            </motion.div>
+          )}
 
-            {/* Step 2: APPOINTMENT VERIFICATION LOADER */}
-            {step === "verifying" && (
-              <motion.div
-                key="verifying"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center py-16 text-center space-y-6 max-w-sm mx-auto"
-              >
-                <div className="relative flex items-center justify-center">
-                  {/* Glowing progress ring */}
-                  <div className="w-16 h-16 rounded-full border-4 border-white/10 border-t-nss-gold animate-spin" />
-                  <Award className="h-6 w-6 text-nss-gold absolute animate-pulse" />
-                </div>
+          {/* STEP 2: VERIFYING APPOINTMENT LOADER */}
+          {step === "verifying" && (
+            <motion.div
+              key="verifying"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex flex-col items-center justify-center py-20 text-center space-y-6 max-w-sm mx-auto"
+            >
+              <div className="relative flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full border-4 border-muted border-t-accent animate-spin" />
+                <Award className="h-6 w-6 text-accent absolute animate-pulse" />
+              </div>
+              
+              <div className="space-y-2">
+                <h3 className="text-lg font-bold text-white">Verifying Appointment Keys...</h3>
+                <p className="text-[9px] tracking-wider uppercase text-muted-foreground font-bold">NSS JIT Program Cell Query</p>
+              </div>
+
+              {/* Progress bar */}
+              <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-accent transition-all duration-75"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+
+              <div className="text-muted-foreground text-[10px] font-mono leading-none">
+                {progress < 40 && "CONNECTING CELL GATEWAY..."}
+                {progress >= 40 && progress < 85 && "AUTHENTICATING OFFICE SIGNATURES..."}
+                {progress >= 85 && "DECRYPTING SELECTION RESULTS..."}
+              </div>
+            </motion.div>
+          )}
+
+          {/* STEP 3: GRAND REVEAL EXPERIENCE */}
+          {step === "reveal" && selectedMember && (
+            <motion.div
+              key="reveal"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              className="space-y-12"
+            >
+              {/* Congratulatory Title */}
+              <div className="text-center space-y-3">
+                <motion.h2 
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent uppercase tracking-tight font-heading"
+                >
+                  🎉 CONGRATULATIONS!
+                </motion.h2>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">
+                  Welcome to the Leadership Team of JIT NSS.
+                </p>
+              </div>
+
+              {/* Two Column Layout: Preview Card (Left) & Controls (Right) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 
-                <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-white">Verifying Appointment...</h3>
-                  <p className="text-[10px] tracking-wider uppercase text-slate-400 font-semibold">Program Cell Database Query</p>
-                </div>
-
-                {/* Horizontal loader line */}
-                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                  <div 
-                    className="h-full bg-nss-gold transition-all duration-75"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-
-                <div className="text-slate-400 text-[10px] font-mono leading-none">
-                  {progress < 40 && "FETCHING APPOINTMENT KEY..."}
-                  {progress >= 40 && progress < 85 && "AUTHENTICATING PROGRAM SIGNATURES..."}
-                  {progress >= 85 && "DECRYPTING SELECTION CREDENTIALS..."}
-                </div>
-              </motion.div>
-            )}
-
-            {/* Step 3: GRAND REVEAL AND APPOINTMENT CARD */}
-            {step === "reveal" && selectedMember && (
-              <motion.div
-                key="reveal"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ type: "spring", damping: 20 }}
-                className="space-y-8"
-              >
-                {/* Congratulations text banner */}
-                <div className="text-center space-y-2">
-                  <h2 className="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-nss-gold via-white to-nss-gold uppercase">
-                    Congratulations!
-                  </h2>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-                    Your official appointment has been confirmed.
-                  </p>
-                </div>
-
-                {/* Single Glassmorphic Card (No profile picture/avatar) */}
-                <div className="border border-white/15 rounded-3xl p-6 sm:p-10 relative overflow-hidden bg-slate-900/60 shadow-2xl max-w-xl mx-auto flex flex-col justify-between min-h-[300px] border-t-nss-gold">
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/[0.01] to-white/[0.04] pointer-events-none" />
+                {/* 1. Official Preview Appointment Card */}
+                <div className="space-y-4">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block text-center md:text-left">
+                    Live Appointment Card Preview
+                  </span>
                   
-                  {/* Sparkle decorative lines */}
-                  <div className="absolute top-4 right-4 flex items-center gap-1.5">
-                    <ShieldCheck className="h-4.5 w-4.5 text-emerald-400" />
-                    <span className="text-[8px] uppercase tracking-wider font-extrabold text-emerald-400">Verified Officer Record</span>
-                  </div>
-
-                  <div className="space-y-6 mt-4">
-                    <span className="text-[9px] font-bold text-nss-red bg-nss-red/10 border border-nss-red/20 px-3 py-1 rounded-full uppercase tracking-widest">
-                      Student Board selected
-                    </span>
-
-                    {/* Member Name */}
-                    <div className="space-y-1">
-                      <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                        {selectedMember.name}
-                      </h3>
-                      {/* Position */}
-                      <p className="text-sm sm:text-lg font-bold text-nss-gold uppercase">
-                        {selectedMember.position}
-                      </p>
+                  {/* Appointment Certificate Design Box */}
+                  <div className="border border-border/80 rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-card/50 shadow-2xl flex flex-col justify-between min-h-[420px] border-t-accent">
+                    <div className="absolute inset-0 bg-gradient-to-b from-white/[0.01] to-white/[0.03] pointer-events-none" />
+                    
+                    {/* Officially Appointed Badge */}
+                    <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full text-emerald-400">
+                      <ShieldCheck className="h-4 w-4" />
+                      <span className="text-[8px] uppercase tracking-wider font-bold">Officially Appointed</span>
                     </div>
 
-                    {/* Role Description */}
-                    <p className="text-xs text-slate-300 leading-relaxed font-semibold">
-                      {selectedMember.description}
-                    </p>
-                  </div>
-
-                  {/* Card Footer badges */}
-                  <div className="border-t border-white/5 pt-6 mt-6 flex items-center justify-between gap-4">
-                    <div className="text-left">
-                      <p className="text-[9px] uppercase font-bold text-slate-450 tracking-wider">Academic Year</p>
-                      <p className="text-xs font-bold text-white">NSS Student Committee 2026–27</p>
+                    {/* Logo & Institution Header */}
+                    <div className="flex items-center gap-4 border-b border-border/30 pb-4">
+                      <img src="/images/logos/nss.png" alt="NSS Logo" className="h-10 w-10 object-contain shrink-0" />
+                      <div className="text-left leading-none space-y-1">
+                        <h4 className="text-[10px] font-bold text-white">JHULELAL INSTITUTE OF TECHNOLOGY</h4>
+                        <p className="text-[9px] text-muted-foreground font-semibold">National Service Scheme (NSS) Unit</p>
+                        <p className="text-[8px] text-accent/80 font-bold uppercase tracking-wider">Student Committee Appointment 2026–27</p>
+                      </div>
                     </div>
 
-                    {/* Logos row */}
-                    <div className="flex gap-2 items-center">
-                      <img src="/images/logos/nss.png" alt="NSS Logo" className="h-8 object-contain" />
-                      <img src="/images/logos/jit.png" alt="JIT Logo" className="h-8 object-contain" />
+                    <div className="flex flex-col sm:flex-row gap-6 my-6 items-center sm:items-start text-center sm:text-left">
+                      {/* Interactive Crop Image Frame */}
+                      <div className="relative h-28 w-28 rounded-2xl border border-white/10 overflow-hidden bg-slate-950/80 flex items-center justify-center shrink-0 shadow-lg">
+                        <img 
+                          src={uploadedImage || `/images/commitee/${selectedMember.name}.png`} 
+                          alt={selectedMember.name}
+                          style={{
+                            transform: `scale(${imageZoom}) translate(${imageOffsetX}px, ${imageOffsetY}px)`,
+                            transition: "none"
+                          }}
+                          className="h-full w-full object-cover"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
+                          }}
+                        />
+                      </div>
+
+                      {/* Detail attributes */}
+                      <div className="space-y-3 min-w-0">
+                        <div className="space-y-1">
+                          <h3 className="text-xl font-bold tracking-tight text-white leading-tight">
+                            {selectedMember.name}
+                          </h3>
+                          <p className="text-xs font-bold text-accent uppercase tracking-wider">
+                            {selectedMember.position}
+                          </p>
+                        </div>
+                        <div className="text-[10px] text-muted-foreground font-semibold space-y-1">
+                          <p>Department: <strong className="text-white">{customDept || "Computer Science & Engineering"}</strong></p>
+                          <p>Academic Year: <strong className="text-white">{customYear}</strong></p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Motto and Signatures Footer */}
+                    <div className="border-t border-border/30 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                      <div className="text-center sm:text-left space-y-1 leading-none">
+                        <p className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">Official Motto</p>
+                        <p className="text-xs font-bold text-accent">&ldquo;NOT ME BUT YOU&rdquo;</p>
+                      </div>
+
+                      <div className="flex gap-1.5 items-center">
+                        <img src="/images/logos/jit.png" alt="JIT Logo" className="h-8 object-contain" />
+                        <span className="h-4 w-[1px] bg-border/40" />
+                        <div className="h-8 w-8 bg-white/10 rounded flex items-center justify-center p-1 select-none">
+                          <span className="text-[8px] font-bold text-white leading-none text-center">QR</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Sub-text card greetings */}
-                <div className="text-center space-y-4 max-w-md mx-auto pt-2">
-                  <div className="space-y-0.5">
-                    <p className="text-xs text-slate-450 font-bold uppercase tracking-widest">Congratulations!</p>
-                    <p className="text-[11px] text-slate-400">
-                      You have been officially appointed to the **National Service Scheme Student Committee 2026–27**.
-                    </p>
-                  </div>
-                  
-                  {/* Oath statements */}
-                  <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[9px] font-extrabold uppercase tracking-widest text-slate-500">
-                    <span>Lead with integrity</span>
-                    <span className="hidden sm:inline">&bull;</span>
-                    <span>Serve with compassion</span>
-                    <span className="hidden sm:inline">&bull;</span>
-                    <span>Inspire through action</span>
+                {/* 2. Customization Panel Controls */}
+                <div className="space-y-6 bg-card/30 border border-border/80 rounded-3xl p-6 sm:p-8 shadow-lg">
+                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                    <Sparkles className="h-4.5 w-4.5 text-accent" /> Customize Share Card
+                  </h3>
+
+                  {/* Photo Uploader */}
+                  <div className="space-y-3">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                      Add or Change Your Photo
+                    </label>
+                    <input 
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleImageUpload}
+                      accept="image/*"
+                      className="hidden"
+                    />
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full rounded-2xl bg-muted border border-border/80 hover:bg-muted/70 px-4 py-3 text-xs font-bold text-white transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Upload className="h-4.5 w-4.5 text-accent" />
+                      {uploadedImage ? "Upload Different Photo" : "Upload Portrait Picture"}
+                    </button>
                   </div>
 
-                  <p className="text-xs font-extrabold text-nss-gold tracking-widest">
-                    &ldquo;NOT ME BUT YOU&rdquo;
-                  </p>
-                </div>
+                  {/* Cropper Sliders (only if custom photo/avatar is used) */}
+                  <div className="space-y-4 pt-1">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase text-muted-foreground">
+                        <span className="flex items-center gap-1"><ZoomIn className="h-3.5 w-3.5" /> Photo Zoom ({imageZoom.toFixed(1)}x)</span>
+                      </div>
+                      <input 
+                        type="range"
+                        min="1"
+                        max="3.5"
+                        step="0.1"
+                        value={imageZoom}
+                        onChange={(e) => setImageZoom(parseFloat(e.target.value))}
+                        className="w-full accent-accent bg-muted h-1 rounded-lg cursor-pointer"
+                      />
+                    </div>
 
-                {/* Interaction buttons */}
-                <div className="flex flex-wrap items-center justify-center gap-4 max-w-xl mx-auto pt-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <span className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1"><Move className="h-3.5 w-3.5" /> Shift X</span>
+                        <input 
+                          type="range"
+                          min="-120"
+                          max="120"
+                          value={imageOffsetX}
+                          onChange={(e) => setImageOffsetX(parseInt(e.target.value))}
+                          className="w-full accent-accent bg-muted h-1 rounded-lg cursor-pointer"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <span className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1"><Move className="h-3.5 w-3.5" /> Shift Y</span>
+                        <input 
+                          type="range"
+                          min="-120"
+                          max="120"
+                          value={imageOffsetY}
+                          onChange={(e) => setImageOffsetY(parseInt(e.target.value))}
+                          className="w-full accent-accent bg-muted h-1 rounded-lg cursor-pointer"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Detail Customization */}
+                  <div className="space-y-4 pt-2 border-t border-border/30">
+                    <div>
+                      <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                        Department
+                      </label>
+                      <input 
+                        type="text"
+                        value={customDept}
+                        onChange={(e) => setCustomDept(e.target.value)}
+                        placeholder="e.g. Computer Science & Engineering"
+                        className="w-full bg-muted border border-border/80 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                        Academic Year
+                      </label>
+                      <select 
+                        value={customYear}
+                        onChange={(e) => setCustomYear(e.target.value)}
+                        className="w-full bg-muted border border-border/80 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent focus:border-transparent"
+                      >
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Canvas Aspect Ratio Selector */}
+                  <div className="space-y-3 pt-2">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                      Select Download Ratio
+                    </label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { id: "post", name: "Instagram Post (1:1)" },
+                        { id: "story", name: "Instagram Story (9:16)" },
+                        { id: "linkedin", name: "LinkedIn Post" }
+                      ].map((ratio) => (
+                        <button
+                          key={ratio.id}
+                          onClick={() => setAspectRatio(ratio.id as "post" | "story" | "linkedin")}
+                          className={`rounded-xl border px-3 py-2 text-[10px] font-bold text-center transition-all cursor-pointer ${
+                            aspectRatio === ratio.id 
+                              ? "bg-accent border-accent text-white" 
+                              : "bg-muted border-border/80 text-muted-foreground hover:text-white"
+                          }`}
+                        >
+                          {ratio.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   <button
                     onClick={handleDownloadCard}
-                    className="rounded-full bg-nss-red hover:bg-red-700 px-6 py-3 text-xs font-bold text-white shadow-md hover:scale-105 transition-all inline-flex items-center gap-1.5"
+                    className="w-full rounded-2xl bg-accent px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
                   >
                     <Download className="h-4.5 w-4.5" /> Download Appointment Card
                   </button>
-
-                  <button
-                    onClick={handleShareAchievement}
-                    className="rounded-full bg-white/5 border border-white/10 hover:bg-white/10 px-6 py-3 text-xs font-bold text-white shadow-md transition-all inline-flex items-center gap-1.5"
-                  >
-                    <Share2 className="h-4.5 w-4.5" /> Share Achievement
-                  </button>
-
-                  <button
-                    onClick={handleCopyLink}
-                    className="rounded-full bg-white/5 border border-white/10 hover:bg-white/10 px-6 py-3 text-xs font-bold text-white shadow-md transition-all inline-flex items-center gap-1.5"
-                  >
-                    <Copy className="h-4.5 w-4.5" /> {isCopied ? "Copied!" : "Copy Share Link"}
-                  </button>
-
-                  <button
-                    onClick={handleReset}
-                    className="rounded-full bg-white/5 border border-white/10 hover:bg-white/10 px-6 py-3 text-xs font-bold text-white shadow-md transition-all inline-flex items-center gap-1.5"
-                  >
-                    <RotateCcw className="h-4.5 w-4.5" /> Reveal Another Member
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
-          </AnimatePresence>
-
-        </div>
-
-        {/* Directory Listing section (browse complete committee) */}
-        <div className="space-y-12">
-          <div className="text-center space-y-2">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight">
-              Explore the Entire Committee
-            </h2>
-            <p className="text-xs text-slate-400">
-              Browse the officially designated leaders serving JIT NSS for the academic year 2026–27.
-            </p>
-          </div>
-
-          {/* HIERARCHICAL LAYOUT */}
-          <div className="space-y-10">
-            
-            {/* Faculty Coordinators Section */}
-            {leadership && leadership.length > 0 && (
-              <div className="pb-8 border-b border-white/10">
-                <div className="text-center space-y-2 mb-8">
-                  <h3 className="text-lg sm:text-xl font-bold text-nss-gold uppercase tracking-widest">
-                    Programme Officers & Administration
-                  </h3>
-                </div>
-                <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-                  {leadership.map(leader => (
-                    <motion.div
-                      key={leader.id}
-                      whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-nss-gold/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(251,191,36,0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
-                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-nss-gold overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
-                        <img 
-                          src={leader.photo} 
-                          alt={leader.name} 
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <h4 className="font-extrabold text-base text-white mb-1">
-                        {leader.name}
-                      </h4>
-                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
-                        {leader.position}
-                      </p>
-                      <a href={`mailto:${leader.email}`} className="text-[10px] text-slate-400 hover:text-white transition-colors">
-                        {leader.email}
-                      </a>
-                    </motion.div>
-                  ))}
                 </div>
               </div>
-            )}
 
-            {/* TIER 1: Advisory (Sujal Hadge) */}
-            {(() => {
-              const tier1 = committeeMembers.filter(m => m.name === "Sujal Hadge");
-              if (tier1.length === 0) return null;
-              return (
-                <div className="flex justify-center">
-                  {tier1.map(member => (
-                    <div key={member.id} className="w-full max-w-sm">
-                      <motion.div
-                        whileHover={{ y: -3, scale: 1.02 }}
-                        className="border border-nss-gold/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
-                      >
-                        <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
-                        <MemberAvatar name={member.name} />
-                        <h4 className="font-extrabold text-lg text-white mb-1">
-                          {member.name}
-                        </h4>
-                        <p className="text-xs font-extrabold text-nss-gold uppercase mb-3">
-                          {member.position}
-                        </p>
-                        <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
-                          {member.description}
-                        </p>
-                      </motion.div>
-                    </div>
-                  ))}
-                </div>
-              );
-            })()}
-
-            {/* TIER 2: President and Vice-President */}
-            {(() => {
-              const tier2 = committeeMembers.filter(m => 
-                m.position.includes("President") && !m.name.includes("Sujal")
-              );
-              if (tier2.length === 0) return null;
-              return (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-                  {tier2.map(member => (
-                    <motion.div
-                      key={member.id}
-                      whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-white/10 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-xl text-center"
-                    >
-                      <MemberAvatar name={member.name} />
-                      <h4 className="font-extrabold text-base text-white mb-1">
-                        {member.name}
-                      </h4>
-                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
-                        {member.position}
-                      </p>
-                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
-                        {member.description}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              );
-            })()}
-
-            {/* TIER 3: General Secretary, Treasurer, Chief Coordinator, Joint Secretary */}
-            {(() => {
-              const tier3Positions = ["General Secretary", "Treasurer", "Chief Coordinator", "Joint Secretary"];
-              const tier3 = committeeMembers.filter(m => 
-                tier3Positions.some(p => m.position.includes(p))
-              ).sort((a, b) => {
-                const aPos = tier3Positions.findIndex(p => a.position.includes(p));
-                const bPos = tier3Positions.findIndex(p => b.position.includes(p));
-                return aPos - bPos;
-              });
-              if (tier3.length === 0) return null;
-              return (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {tier3.map(member => (
-                    <motion.div
-                      key={member.id}
-                      whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-white/5 rounded-3xl p-6 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-350 shadow-lg flex flex-col justify-between text-center"
-                    >
-                      <div className="space-y-1">
-                        <MemberAvatar name={member.name} />
-                        <h4 className="font-extrabold text-sm text-white mb-1">
-                          {member.name}
-                        </h4>
-                        <p className="text-[10px] font-extrabold text-nss-gold uppercase mb-3">
-                          {member.position}
-                        </p>
-                      </div>
-                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
-                        {member.description}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              );
-            })()}
-
-            {/* TIER 4: Rest of Core Committee */}
-            {(() => {
-              const usedIds = new Set(
-                committeeMembers.filter(m => 
-                  m.name === "Sujal Hadge" || 
-                  (m.position.includes("President") && !m.name.includes("Sujal")) ||
-                  m.position.includes("General Secretary") || 
-                  m.position.includes("Treasurer") ||
-                  m.position.includes("Chief Coordinator") || 
-                  m.position.includes("Joint Secretary")
-                ).map(m => m.id)
-              );
-              
-              const tier4 = committeeMembers.filter(m => 
-                m.category === "Core Committee" && !usedIds.has(m.id)
-              );
-              
-              if (tier4.length === 0) return null;
-              return (
-                <div className="pt-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {tier4.map((member) => (
-                      <motion.div
-                        key={member.id}
-                        whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
-                      >
-                        <div className="space-y-1 w-full">
-                          <MemberAvatar name={member.name} />
-                          <h4 className="font-extrabold text-sm text-white transition-colors">
-                            {member.name}
-                          </h4>
-                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
-                            {member.position}
-                          </p>
-                        </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
-                          {member.description}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })()}
-          </div>
-
-          {/* Categorized lists for Junior and Executive */}
-          <div className="pt-10">
-            {["Junior Committee", "Executive Members"].map((category) => {
-              const members = committeeMembers.filter(m => m.category === category);
-              if (members.length === 0) return null;
-
-              return (
-                <div key={category} className="space-y-4 mt-8">
-                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-nss-gold border-b border-white/5 pb-2">
-                    {category} ({members.length})
+              {/* Share actions & Reset button container */}
+              <div className="border-t border-border/30 pt-8 max-w-2xl mx-auto space-y-6 text-center">
+                <div className="space-y-3">
+                  <h3 className="text-base font-bold text-white flex items-center justify-center gap-2">
+                    <Share2 className="h-4.5 w-4.5 text-accent" /> Share Your Achievement
                   </h3>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {members.map((member) => (
-                      <motion.div
-                        key={member.id}
-                        whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
-                      >
-                        <div className="space-y-1 w-full">
-                          <MemberAvatar name={member.name} />
-                          <h4 className="font-extrabold text-sm text-white transition-colors">
-                            {member.name}
-                          </h4>
-                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
-                            {member.position}
-                          </p>
-                        </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
-                          {member.description}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Let your peers know about your appointment to the JIT NSS Student Committee.
+                  </p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    onClick={() => handleSocialShare("linkedin")}
+                    className="rounded-full bg-white/5 border border-border/80 hover:bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    LinkedIn
+                  </button>
+                  <button
+                    onClick={() => handleSocialShare("whatsapp")}
+                    className="rounded-full bg-white/5 border border-border/80 hover:bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    WhatsApp
+                  </button>
+                  <button
+                    onClick={() => handleSocialShare("x")}
+                    className="rounded-full bg-white/5 border border-border/80 hover:bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    X (Twitter)
+                  </button>
+                  <button
+                    onClick={() => handleSocialShare("facebook")}
+                    className="rounded-full bg-white/5 border border-border/80 hover:bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    Facebook
+                  </button>
+                  <button
+                    onClick={handleCopyLink}
+                    className="rounded-full bg-white/5 border border-border/80 hover:bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Copy className="h-4.5 w-4.5" />
+                    {isCopied ? "Copied Link!" : "Copy Share Link"}
+                  </button>
+                </div>
+
+                <div className="pt-2 flex justify-center">
+                  <button
+                    onClick={handleReset}
+                    className="rounded-full bg-muted border border-border hover:bg-muted/75 px-6 py-3 text-xs font-bold text-white shadow-md transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <RotateCcw className="h-4 w-4" /> Reveal Another Committee Officer
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+        </AnimatePresence>
       </div>
     </div>
   );

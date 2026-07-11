@@ -10,7 +10,7 @@ import {
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.5, ease: "easeOut" }
+  transition: { delay, duration: 0.5, ease: "easeOut" as const }
 });
 
 export default function AboutNssPage() {
@@ -85,7 +85,7 @@ export default function AboutNssPage() {
             {...fadeUp(0.2)}
             className="text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed"
           >
-            The National Service Scheme is a public service program run by India's Ministry of Youth Affairs and Sports, 
+            The National Service Scheme is a public service program run by India&apos;s Ministry of Youth Affairs and Sports, 
             aimed at developing the personality and civic sense of student volunteers through community service.
           </motion.p>
 

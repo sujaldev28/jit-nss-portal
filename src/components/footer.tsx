@@ -32,10 +32,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[#030712] text-slate-300 border-t border-slate-800">
+    <footer className="w-full bg-neutral-950 text-slate-350 border-t border-border/80">
       
       {/* Top Banner: Accreditations & Partnerships */}
-      <div className="bg-slate-900/50 py-6 border-b border-slate-800/80">
+      <div className="bg-white/[0.02] py-6 border-b border-white/[0.05]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6">
             <span className="text-xs uppercase font-bold tracking-widest text-slate-500">Recognitions</span>
