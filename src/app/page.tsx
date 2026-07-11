@@ -13,7 +13,6 @@ import confetti from "canvas-confetti";
 export default function HomePage() {
   const { pastEvents, news, upcomingObservances } = useNssData();
   const [heroIndex, setHeroIndex] = useState(0);
-  const [showJoinModal, setShowJoinModal] = useState(false);
   const [showParticipateModal, setShowParticipateModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState("");
   const [participantForm, setParticipantForm] = useState({
@@ -577,65 +576,16 @@ export default function HomePage() {
             Participate in nation building and rural service. Inductions are open annually. Get ready to earn incentive marks and build core leadership traits.
           </p>
           <div className="pt-2">
-            <button
-              onClick={() => setShowJoinModal(true)}
-              className="rounded-full bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-xl shadow-accent/20 hover:shadow-accent/45 transition-all hover:scale-105 hover:-translate-y-0.5"
+            <Link
+              href="/join-nss"
+              className="rounded-full bg-accent px-8 py-3.5 text-xs font-bold text-white shadow-xl shadow-accent/20 hover:shadow-accent/45 transition-all hover:scale-105 hover:-translate-y-0.5 inline-block"
             >
-              Enroll Online Application
-            </button>
+              Become Volunteer
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Join NSS Closed Modal */}
-      <AnimatePresence>
-        {showJoinModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-sm"
-            onClick={() => setShowJoinModal(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: "spring", damping: 25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-card border border-border/80 rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl relative"
-            >
-              <button
-                onClick={() => setShowJoinModal(false)}
-                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Close modal"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <div className="flex justify-center">
-                <div className="h-16 w-16 rounded-2xl bg-nss-gold/10 border border-nss-gold/25 flex items-center justify-center">
-                  <Clock className="h-8 w-8 text-nss-gold" />
-                </div>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-2xl font-extrabold text-foreground tracking-tight">Registrations Closed</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  NSS inductions for <strong className="text-foreground">2026–27</strong> are now closed.
-                </p>
-                <p className="text-xs text-muted-foreground/80 leading-relaxed font-medium">
-                  Please wait for the next academic year&apos;s enrollment cycle. New inductions will be announced on this portal.
-                </p>
-              </div>
-              <button
-                onClick={() => setShowJoinModal(false)}
-                className="w-full rounded-2xl bg-accent px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-accent/90 transition-all"
-              >
-                Got it, I&apos;ll wait!
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Event Participation Modal */}
       <AnimatePresence>
