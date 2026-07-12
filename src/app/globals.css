@@ -171,11 +171,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-card-premium {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.5);
-  box-shadow: 0 4px 20px -6px rgba(26, 35, 126, 0.06);
+  border: 1px solid rgba(26, 35, 126, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(26, 35, 126, 0.08);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -336,3 +336,34 @@ a {
 a:visited {
   color: inherit;
 }
+
+/* ════════════════════════════════════════════
+   Red Buttons Text Color Refinement
+   ════════════════════════════════════════════ */
+.bg-accent,
+.bg-destructive,
+.bg-nss-red,
+.bg-nss-red-light,
+.bg-red-500,
+.bg-red-600,
+.bg-red-700,
+[class*="bg-accent"],
+[class*="bg-destructive"],
+[class*="bg-nss-red"] {
+  color: #ffffff !important;
+}
+
+/* Ensure child elements like icons or spans within red buttons are also white if needed */
+.bg-accent *,
+.bg-destructive *,
+.bg-nss-red *,
+.bg-nss-red-light *,
+.bg-red-500 *,
+.bg-red-600 *,
+.bg-red-700 *,
+[class*="bg-accent"] *,
+[class*="bg-destructive"] *,
+[class*="bg-nss-red"] * {
+  color: #ffffff !important;
+}
+

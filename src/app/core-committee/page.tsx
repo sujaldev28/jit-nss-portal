@@ -54,7 +54,7 @@ export interface CardThemeConfig {
   };
 }
 
-export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
+const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
   "nss-maroon": {
     name: "NSS Maroon",
     cardBgClass: {

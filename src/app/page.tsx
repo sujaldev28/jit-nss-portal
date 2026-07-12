@@ -27,7 +27,7 @@ function KonarkWheelBg() {
         className="absolute top-1/2 right-[-10%] lg:right-[-5%] -translate-y-1/2 w-[600px] h-[600px] lg:w-[800px] lg:h-[800px] text-primary"
         viewBox="0 0 800 800"
         fill="none"
-        style={{ opacity: 0.03 }}
+        style={{ opacity: 0.06 }}
       >
         {/* Outer ring */}
         <circle cx="400" cy="400" r="380" stroke="currentColor" strokeWidth="2" />
@@ -69,7 +69,7 @@ function KonarkWheelBg() {
         className="absolute top-[-5%] left-[-5%] w-[300px] h-[300px] text-primary hidden lg:block"
         viewBox="0 0 300 300"
         fill="none"
-        style={{ opacity: 0.025 }}
+        style={{ opacity: 0.05 }}
       >
         <circle cx="150" cy="150" r="140" stroke="currentColor" strokeWidth="1.5" />
         <circle cx="150" cy="150" r="100" stroke="currentColor" strokeWidth="1" />
@@ -113,12 +113,6 @@ const HERO_IMAGES = [
   "/images/gallery/republic day.jpeg",
 ];
 
-/* ─── Floating Info Cards ─────────────────────────── */
-const FLOATING_CARDS = [
-  { label: "7-Day Special Camp", sub: "Annual Residential Camp", color: "bg-accent" },
-  { label: "Blood Donation Drive", sub: "Life-saving Initiative", color: "bg-primary" },
-  { label: "NAAC Accredited", sub: "Quality Education", color: "bg-nss-indigo-light" },
-];
 
 export default function HomePage() {
   const { pastEvents, news, upcomingObservances } = useNssData();
@@ -200,18 +194,69 @@ export default function HomePage() {
               key={heroImageIndex}
               src={HERO_IMAGES[heroImageIndex]}
               alt="JIT NSS Activities"
-              className="w-full h-full object-cover filter brightness-[0.8] dark:brightness-[0.5]"
+              className="w-full h-full object-cover filter brightness-[0.85] dark:brightness-[0.45]"
               initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 0.35, scale: 1 }}
+              animate={{ opacity: 0.48, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.8, ease: "easeInOut" }}
             />
           </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/85 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/70 to-background" />
         </div>
 
         {/* Konark Wheel Background Pattern */}
         <KonarkWheelBg />
+
+        {/* Floating Info Cards for Visual Richness */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
+          {/* Card 1: Left Top */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="absolute left-[3%] top-[24%] hidden xl:flex items-center gap-3.5 p-4 rounded-2xl glass-card-premium animate-float shadow-lg pointer-events-auto max-w-[210px]"
+          >
+            <div className="h-10 w-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center flex-shrink-0">
+              <Tent className="h-5 w-5" />
+            </div>
+            <div className="text-left">
+              <p className="text-xs font-extrabold text-foreground leading-tight">7-Day Special Camp</p>
+              <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">Annual Residential Camp</p>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Right Middle */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
+            className="absolute right-[3%] top-[38%] hidden xl:flex items-center gap-3.5 p-4 rounded-2xl glass-card-premium animate-float-alt shadow-lg pointer-events-auto max-w-[210px]"
+          >
+            <div className="h-10 w-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center flex-shrink-0">
+              <Award className="h-5 w-5" />
+            </div>
+            <div className="text-left">
+              <p className="text-xs font-extrabold text-foreground leading-tight">NAAC Accredited</p>
+              <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">Quality Education</p>
+            </div>
+          </motion.div>
+
+          {/* Card 3: Left Bottom */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1, duration: 0.8 }}
+            className="absolute left-[5%] top-[56%] hidden xl:flex items-center gap-3.5 p-4 rounded-2xl glass-card-premium animate-float-slow shadow-lg pointer-events-auto max-w-[210px]"
+          >
+            <div className="h-10 w-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center flex-shrink-0">
+              <HeartHandshake className="h-5 w-5" />
+            </div>
+            <div className="text-left">
+              <p className="text-xs font-extrabold text-foreground leading-tight">Blood Donation Drive</p>
+              <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">Life-saving Initiative</p>
+            </div>
+          </motion.div>
+        </div>
 
         {/* Subtle top gradient wash */}
         <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-secondary/40 to-transparent dark:from-secondary/20 pointer-events-none" />
@@ -391,7 +436,7 @@ export default function HomePage() {
               Core Ideology
             </span>
             <p className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">Vision & Mission</p>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground leading-relaxed font-semibold">
               We operate under a shared compass of community commitment, youth leadership, and active citizenship.
             </p>
           </div>
@@ -404,7 +449,7 @@ export default function HomePage() {
                   <Eye className="h-6 w-6" />
                 </div>
                 <h3 className="text-2xl font-bold text-foreground">Our Vision</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-medium">
+                <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed font-medium">
                   To nurture socially responsible, compassionate, and dynamic youth who actively contribute to nation-building through sustainable community service.
                 </p>
               </div>
@@ -418,7 +463,7 @@ export default function HomePage() {
                   <Target className="h-6 w-6" />
                 </div>
                 <h3 className="text-2xl font-bold text-foreground">Our Mission</h3>
-                <ul className="space-y-3.5 text-sm text-muted-foreground list-disc pl-4 leading-relaxed font-medium">
+                <ul className="space-y-3.5 text-sm text-slate-600 dark:text-muted-foreground list-disc pl-4 leading-relaxed font-medium">
                   <li>Develop students&apos; personalities through voluntary community service.</li>
                   <li>Promote volunteerism and responsible citizenship values.</li>
                   <li>Foster collaborative leadership, teamwork, and social commitment.</li>
@@ -442,7 +487,7 @@ export default function HomePage() {
                 Verified Notifications
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Official Announcements</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground leading-relaxed font-medium">
                 Get circulars and notifications released by the Jhulelal Institute of Technology NSS Unit office.
               </p>
               <div className="pt-2">
@@ -456,12 +501,12 @@ export default function HomePage() {
               {featuredNews.map((item) => (
                 <div key={item.id} className="bg-card border border-border p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center text-[10px] text-muted-foreground font-bold">
+                    <div className="flex justify-between items-center text-[10px] text-slate-500 dark:text-muted-foreground font-bold">
                       <span>{new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                       <span className="bg-muted px-2.5 py-0.5 rounded text-primary">{item.category}</span>
                     </div>
                     <h4 className="font-bold text-sm sm:text-base text-foreground line-clamp-2 leading-snug">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">{item.content}</p>
+                    <p className="text-xs text-slate-600 dark:text-muted-foreground line-clamp-3 leading-relaxed">{item.content}</p>
                   </div>
                   <div className="pt-4 mt-6 border-t border-muted">
                     <Link href="/news" className="text-xs font-bold text-accent hover:underline flex items-center gap-1">
@@ -483,21 +528,21 @@ export default function HomePage() {
               Incentives
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">Student Volunteer Benefits</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground max-w-xl mx-auto leading-relaxed font-medium">
               Earn academic credits, gain leadership credentials, and develop invaluable project management skills through local social service.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {STUDENT_BENEFITS.map((benefit, i) => (
+            {STUDENT_BENEFITS.map((benefit) => (
               <div 
                 key={benefit.id} 
                 className="glass-card-premium rounded-3xl p-6 flex flex-col justify-between"
               >
-                <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+                <div className="h-10 w-10 rounded-2xl bg-primary/15 dark:bg-primary/10 flex items-center justify-center text-primary dark:text-primary-foreground mb-4">
                   <Award className="h-5 w-5" />
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed font-bold">
+                <p className="text-xs text-slate-900 dark:text-slate-200 leading-relaxed font-extrabold">
                   {benefit.text}
                 </p>
               </div>
@@ -507,8 +552,8 @@ export default function HomePage() {
       </section>
 
       {/* 5. Major Campaigns Tags Panel */}
-      <section className="relative py-20 overflow-hidden bg-mesh-gradient-premium">
-        <div className="absolute inset-0 bg-neutral-950/80 dark:bg-neutral-950/85 z-0" />
+      <section className="relative py-20 overflow-hidden bg-mesh-gradient-premium border-y border-border">
+        <div className="absolute inset-0 bg-background/90 dark:bg-background/92 z-0" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
         
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center space-y-10">
@@ -516,14 +561,14 @@ export default function HomePage() {
             <span className="text-xs font-bold text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 uppercase tracking-widest">
               Flagship Drives
             </span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Official Major Campaigns</h3>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">Official Major Campaigns</h3>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 max-w-4xl mx-auto">
             {MAJOR_CAMPAIGNS.map((campaign, i) => (
               <span 
                 key={i} 
-                className="bg-white/5 border border-white/10 backdrop-blur-md rounded-full px-5 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-default"
+                className="bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 rounded-full px-5 py-2.5 text-xs font-extrabold text-primary dark:text-slate-200 hover:bg-primary/20 dark:hover:bg-white/10 hover:scale-105 transition-all duration-200 cursor-default"
               >
                 {campaign}
               </span>
@@ -567,9 +612,9 @@ export default function HomePage() {
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <h3 className="font-extrabold text-base leading-snug group-hover:text-primary transition-colors">{evt.title}</h3>
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">{evt.description}</p>
+                    <p className="text-xs text-slate-600 dark:text-muted-foreground line-clamp-3 leading-relaxed">{evt.description}</p>
                   </div>
-                  <div className="pt-3 border-t border-muted flex items-center justify-between text-[10px] text-muted-foreground font-semibold">
+                  <div className="pt-3 border-t border-muted flex items-center justify-between text-[10px] text-slate-500 dark:text-muted-foreground font-semibold">
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-accent" />
                       {new Date(evt.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
@@ -594,7 +639,7 @@ export default function HomePage() {
               Village Adoption
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Adopted Villages Focus</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
               NSS volunteers are actively deployed in adopt village communities to run rural education, literacy, hygiene, and cleanliness actions.
             </p>
           </div>
@@ -635,7 +680,7 @@ export default function HomePage() {
               <div key={village.name} className="glass-card-premium p-8 rounded-3xl space-y-6 flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                    <div className="h-10 w-10 bg-primary/15 dark:bg-primary/10 rounded-2xl flex items-center justify-center text-primary dark:text-primary-foreground">
                       <Tent className="h-5 w-5" />
                     </div>
                     <div>
@@ -643,15 +688,15 @@ export default function HomePage() {
                       <p className="text-[10px] text-accent font-bold uppercase tracking-wider">Sarpanch: {village.sarpanch}</p>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-bold">
                     {village.desc}
                   </p>
                 </div>
                 <div className="pt-4 border-t border-border space-y-3">
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wide block">Key Initiatives:</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-900 dark:text-slate-100 tracking-wide block">Key Initiatives:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {village.initiatives.map((init) => (
-                      <span key={init} className="bg-primary/5 text-primary text-[9px] font-bold px-2.5 py-1 rounded-md">
+                      <span key={init} className="bg-primary/10 dark:bg-primary/15 text-primary dark:text-primary-foreground text-[9px] font-extrabold px-2.5 py-1 rounded-md">
                         {init}
                       </span>
                     ))}
@@ -664,16 +709,16 @@ export default function HomePage() {
       </section>
 
       {/* 8. Join Call Banner */}
-      <section className="relative py-24 text-center overflow-hidden bg-mesh-gradient-premium">
-        <div className="absolute inset-0 bg-neutral-950/75 dark:bg-neutral-950/85 z-0" />
+      <section className="relative py-24 text-center overflow-hidden bg-mesh-gradient-premium border-y border-border">
+        <div className="absolute inset-0 bg-background/90 dark:bg-background/92 z-0" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-primary/15 blur-[100px] pointer-events-none" />
         
         <div className="relative z-10 mx-auto max-w-3xl px-4 space-y-8">
           <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/15 border border-accent/20 px-4 py-1.5 rounded-full">
             Get Involved
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-none tracking-tight">Become an NSS Volunteer</h2>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-medium">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground leading-none tracking-tight">Become an NSS Volunteer</h2>
+          <p className="text-slate-700 dark:text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-semibold">
             Participate in nation building and rural service. Inductions are open annually. Get ready to earn incentive marks and build core leadership traits.
           </p>
           <div className="pt-2">
