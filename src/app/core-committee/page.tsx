@@ -38,6 +38,10 @@ export interface CardThemeConfig {
   titleTextClass: string;
   subTextClass: string;
   quoteBoxClass: string;
+  textMainClass: string;
+  textMutedClass: string;
+  quoteTextClass: string;
+  footerTextClass: string;
   canvasColors: {
     primaryAccent: string;
     secondaryAccent: string;
@@ -66,6 +70,10 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     titleTextClass: "text-white font-black",
     subTextClass: "text-rose-200/80",
     quoteBoxClass: "bg-rose-950/20 border border-[#ffd54f]/20 text-rose-100",
+    textMainClass: "text-white",
+    textMutedClass: "text-rose-200/70",
+    quoteTextClass: "text-rose-100",
+    footerTextClass: "text-white/70",
     canvasColors: {
       primaryAccent: "#ffd54f",
       secondaryAccent: "#f43f5e",
@@ -120,10 +128,14 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     cardBorderClass: "border-2 border-blue-500/35 shadow-2xl",
     borderColorClass: "border-blue-400/35",
     badgeClass: "bg-primary/10 border border-primary/30 text-primary",
-    accentTextClass: "text-primary",
+    accentTextClass: "text-blue-450",
     titleTextClass: "text-white font-black",
-    subTextClass: "text-primary/80",
-    quoteBoxClass: "bg-primary/10 border border-primary/20 text-foreground",
+    subTextClass: "text-blue-200/80",
+    quoteBoxClass: "bg-blue-950/20 border border-blue-500/20 text-blue-100",
+    textMainClass: "text-white",
+    textMutedClass: "text-blue-200/70",
+    quoteTextClass: "text-blue-100",
+    footerTextClass: "text-white/70",
     canvasColors: {
       primaryAccent: "#fbbf24",
       secondaryAccent: "#60a5fa",
@@ -178,10 +190,14 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     cardBorderClass: "border-2 border-emerald-500/35 shadow-2xl",
     borderColorClass: "border-emerald-400/35",
     badgeClass: "bg-accent/10 border border-accent/30 text-accent",
-    accentTextClass: "text-accent",
+    accentTextClass: "text-emerald-450",
     titleTextClass: "text-white font-black",
-    subTextClass: "text-accent/80",
-    quoteBoxClass: "bg-accent/10 border border-accent/20 text-foreground",
+    subTextClass: "text-emerald-200/80",
+    quoteBoxClass: "bg-emerald-950/20 border border-emerald-500/20 text-emerald-100",
+    textMainClass: "text-white",
+    textMutedClass: "text-emerald-200/70",
+    quoteTextClass: "text-emerald-100",
+    footerTextClass: "text-white/70",
     canvasColors: {
       primaryAccent: "#34d399",
       secondaryAccent: "#10b981",
@@ -240,6 +256,10 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     titleTextClass: "text-white font-black",
     subTextClass: "text-purple-200/80",
     quoteBoxClass: "bg-purple-950/20 border border-purple-500/20 text-purple-100",
+    textMainClass: "text-white",
+    textMutedClass: "text-purple-200/70",
+    quoteTextClass: "text-purple-100",
+    footerTextClass: "text-white/70",
     canvasColors: {
       primaryAccent: "#c084fc",
       secondaryAccent: "#a855f7",
@@ -298,6 +318,10 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     titleTextClass: "text-slate-900 font-black",
     subTextClass: "text-slate-500",
     quoteBoxClass: "bg-slate-100 border border-slate-200 text-slate-600",
+    textMainClass: "text-slate-800",
+    textMutedClass: "text-slate-500",
+    quoteTextClass: "text-slate-600",
+    footerTextClass: "text-slate-500",
     canvasColors: {
       primaryAccent: "#2563eb",
       secondaryAccent: "#1e293b",
@@ -356,6 +380,10 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     titleTextClass: "text-white font-black",
     subTextClass: "text-zinc-400",
     quoteBoxClass: "bg-zinc-900/40 border border-zinc-800 text-zinc-300",
+    textMainClass: "text-white",
+    textMutedClass: "text-zinc-400",
+    quoteTextClass: "text-zinc-300",
+    footerTextClass: "text-zinc-400",
     canvasColors: {
       primaryAccent: "#facc15",
       secondaryAccent: "#27272a",
@@ -684,7 +712,7 @@ export default function CommitteeRevealPage() {
   const activeThemeConfig = CARD_THEMES[cardTheme] || CARD_THEMES["nss-maroon"];
 
   return (
-    <div className="bg-[#030807] text-slate-100 min-h-screen relative overflow-x-hidden py-16 px-4">
+    <div className="bg-background text-foreground transition-colors duration-300 min-h-screen relative overflow-x-hidden py-16 px-4">
       {/* Dynamic Obsidian & Sage-Teal mesh gradients background */}
       <style>{`
         @keyframes float-particle {
@@ -759,8 +787,8 @@ export default function CommitteeRevealPage() {
                 <span className="inline-flex items-center gap-1.5 bg-accent/10 border border-accent/20 text-accent text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full">
                   <Sparkles className="h-3.5 w-3.5 animate-pulse" /> Official Appointment Ceremony
                 </span>
-                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none font-heading">
-                  OFFICIAL STUDENT COMMITTEE REVEAL 2026–27
+                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground leading-none font-heading">
+                  OFFICIAL NSS CORE COMMITTEE 2026–27
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium">
                   Search your name to discover your official role in the JIT NSS Student Committee.
@@ -772,34 +800,29 @@ export default function CommitteeRevealPage() {
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
                 
                 <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-white tracking-tight">Identity Search</h3>
+                  <h3 className="text-lg font-bold text-foreground dark:text-white tracking-tight">Identity Search</h3>
                   <p className="text-xs text-muted-foreground">Type your name exactly as specified in JIT enrollment databases.</p>
                 </div>
 
                 <div className="relative" ref={dropdownRef}>
                   <div className="flex items-center bg-muted/50 border border-border/80 focus-within:border-accent rounded-2xl px-4 py-3.5 transition-colors">
-                    <Search className="h-5 w-5 text-muted-foreground mr-3" />
-                    <input
-                      ref={inputRef}
+                    <Search className="h-5 w-5 text-accent mr-3 flex-shrink-0" />
+                    <input 
                       type="text"
-                      placeholder="Enter Your Full Name"
                       value={searchQuery}
-                      onChange={(e) => {
-                        setSearchQuery(e.target.value);
-                        setShowDropdown(true);
-                        setSelectedIndex(-1);
-                      }}
-                      onFocus={() => setShowDropdown(true)}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="e.g. Sujal Dev"
+                      className="bg-transparent border-0 outline-none text-foreground dark:text-white w-full text-sm font-semibold placeholder:text-muted-foreground focus:ring-0"
                       onKeyDown={handleKeyDown}
-                      className="bg-transparent border-none text-white focus:outline-none w-full text-sm font-semibold placeholder:text-muted-foreground/60"
+                      onFocus={() => setShowDropdown(true)}
                     />
                     {searchQuery && (
-                      <button 
+                      <button
                         onClick={() => {
                           setSearchQuery("");
                           setSelectedIndex(-1);
                         }}
-                        className="text-muted-foreground hover:text-white"
+                        className="text-muted-foreground hover:text-foreground dark:hover:text-white"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -813,14 +836,14 @@ export default function CommitteeRevealPage() {
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 5 }}
-                        className="absolute left-0 right-0 mt-2 bg-[#040c0b] border border-border rounded-2xl max-h-48 overflow-y-auto z-50 shadow-2xl text-left"
+                        className="absolute left-0 right-0 mt-2 bg-card border border-border rounded-2xl max-h-48 overflow-y-auto z-50 shadow-2xl text-left"
                       >
                         {filteredSuggestions.map((member, i) => (
                           <button
                             key={member.id}
                             onClick={() => handleSelectMember(member)}
-                            className={`w-full px-4 py-3.5 text-xs text-left font-bold text-white border-b border-border/20 last:border-none flex items-center justify-between transition-colors ${
-                              i === selectedIndex ? "bg-accent" : "hover:bg-muted"
+                            className={`w-full px-4 py-3.5 text-xs text-left font-bold text-foreground dark:text-white border-b border-border/20 last:border-none flex items-center justify-between transition-colors cursor-pointer ${
+                              i === selectedIndex ? "bg-accent text-white" : "hover:bg-muted"
                             }`}
                           >
                             <span>{member.name}</span>
@@ -908,7 +931,7 @@ export default function CommitteeRevealPage() {
                 <motion.h2 
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent uppercase tracking-tight font-heading"
+                  className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accent via-primary to-accent uppercase tracking-tight font-heading"
                 >
                   🎉 CONGRATULATIONS!
                 </motion.h2>
@@ -942,13 +965,13 @@ export default function CommitteeRevealPage() {
                         </div>
                         
                         <div className="space-y-0.5">
-                          <h2 className="text-[11px] font-extrabold tracking-wider uppercase">
+                          <h2 className={`text-[11px] font-extrabold tracking-wider uppercase ${activeThemeConfig.textMainClass}`}>
                             Jhulelal Institute of Technology
                           </h2>
                           <p className={`text-[9px] uppercase font-bold tracking-widest ${activeThemeConfig.accentTextClass}`}>
                             National Service Scheme (NSS) Unit
                           </p>
-                          <p className={`text-[8px] font-semibold opacity-85 ${activeThemeConfig.subTextClass}`}>
+                          <p className={`text-[8px] font-semibold opacity-85 ${activeThemeConfig.textMutedClass}`}>
                             Not Me But You
                           </p>
                         </div>
@@ -983,7 +1006,7 @@ export default function CommitteeRevealPage() {
                           
                           {/* Visual separation of designation from Department & Year */}
                           <div className="pt-1.5 space-y-0.5">
-                            <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-wider">
+                            <p className={`text-[9px] font-semibold uppercase tracking-wider ${activeThemeConfig.textMutedClass}`}>
                               {customDept || "Computer Science & Engineering"}
                             </p>
                             <p className={`text-[9px] font-bold ${activeThemeConfig.accentTextClass}`}>
@@ -998,13 +1021,13 @@ export default function CommitteeRevealPage() {
                         <h4 className={`text-[10px] font-black uppercase tracking-wider ${activeThemeConfig.accentTextClass}`}>
                           Congratulations!
                         </h4>
-                        <p className="text-[9px] leading-relaxed text-foreground/90">
+                        <p className={`text-[9px] leading-relaxed ${activeThemeConfig.quoteTextClass}`}>
                           You have been appointed as <span className={`font-extrabold ${activeThemeConfig.accentTextClass}`}>{selectedMember.position.replace(/\s*\(\d+(?:st|nd|rd|th)\s+Year\)/i, "")}</span> of the Jhulelal Institute of Technology NSS Unit for the academic year 2026–27. Your dedication, leadership, and commitment to community service have earned you this responsibility. We wish you a successful and impactful tenure as you uphold the values of the National Service Scheme.
                         </p>
                       </div>
 
                       {/* Footer */}
-                      <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[8px] sm:text-[9px] font-bold uppercase tracking-wider opacity-75 relative z-10">
+                      <div className={`border-t border-white/10 pt-3 flex items-center justify-between text-[8px] sm:text-[9px] font-bold uppercase tracking-wider opacity-75 relative z-10 ${activeThemeConfig.footerTextClass}`}>
                         <span>Tenure 2026-27</span>
                         <span className={activeThemeConfig.accentTextClass}>JIT NSS UNIT</span>
                       </div>
@@ -1259,10 +1282,10 @@ export default function CommitteeRevealPage() {
         {/* Directory Listing section (browse complete committee) */}
         <div className="space-y-12">
           <div className="text-center space-y-2">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white uppercase tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-foreground dark:text-white uppercase tracking-tight">
               Explore the Entire Committee
             </h2>
-                        <p className="text-xs text-slate-400 mb-6">
+            <p className="text-xs text-muted-foreground dark:text-slate-400 mb-6">
               Browse the officially designated leaders serving JIT NSS for the academic year 2026–27.
             </p>
             <div className="pt-4 flex justify-center">
@@ -1292,23 +1315,23 @@ export default function CommitteeRevealPage() {
                     <motion.div
                       key={leader.id}
                       whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-accent/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(var(--accent-rgb),0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
+                      className="border border-accent/40 rounded-3xl p-6 bg-card dark:bg-white/[0.02] hover:bg-muted/40 dark:hover:bg-white/[0.05] transition-all duration-350 shadow-md text-center relative overflow-hidden w-full max-w-[280px]"
                     >
                       <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
-                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-accent overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
+                      <div className="h-24 w-24 bg-muted dark:bg-slate-800 rounded-full border-2 border-accent overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
                         <img 
                           src={leader.photo} 
                           alt={leader.name} 
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <h4 className="font-extrabold text-base text-white mb-1">
+                      <h4 className="font-extrabold text-base text-foreground dark:text-white mb-1">
                         {leader.name}
                       </h4>
                       <p className="text-[11px] font-extrabold text-accent uppercase mb-3">
                         {leader.position}
                       </p>
-                      <a href={`mailto:${leader.email}`} className="text-[10px] text-slate-400 hover:text-white transition-colors">
+                      <a href={`mailto:${leader.email}`} className="text-[10px] text-muted-foreground dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors">
                         {leader.email}
                       </a>
                     </motion.div>
@@ -1327,17 +1350,17 @@ export default function CommitteeRevealPage() {
                     <div key={member.id} className="w-full max-w-sm">
                       <motion.div
                         whileHover={{ y: -3, scale: 1.02 }}
-                        className="border border-accent/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
+                        className="border border-accent/35 rounded-3xl p-8 bg-card dark:bg-white/[0.03] hover:bg-muted/40 dark:hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
                       >
                         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
                         <MemberAvatar name={member.name} />
-                        <h4 className="font-extrabold text-lg text-white mb-1">
+                        <h4 className="font-extrabold text-lg text-foreground dark:text-white mb-1">
                           {member.name}
                         </h4>
                         <p className="text-xs font-extrabold text-accent uppercase mb-3">
                           {member.position}
                         </p>
-                        <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
+                        <p className="text-[11px] text-muted-foreground dark:text-slate-400 leading-relaxed font-medium">
                           {member.description}
                         </p>
                       </motion.div>
@@ -1359,16 +1382,16 @@ export default function CommitteeRevealPage() {
                     <motion.div
                       key={member.id}
                       whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-white/10 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-xl text-center"
+                      className="border border-border dark:border-white/10 rounded-3xl p-6 bg-card dark:bg-white/[0.02] hover:bg-muted/40 dark:hover:bg-white/[0.04] transition-all duration-350 shadow-xl text-center"
                     >
                       <MemberAvatar name={member.name} />
-                      <h4 className="font-extrabold text-base text-white mb-1">
+                      <h4 className="font-extrabold text-base text-foreground dark:text-white mb-1">
                         {member.name}
                       </h4>
                       <p className="text-[11px] font-extrabold text-accent uppercase mb-3">
                         {member.position}
                       </p>
-                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                      <p className="text-[10px] text-muted-foreground dark:text-slate-400 leading-relaxed font-medium">
                         {member.description}
                       </p>
                     </motion.div>
@@ -1394,18 +1417,18 @@ export default function CommitteeRevealPage() {
                     <motion.div
                       key={member.id}
                       whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-white/5 rounded-3xl p-6 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-350 shadow-lg flex flex-col justify-between text-center"
+                      className="border border-border dark:border-white/5 rounded-3xl p-6 bg-card dark:bg-white/[0.015] hover:bg-muted/40 dark:hover:bg-white/[0.03] transition-all duration-350 shadow-lg flex flex-col justify-between text-center"
                     >
                       <div className="space-y-1">
                         <MemberAvatar name={member.name} />
-                        <h4 className="font-extrabold text-sm text-white mb-1">
+                        <h4 className="font-extrabold text-sm text-foreground dark:text-white mb-1">
                           {member.name}
                         </h4>
                         <p className="text-[10px] font-extrabold text-accent uppercase mb-3">
                           {member.position}
                         </p>
                       </div>
-                      <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
+                      <p className="text-[10px] text-muted-foreground dark:text-slate-400 leading-relaxed font-medium">
                         {member.description}
                       </p>
                     </motion.div>
@@ -1439,18 +1462,18 @@ export default function CommitteeRevealPage() {
                       <motion.div
                         key={member.id}
                         whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-accent/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                        className="border border-border hover:border-accent/30 dark:border-white/5 rounded-2xl p-5 bg-card dark:bg-white/[0.02] hover:bg-muted/40 dark:hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
                       >
                         <div className="space-y-1 w-full">
                           <MemberAvatar name={member.name} />
-                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                          <h4 className="font-extrabold text-sm text-foreground dark:text-white transition-colors">
                             {member.name}
                           </h4>
                           <p className="text-[10px] font-extrabold text-accent uppercase mt-1 mb-2">
                             {member.position}
                           </p>
                         </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                        <p className="text-[10px] text-muted-foreground dark:text-slate-400 leading-relaxed font-semibold">
                           {member.description}
                         </p>
                       </motion.div>
@@ -1469,7 +1492,7 @@ export default function CommitteeRevealPage() {
 
               return (
                 <div key={category} className="space-y-4 mt-8">
-                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-accent border-b border-white/5 pb-2">
+                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-accent border-b border-border dark:border-white/5 pb-2">
                     {category} ({members.length})
                   </h3>
 
@@ -1478,18 +1501,18 @@ export default function CommitteeRevealPage() {
                       <motion.div
                         key={member.id}
                         whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-accent/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                        className="border border-border hover:border-accent/30 dark:border-white/5 rounded-2xl p-5 bg-card dark:bg-white/[0.02] hover:bg-muted/40 dark:hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
                       >
                         <div className="space-y-1 w-full">
                           <MemberAvatar name={member.name} />
-                          <h4 className="font-extrabold text-sm text-white transition-colors">
+                          <h4 className="font-extrabold text-sm text-foreground dark:text-white transition-colors">
                             {member.name}
                           </h4>
                           <p className="text-[10px] font-extrabold text-accent uppercase mt-1 mb-2">
                             {member.position}
                           </p>
                         </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
+                        <p className="text-[10px] text-muted-foreground dark:text-slate-400 leading-relaxed font-semibold">
                           {member.description}
                         </p>
                       </motion.div>

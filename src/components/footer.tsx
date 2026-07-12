@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, ExternalLink, ShieldCheck, Heart } from "lucide-react";
+import { Mail, Phone, MapPin, ExternalLink, ShieldCheck, Heart, Instagram, Facebook, Linkedin, Twitter } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -25,10 +25,18 @@ export default function Footer() {
 
   const portals = [
     { name: "Certificate Verification", href: "/certificates-verification" },
-    { name: "Camp Reports Archive", href: "/camp-reports" },
-    { name: "Downloads & Forms", href: "/downloads" },
-    { name: "Latest Circulars", href: "/news" },
+    { name: "Camp Reports", href: "/camp-reports", comingSoon: true },
+    { name: "Downloads Center", href: "/downloads", comingSoon: true },
+    { name: "News & Bulletins", href: "/news", comingSoon: true },
     { name: "Contact & Support", href: "/contact" }
+  ];
+
+  const socialLinks = [
+    { label: "JIT Instagram", url: "https://www.instagram.com/jitnagpur/", icon: Instagram },
+    { label: "NSS Instagram", url: "https://www.instagram.com/nss_jitnagpur/", icon: Instagram },
+    { label: "JIT Facebook", url: "https://www.facebook.com/JITNAGPUR/", icon: Facebook },
+    { label: "JIT LinkedIn", url: "https://in.linkedin.com/school/jhulelal-institute-of-technology-lonara/", icon: Linkedin },
+    { label: "JIT X", url: "https://x.com/JIT_Nagpur", icon: Twitter }
   ];
 
   return (
@@ -49,11 +57,28 @@ export default function Footer() {
             <p className="text-xs text-muted-foreground leading-relaxed">
               Serving the community, building leaders. The JIT NSS Unit instills social consciousness and civic responsibilities in students through voluntary services.
             </p>
-            <div className="flex gap-3">
-              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-primary hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="Facebook">F</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-accent hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="YouTube">Y</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-primary hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="Instagram">I</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-accent hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="WhatsApp">W</a>
+            
+            {/* Official Social Links with brand icons and labels underneath */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              {socialLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center gap-1.5 group cursor-pointer"
+                  >
+                    <div className="h-9 w-9 rounded-xl bg-muted border border-border flex items-center justify-center text-muted-foreground group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                      <Icon className="h-4.5 w-4.5" />
+                    </div>
+                    <span className="text-[9px] font-bold text-muted-foreground tracking-wider group-hover:text-primary transition-colors text-center max-w-[70px] leading-tight">
+                      {link.label}
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -76,14 +101,26 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Portals & Info</h3>
             <ul className="space-y-2 text-xs">
-              {portals.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
-                    <span className="h-1 w-1 rounded-full bg-primary"></span>
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+              {portals.map((link) => {
+                const handleClick = (e: React.MouseEvent) => {
+                  if (link.comingSoon) {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent("show-coming-soon"));
+                  }
+                };
+                return (
+                  <li key={link.name}>
+                    <Link
+                      href={link.comingSoon ? "#" : link.href}
+                      onClick={handleClick}
+                      className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span className="h-1 w-1 rounded-full bg-primary"></span>
+                      {link.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

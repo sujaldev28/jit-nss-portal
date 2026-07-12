@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   Flag, Heart, Users, CheckCircle, Shield,
-  Calendar, Landmark, BookOpen, Globe, Sun, Star
+  Calendar, Landmark, BookOpen, Globe, Sun, Star, Award
 } from "lucide-react";
 
 const fadeUp = (delay = 0) => ({
@@ -123,12 +123,12 @@ export default function AboutNssPage() {
               At JIT Nagpur, the NSS Unit transforms engineering students into empathetic leaders by placing them directly in rural communities, government schools, and public health campaigns.
             </p>
           </div>
-          <div className="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl">
+          <div className="bg-card dark:bg-slate-900 rounded-2xl p-6 border border-border dark:border-slate-800 space-y-4 shadow-xl">
             <p className="text-[10px] uppercase font-bold tracking-widest text-accent">The Founding Philosophy</p>
-            <blockquote className="text-sm italic text-slate-300 leading-relaxed border-l-2 border-accent pl-4">
+            <blockquote className="text-sm italic text-foreground/80 dark:text-slate-300 leading-relaxed border-l-2 border-accent pl-4">
               &ldquo;The best way to find yourself is to lose yourself in the service of others.&rdquo;
             </blockquote>
-            <p className="text-[10px] text-slate-400 font-bold">&mdash; Mahatma Gandhi</p>
+            <p className="text-[10px] text-muted-foreground dark:text-slate-400 font-bold">&mdash; Mahatma Gandhi</p>
           </div>
         </div>
 
@@ -167,13 +167,13 @@ export default function AboutNssPage() {
         </div>
 
         {/* The NSS Symbol & Badge */}
-        <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6 text-white">
+        <div className="bg-card dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-border dark:border-slate-800 space-y-6 text-foreground dark:text-white transition-colors duration-300">
           <div className="flex items-center gap-2">
             <Sun className="h-5 w-5 text-accent" />
             <span className="text-[10px] uppercase font-extrabold tracking-widest text-accent">The NSS Symbol</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <div className="space-y-3 text-xs text-muted-foreground dark:text-slate-300 leading-relaxed">
               <p>
                 The symbol of the National Service Scheme is based on the giant Rath Wheel of the world-famous Konark Sun Temple (Orissa, India). The wheel signifies the continuous cycle of creation and preservation, indicating the steady striving of the youth for social transformation and upliftment.
               </p>

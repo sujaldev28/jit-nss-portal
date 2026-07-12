@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Calendar, FileText, Bell, Inbox, Filter, Clock } from "lucide-react";
+import { Search, Calendar, FileText, Bell, Inbox, Filter, Clock, ExternalLink } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 
 export default function NewsPage() {

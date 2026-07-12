@@ -27,23 +27,23 @@ export default function AchievementsPage() {
         </div>
 
         {/* Counter Summary */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-[#0c1220] to-[#060b19] opacity-95 z-0" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-muted dark:bg-slate-900 text-foreground dark:text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden transition-colors duration-300">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1a237e]/5 to-[#e8eaf6]/25 dark:from-primary/95 dark:via-[#0c1220] dark:to-[#060b19] opacity-95 z-0" />
           
-          <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
+          <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-border dark:border-white/10 pb-4 sm:pb-0">
             <Trophy className="h-8 w-8 text-accent mx-auto" />
-            <h3 className="text-2xl font-extrabold text-white">Registered</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Under RTMNU Nagpur</p>
+            <h3 className="text-2xl font-extrabold text-foreground dark:text-white">Registered</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground dark:text-slate-300">Under RTMNU Nagpur</p>
           </div>
-          <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
+          <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-border dark:border-white/10 pb-4 sm:pb-0">
             <UserCheck className="h-8 w-8 text-accent mx-auto" />
-            <h3 className="text-2xl font-extrabold text-white">100 Students</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Official Volunteer Strength</p>
+            <h3 className="text-2xl font-extrabold text-foreground dark:text-white">100 Students</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground dark:text-slate-300">Official Volunteer Strength</p>
           </div>
           <div className="relative z-10 text-center space-y-2">
             <ShieldCheck className="h-8 w-8 text-accent mx-auto" />
-            <h3 className="text-2xl font-extrabold text-white">Autonomous</h3>
-            <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Jhulelal Institute of Technology</p>
+            <h3 className="text-2xl font-extrabold text-foreground dark:text-white">Autonomous</h3>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground dark:text-slate-300">Jhulelal Institute of Technology</p>
           </div>
         </div>
 

@@ -23,6 +23,9 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
+    const handleComingSoon = () => setShowComingSoon(true);
+    window.addEventListener("show-coming-soon", handleComingSoon);
+    return () => window.removeEventListener("show-coming-soon", handleComingSoon);
   }, []);
 
   // Close menus on path change

@@ -33,7 +33,7 @@ const AnimatedCounter = ({ end, duration = 2, suffix = "" }: { end: number, dura
   }, [isInView, end, duration]);
 
   return (
-    <span ref={ref} className="font-extrabold text-white">
+    <span ref={ref} className="font-extrabold text-foreground">
       {count}{suffix}
     </span>
   );

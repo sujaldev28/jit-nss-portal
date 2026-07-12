@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   ShieldCheck, ShieldAlert, Search, Download, Printer, 
-  Award, QrCode, FileCheck, CheckCircle2, Clock 
+  Award, QrCode, FileCheck, CheckCircle2, Clock, XCircle 
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import { Certificate } from "@/lib/data/db";
@@ -89,7 +89,7 @@ export default function CertificateVerificationPage() {
               {result ? (
                 <div className="space-y-6">
                   <div className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center gap-3 text-primary print:hidden">
-                    <CheckCircle className="h-5 w-5 flex-shrink-0" />
+                    <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
                     <p className="text-xs font-semibold">
                       Certificate Verified. Found valid record matching institutional archives.
                     </p>

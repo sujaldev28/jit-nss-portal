@@ -200,14 +200,14 @@ export default function HomePage() {
               key={heroImageIndex}
               src={HERO_IMAGES[heroImageIndex]}
               alt="JIT NSS Activities"
-              className="w-full h-full object-cover filter brightness-[0.35] dark:brightness-[0.2]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.16 }}
+              className="w-full h-full object-cover filter brightness-[0.8] dark:brightness-[0.5]"
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 0.35, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.5 }}
+              transition={{ duration: 1.8, ease: "easeInOut" }}
             />
           </AnimatePresence>
-          <div className="absolute inset-0 bg-background/85 dark:bg-background/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/85 to-background" />
         </div>
 
         {/* Konark Wheel Background Pattern */}
