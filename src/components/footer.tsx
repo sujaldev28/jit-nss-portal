@@ -32,9 +32,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-neutral-950 text-slate-300 border-t border-border/80">
-      
-
+    <footer className="w-full bg-card/60 dark:bg-[#0c1220] text-foreground border-t border-border transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           
@@ -44,29 +42,29 @@ export default function Footer() {
               <img src="/images/logos/jit.png" alt="JIT Logo" className="h-10 w-10 object-contain" />
               <img src="/images/logos/nss.png" alt="NSS Logo" className="h-10 w-10 object-contain" />
               <div>
-                <h3 className="font-bold text-white tracking-wider text-sm">JIT NSS UNIT</h3>
-                <p className="text-[10px] text-slate-500">Not Me But You</p>
+                <h3 className="font-bold text-foreground tracking-wider text-sm">JIT NSS UNIT</h3>
+                <p className="text-[10px] text-muted-foreground">Not Me But You</p>
               </div>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Serving the community, building leaders. The JIT NSS Unit instills social consciousness and civic responsibilities in students through voluntary services.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="h-8 w-8 rounded-full bg-slate-800 hover:bg-nss-blue hover:text-white transition-colors flex items-center justify-center" aria-label="Facebook">F</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-slate-800 hover:bg-nss-red hover:text-white transition-colors flex items-center justify-center" aria-label="YouTube">Y</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-slate-800 hover:bg-pink-600 hover:text-white transition-colors flex items-center justify-center" aria-label="Instagram">I</a>
-              <a href="#" className="h-8 w-8 rounded-full bg-slate-800 hover:bg-emerald-600 hover:text-white transition-colors flex items-center justify-center" aria-label="WhatsApp">W</a>
+              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-primary hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="Facebook">F</a>
+              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-accent hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="YouTube">Y</a>
+              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-primary hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="Instagram">I</a>
+              <a href="#" className="h-8 w-8 rounded-full bg-muted hover:bg-accent hover:text-white transition-colors flex items-center justify-center text-xs font-bold" aria-label="WhatsApp">W</a>
             </div>
           </div>
 
           {/* Column 2: Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Quick Navigation</h3>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Quick Navigation</h3>
             <ul className="space-y-2 text-xs">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
-                    <span className="h-1 w-1 rounded-full bg-nss-red"></span>
+                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
+                    <span className="h-1 w-1 rounded-full bg-accent"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -76,12 +74,12 @@ export default function Footer() {
 
           {/* Column 3: Portals & Resources */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Portals & Info</h3>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Portals & Info</h3>
             <ul className="space-y-2 text-xs">
               {portals.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
-                    <span className="h-1 w-1 rounded-full bg-nss-blue"></span>
+                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
+                    <span className="h-1 w-1 rounded-full bg-primary"></span>
                     {link.name}
                   </Link>
                 </li>
@@ -91,26 +89,26 @@ export default function Footer() {
 
           {/* Column 4: Address / Official External Link */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Contact Info</h3>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Contact Info</h3>
             <ul className="space-y-3 text-xs">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-nss-red flex-shrink-0 mt-0.5" />
-                <span className="text-slate-400">
+                <MapPin className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
+                <span className="text-muted-foreground">
                   Jhulelal Institute of Technology, Lonara, off Koradi Road, Nagpur, Maharashtra 441111.
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-nss-blue flex-shrink-0" />
-                <span className="text-slate-400">+91 92847 47863, 0712-2668233</span>
+                <Phone className="h-4 w-4 text-primary flex-shrink-0" />
+                <span className="text-muted-foreground">+91 92847 47863, 0712-2668233</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-nss-gold flex-shrink-0" />
-                <span className="text-slate-400">nss@jitnagpur.edu.in</span>
+                <Mail className="h-4 w-4 text-accent flex-shrink-0" />
+                <span className="text-muted-foreground">nss@jitnagpur.edu.in</span>
               </li>
             </ul>
 
-            <div className="pt-2 border-t border-slate-800">
-              <h4 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2">Government Links</h4>
+            <div className="pt-2 border-t border-border">
+              <h4 className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Government Links</h4>
               <div className="grid grid-cols-2 gap-1.5 text-[10px]">
                 {officialLinks.map((link) => (
                   <a 
@@ -118,7 +116,7 @@ export default function Footer() {
                     href={link.url} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="hover:text-white text-slate-400 flex items-center gap-0.5"
+                    className="hover:text-primary text-muted-foreground flex items-center gap-0.5 transition-colors"
                   >
                     {link.name}
                     <ExternalLink className="h-2.5 w-2.5" />
@@ -130,15 +128,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright and Credits */}
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <div>
             &copy; {currentYear} JIT NSS Unit. All Rights Reserved. Designed & Developed for Jhulelal Institute of Technology.
           </div>
           <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-slate-400">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-400">Terms of Use</Link>
-            <span className="flex items-center gap-0.5 text-slate-600">
-              Made with <Heart className="h-3 w-3 text-red-500 fill-red-500" /> by NSS Tech Team
+            <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">Terms of Use</Link>
+            <span className="flex items-center gap-0.5 text-muted-foreground/80">
+              Made with <Heart className="h-3 w-3 text-accent fill-accent" /> by NSS Tech Team
             </span>
           </div>
         </div>

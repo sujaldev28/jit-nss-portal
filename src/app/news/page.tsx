@@ -27,9 +27,9 @@ export default function NewsPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
-        <div className="text-center space-y-4">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Announcements Board
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Dispatches
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
             News & Notifications
@@ -58,9 +58,9 @@ export default function NewsPage() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+                className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
                   activeCategory === cat 
-                    ? "bg-nss-blue text-white shadow-sm" 
+                    ? "bg-primary text-white shadow-md" 
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
                 }`}
               >
@@ -83,18 +83,18 @@ export default function NewsPage() {
                 className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
               >
                 {item.isFeatured && (
-                  <div className="absolute top-0 right-0 bg-nss-red text-white text-[8px] uppercase tracking-widest font-extrabold px-3 py-1 rounded-bl-lg">
-                    Featured
+                  <div className="absolute top-0 right-0 bg-accent text-white text-[8px] uppercase tracking-widest font-extrabold px-3 py-1 rounded-bl-lg shadow">
+                    Urgent Bulletin
                   </div>
                 )}
 
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted-foreground font-semibold">
-                    <span className="bg-nss-blue/15 text-nss-blue dark:text-blue-400 px-2.5 py-0.5 rounded-full uppercase">
+                  <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
+                    <span className="bg-primary/15 text-primary px-2.5 py-0.5 rounded-full uppercase">
                       {item.category}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-nss-red" />
+                    <span className="flex items-center gap-1 font-semibold text-[11px]">
+                      <Calendar className="h-3.5 w-3.5 text-accent" />
                       {new Date(item.date).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "long",
@@ -114,17 +114,12 @@ export default function NewsPage() {
 
                   {item.fileUrl && (
                     <div className="pt-4 border-t border-muted flex items-center justify-between">
-                      <a
-                        href="#"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          alert(`Attachment download started: ${item.fileUrl}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-nss-blue hover:underline dark:text-blue-400"
+                      <button
+                        onClick={() => alert(`Full article view for "${item.title}" will open when complete article text is published.`)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline cursor-pointer"
                       >
-                        <FileText className="h-4 w-4" />
-                        Download Official Notification Circular (PDF)
-                      </a>
+                        Read Full Dispatch <ExternalLink className="h-3 w-3" />
+                      </button>
                     </div>
                   )}
                 </div>

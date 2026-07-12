@@ -15,7 +15,7 @@ export default function AchievementsPage() {
         
         {/* Header */}
         <div className="text-center space-y-4">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
             Unit Honors
           </span>
           <h1 className="text-4xl font-extrabold text-foreground">
@@ -28,20 +28,20 @@ export default function AchievementsPage() {
 
         {/* Counter Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-nss-blue to-[#060b19] opacity-95 z-0" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-[#0c1220] to-[#060b19] opacity-95 z-0" />
           
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
-            <Trophy className="h-8 w-8 text-nss-gold mx-auto" />
+            <Trophy className="h-8 w-8 text-accent mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">Registered</h3>
             <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Under RTMNU Nagpur</p>
           </div>
           <div className="relative z-10 text-center space-y-2 border-b sm:border-b-0 sm:border-r border-white/10 pb-4 sm:pb-0">
-            <UserCheck className="h-8 w-8 text-nss-gold mx-auto" />
+            <UserCheck className="h-8 w-8 text-accent mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">100 Students</h3>
             <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Official Volunteer Strength</p>
           </div>
           <div className="relative z-10 text-center space-y-2">
-            <ShieldCheck className="h-8 w-8 text-nss-gold mx-auto" />
+            <ShieldCheck className="h-8 w-8 text-accent mx-auto" />
             <h3 className="text-2xl font-extrabold text-white">Autonomous</h3>
             <p className="text-[10px] uppercase font-bold tracking-widest text-slate-300">Jhulelal Institute of Technology</p>
           </div>
@@ -50,7 +50,7 @@ export default function AchievementsPage() {
         {/* Incentive Marks Section */}
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-nss-red">Incentives</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-accent">Incentives</span>
             <h2 className="text-2xl font-extrabold text-foreground">University Incentive Marks</h2>
           </div>
 
@@ -58,10 +58,10 @@ export default function AchievementsPage() {
             {incentiveMarks.map((m, i) => (
               <div 
                 key={m.id}
-                className="bg-card border-2 border-nss-blue/20 rounded-2xl p-6 shadow-sm hover:border-nss-blue transition-colors flex flex-col justify-between"
+                className="bg-card border-2 border-primary/20 rounded-2xl p-6 shadow-sm hover:border-primary transition-colors flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="h-10 w-10 rounded-xl bg-nss-blue/10 flex items-center justify-center text-nss-blue dark:text-blue-400">
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                     <Award className="h-5 w-5" />
                   </div>
                   <h3 className="font-extrabold text-base text-foreground leading-snug">
@@ -72,7 +72,7 @@ export default function AchievementsPage() {
                   </p>
                 </div>
                 
-                <span className="text-[10px] font-bold text-nss-red uppercase tracking-widest block mt-6">
+                <span className="text-[10px] font-bold text-accent uppercase tracking-widest block mt-6">
                   Endorsed by RTMNU Nagpur
                 </span>
               </div>
@@ -83,14 +83,14 @@ export default function AchievementsPage() {
         {/* Other Benefits */}
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-nss-blue dark:text-blue-400">Self-Growth</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">Self-Growth</span>
             <h2 className="text-2xl font-extrabold text-foreground">Volunteer Skill Merit</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {skillsBenefits.map((item) => (
               <div key={item.id} className="bg-card border border-border rounded-xl p-4 flex gap-3 items-start">
-                <Star className="h-4.5 w-4.5 text-nss-gold flex-shrink-0 mt-0.5" />
+                <Star className="h-4.5 w-4.5 text-accent flex-shrink-0 mt-0.5" />
                 <p className="text-xs text-muted-foreground leading-relaxed font-semibold">
                   {item.text}
                 </p>

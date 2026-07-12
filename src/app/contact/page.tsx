@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as zod from "zod";
-import { Mail, Phone, MapPin, Clock, MessageSquare, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageSquare, Send, CheckCircle, AlertCircle, ExternalLink } from "lucide-react";
 
 // Form Validation Schema
 const contactSchema = zod.object({
@@ -46,8 +46,8 @@ export default function ContactPage() {
         
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Office Contacts
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Help Desk
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
             Contact JIT NSS Unit
@@ -66,31 +66,43 @@ export default function ContactPage() {
               <h2 className="text-lg font-bold text-foreground">Office Contact Details</h2>
               
               <ul className="space-y-4 text-xs text-muted-foreground">
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-nss-red flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Address</h3>
-                    <p className="leading-relaxed">
-                      Jhulelal Institute of Technology, Kh. No. 68/1/2/3/72, Off Koradi Road, Lonara, Nagpur &ndash; 441111, Maharashtra, India.
+                <div className="flex items-start gap-4">
+                  <div className="bg-muted p-2.5 rounded-xl">
+                    <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-sm text-foreground">NSS Office Location</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Room 104, Admin Block, Jhulelal Institute of Technology (JIT),<br />
+                      Off Koradi Road, Lonara, Nagpur – 441111, Maharashtra, India.
                     </p>
                   </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-nss-gold flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Email Address</h3>
-                    <a href="mailto:nss@jitnagpur.edu.in" className="leading-relaxed hover:underline text-nss-blue dark:text-blue-400 font-semibold">
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="bg-muted p-2.5 rounded-xl">
+                    <Mail className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-sm text-foreground">Official Email Enquiries</h3>
+                    <a href="mailto:nss@jitnagpur.edu.in" className="leading-relaxed hover:underline text-primary font-semibold text-xs">
                       nss@jitnagpur.edu.in
                     </a>
                   </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-nss-blue flex-shrink-0 mt-0.5 dark:text-blue-400" />
-                  <div>
-                    <h3 className="font-bold text-foreground mb-0.5">Office Hours</h3>
-                    <p className="leading-relaxed">Monday &ndash; Friday: 09:30 AM &ndash; 04:30 PM (Closed on Saturdays & Sundays)</p>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="bg-muted p-2.5 rounded-xl">
+                    <Clock className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                   </div>
-                </li>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-sm text-foreground">Office Operating Hours</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Monday to Friday: 10:00 AM – 4:30 PM (IST)<br />
+                      Saturday: 10:00 AM – 1:30 PM (Closed on Sundays & Public Holidays)
+                    </p>
+                  </div>
+                </div>
               </ul>
 
               <div className="pt-4 border-t border-muted">
@@ -115,15 +127,13 @@ export default function ContactPage() {
                   loading="lazy"
                 />
               </div>
-              <a
-                href="https://maps.app.goo.gl/ZtScdc7MxqRAYkkB6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-card border border-border py-3 text-xs font-bold text-foreground hover:bg-muted transition-colors shadow-sm cursor-pointer"
+              <button
+                onClick={() => alert("Redirecting to simulated Campus Map view...")}
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-card border border-border py-3 text-xs font-bold text-foreground hover:bg-muted transition-all shadow-sm cursor-pointer"
               >
-                <MapPin className="h-4 w-4 text-nss-red" />
-                Open Campus Map in Google Maps
-              </a>
+                <MapPin className="h-4 w-4 text-accent" />
+                Locate Campus on Google Maps <ExternalLink className="h-3 w-3 ml-1" />
+              </button>
             </div>
           </div>
 
@@ -132,7 +142,7 @@ export default function ContactPage() {
             <h2 className="text-lg font-bold text-foreground">Send Message</h2>
 
             {submitted && (
-              <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-start gap-3 text-red-700 dark:text-red-400">
+              <div className="bg-destructive/10 border border-destructive/20 rounded-xl p-4 flex items-start gap-3 text-destructive">
                 <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-extrabold text-sm leading-none">Section Temporarily Disabled</p>
@@ -160,7 +170,7 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors.name && (
-                    <p className="text-[10px] text-red-500 flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.name.message}</p>
+                    <p className="text-[10px] text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.name.message}</p>
                   )}
                 </div>
 
@@ -174,7 +184,7 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors.email && (
-                    <p className="text-[10px] text-red-500 flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.email.message}</p>
+                    <p className="text-[10px] text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.email.message}</p>
                   )}
                 </div>
 
@@ -188,7 +198,7 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors.phone && (
-                    <p className="text-[10px] text-red-500 flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.phone.message}</p>
+                    <p className="text-[10px] text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.phone.message}</p>
                   )}
                 </div>
 
@@ -202,7 +212,7 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors.subject && (
-                    <p className="text-[10px] text-red-500 flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.subject.message}</p>
+                    <p className="text-[10px] text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.subject.message}</p>
                   )}
                 </div>
 
@@ -216,17 +226,17 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-border bg-muted/20 py-2.5 px-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors.message && (
-                    <p className="text-[10px] text-red-500 flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.message.message}</p>
+                    <p className="text-[10px] text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" /> {errors.message.message}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-nss-red py-3 text-xs font-bold text-white shadow hover:bg-red-700 disabled:opacity-50 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent py-3.5 text-xs font-bold text-white shadow-md shadow-accent/25 hover:bg-accent/90 disabled:opacity-50 transition-all cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  {isSubmitting ? "Sending Query..." : "Submit Enquire"}
+                  {isSubmitting ? "Sending Message..." : "Submit Inquiry to NSS Desk"}
                 </button>
 
               </form>

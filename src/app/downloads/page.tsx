@@ -30,9 +30,9 @@ export default function DownloadsPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
-        <div className="text-center space-y-4">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Resources
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Resource Repository
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
             Downloads & Documents
@@ -49,9 +49,9 @@ export default function DownloadsPage() {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
                 filter === cat 
-                  ? "bg-nss-blue text-white shadow-sm" 
+                  ? "bg-primary text-white shadow-md" 
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
@@ -72,8 +72,8 @@ export default function DownloadsPage() {
                 exit={{ opacity: 0, y: 10 }}
                 className="bg-card border border-border rounded-xl p-5 flex items-center justify-between gap-6 shadow-sm hover:shadow-md transition-shadow group"
               >
-                <div className="flex items-center gap-4">
-                  <div className="h-10 w-10 bg-nss-blue/10 rounded-lg flex items-center justify-center text-nss-blue dark:text-blue-400">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
                     <FileText className="h-5 w-5" />
                   </div>
                   <div>
@@ -93,10 +93,14 @@ export default function DownloadsPage() {
                 <button
                   onClick={() => handleDownload(item.id, item.title)}
                   disabled={downloadingId !== null}
-                  className="rounded-full bg-muted p-2.5 text-foreground/70 hover:bg-nss-blue hover:text-white transition-colors flex-shrink-0 disabled:opacity-50"
-                  aria-label={`Download ${item.title}`}
+                  className="rounded-lg bg-primary/10 p-2.5 text-primary hover:bg-primary hover:text-white transition-all flex-shrink-0 disabled:opacity-50 cursor-pointer"
+                  title="Download File"
                 >
-                  <Download className="h-4.5 w-4.5" />
+                  {downloadingId === item.id ? (
+                    <div className="h-4 w-4 rounded-full border-2 border-t-white border-primary/30 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4" />
+                  )}
                 </button>
               </motion.div>
             ))}

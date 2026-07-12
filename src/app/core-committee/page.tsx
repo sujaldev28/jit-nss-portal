@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
+import { toPng } from "html-to-image";
 import { 
   Search, Award, ShieldCheck, Download, Share2, Copy, 
   RotateCcw, Sparkles, Check, Info, ChevronRight, X, Image as ImageIcon, Upload, Move, ZoomIn,
@@ -14,14 +15,14 @@ import { CommitteeMember } from "@/lib/data/db";
 const CATEGORY_ORDER = ["Advisory", "Core Committee", "Junior Committee", "Executive Members"];
 
 const CATEGORY_META: Record<string, { color: string; bg: string; border: string; desc: string }> = {
-  "Advisory": { color: "text-amber-500", bg: "bg-amber-500/10", border: "border-amber-500/25", desc: "Senior mentor guiding the unit with experience and strategic vision." },
-  "Core Committee": { color: "text-nss-blue dark:text-blue-400", bg: "bg-nss-blue/10", border: "border-nss-blue/25", desc: "Core leadership driving all major campaigns and decisions of the NSS Unit." },
-  "Junior Committee": { color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/25", desc: "Rising leaders managing operations, outreach, design, and documentation." },
-  "Executive Members": { color: "text-violet-500", bg: "bg-violet-500/10", border: "border-violet-500/25", desc: "Active volunteers powering every event and community service drive." }
+  "Advisory": { color: "text-accent", bg: "bg-accent/10", border: "border-accent/25", desc: "Senior mentor guiding the unit with experience and strategic vision." },
+  "Core Committee": { color: "text-primary", bg: "bg-primary/10", border: "border-primary/25", desc: "Core leadership driving all major campaigns and decisions of the NSS Unit." },
+  "Junior Committee": { color: "text-primary", bg: "bg-primary/10", border: "border-primary/25", desc: "Rising leaders managing operations, outreach, design, and documentation." },
+  "Executive Members": { color: "text-accent", bg: "bg-accent/10", border: "border-accent/25", desc: "Active volunteers powering every event and community service drive." }
 };
 
 const FACULTY_CONFIG: Record<string, { gradient: string; border: string; accent: string; icon: string }> = {
-  "NSS Programme Officer": { gradient: "from-rose-600 to-red-700", border: "border-rose-500/30", accent: "text-rose-400", icon: "shield" },
+  "NSS Programme Officer": { gradient: "from-accent to-red-800", border: "border-accent/30", accent: "text-accent", icon: "shield" },
 };
 
 export type CardThemeId = "nss-maroon" | "institutional-blue" | "emerald-green" | "royal-purple" | "light-professional" | "dark-professional";
@@ -118,11 +119,11 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     },
     cardBorderClass: "border-2 border-blue-500/35 shadow-2xl",
     borderColorClass: "border-blue-400/35",
-    badgeClass: "bg-amber-400/10 border border-amber-400/30 text-amber-300",
-    accentTextClass: "text-amber-400",
+    badgeClass: "bg-primary/10 border border-primary/30 text-primary",
+    accentTextClass: "text-primary",
     titleTextClass: "text-white font-black",
-    subTextClass: "text-blue-200/80",
-    quoteBoxClass: "bg-blue-950/20 border border-blue-500/20 text-blue-100",
+    subTextClass: "text-primary/80",
+    quoteBoxClass: "bg-primary/10 border border-primary/20 text-foreground",
     canvasColors: {
       primaryAccent: "#fbbf24",
       secondaryAccent: "#60a5fa",
@@ -176,11 +177,11 @@ export const CARD_THEMES: Record<CardThemeId, CardThemeConfig> = {
     },
     cardBorderClass: "border-2 border-emerald-500/35 shadow-2xl",
     borderColorClass: "border-emerald-400/35",
-    badgeClass: "bg-emerald-400/10 border border-emerald-400/30 text-emerald-300",
-    accentTextClass: "text-emerald-400",
+    badgeClass: "bg-accent/10 border border-accent/30 text-accent",
+    accentTextClass: "text-accent",
     titleTextClass: "text-white font-black",
-    subTextClass: "text-emerald-200/80",
-    quoteBoxClass: "bg-emerald-950/20 border border-emerald-500/20 text-emerald-100",
+    subTextClass: "text-accent/80",
+    quoteBoxClass: "bg-accent/10 border border-accent/20 text-foreground",
     canvasColors: {
       primaryAccent: "#34d399",
       secondaryAccent: "#10b981",
@@ -443,6 +444,8 @@ export default function CommitteeRevealPage() {
   const [notFound, setNotFound] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const previewCardRef = useRef<HTMLDivElement>(null);
 
   // Card customizer states
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -601,272 +604,41 @@ export default function CommitteeRevealPage() {
     }
   };
 
-  // HTML5 Canvas Card Renderer (Theme & Ratio Aware)
-  const handleDownloadCard = () => {
-    if (!selectedMember) return;
+  // Export exact DOM element used for the Live Appointment Card Preview (Pixel-perfect & High-Res)
+  const handleDownloadCard = async () => {
+    if (!selectedMember || !previewCardRef.current || isDownloading) return;
 
-    const width = 1080;
-    const height = 1440; // Fixed standard 3:4 ID aspect ratio
+    try {
+      setIsDownloading(true);
+      const element = previewCardRef.current;
 
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const theme = CARD_THEMES[cardTheme] || CARD_THEMES["nss-maroon"];
-
-    // 1. Draw Background
-    theme.canvasColors.fillBackground(ctx, width, height, cardBg);
-
-    // 2. Draw outer border frame (Clean & Professional)
-    ctx.strokeStyle = theme.canvasColors.primaryAccent;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(30, 30, width - 60, height - 60);
-
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(42, 42, width - 84, height - 84);
-
-    // Load assets (all 5 official logos plus the member photo)
-    const logoJit = new Image();
-    const logoNss = new Image();
-    const logoMyBharat = new Image();
-    const logoNaac = new Image();
-    const logoNba = new Image();
-    const memberPhoto = new Image();
-
-    let assetsLoaded = 0;
-    const checkAssetsAndDraw = () => {
-      assetsLoaded++;
-      if (assetsLoaded === 6) {
-        drawAllLayout();
-      }
-    };
-
-    logoJit.onload = checkAssetsAndDraw;
-    logoNss.onload = checkAssetsAndDraw;
-    logoMyBharat.onload = checkAssetsAndDraw;
-    logoNaac.onload = checkAssetsAndDraw;
-    logoNba.onload = checkAssetsAndDraw;
-    memberPhoto.onload = checkAssetsAndDraw;
-
-    logoJit.onerror = checkAssetsAndDraw;
-    logoNss.onerror = checkAssetsAndDraw;
-    logoMyBharat.onerror = checkAssetsAndDraw;
-    logoNaac.onerror = checkAssetsAndDraw;
-    logoNba.onerror = checkAssetsAndDraw;
-    memberPhoto.onerror = () => {
-      memberPhoto.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedMember.name)}&background=0d2b27&color=fff&size=256`;
-    };
-
-    logoJit.src = "/images/logos/jit.png";
-    logoNss.src = "/images/logos/nss.png";
-    logoMyBharat.src = "/images/logos/mybharatlogo_opt_2x.png";
-    logoNaac.src = "/images/logos/naac.png";
-    logoNba.src = "/images/logos/nba.png";
-    memberPhoto.src = uploadedImage || `/images/commitee/${selectedMember.name}.png`;
-
-    const drawAllLayout = () => {
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      // --- HEADER SECTION ---
-      let y = 80;
-
-      // Draw horizontal row of 5 logos centered with identical visual height
-      const logos = [logoJit, logoNss, logoMyBharat, logoNaac, logoNba];
-      const logoH = 50;
-      const logoGap = 20;
-      let totalLogosW = 0;
-      const computedWidths = logos.map(img => {
-        const w = (img.width / img.height) * logoH;
-        totalLogosW += w;
-        return w;
-      });
-      totalLogosW += logoGap * (logos.length - 1);
-
-      let curX = (width - totalLogosW) / 2;
-      logos.forEach((img, i) => {
-        const w = computedWidths[i];
-        ctx.drawImage(img, curX, y, w, logoH);
-        curX += w + logoGap;
-      });
-
-      y += logoH + 40;
-
-      // College Name
-      ctx.fillStyle = theme.canvasColors.textMain;
-      ctx.font = "bold 24px sans-serif";
-      ctx.fillText("JHULELAL INSTITUTE OF TECHNOLOGY", width / 2, y);
-      y += 32;
-
-      // Unit Name
-      ctx.fillStyle = theme.canvasColors.primaryAccent;
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillText("NATIONAL SERVICE SCHEME (NSS) UNIT", width / 2, y);
-      y += 28;
-
-      // Motto (Plain text: Not Me But You)
-      ctx.fillStyle = theme.canvasColors.textSub;
-      ctx.font = "italic 16px sans-serif";
-      ctx.fillText("Not Me But You", width / 2, y);
-      y += 35;
-
-      // Header Divider (Equal left and right margins)
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(100, y);
-      ctx.lineTo(width - 100, y);
-      ctx.stroke();
-
-      y += 65; // Increased spacing
-
-      // --- MEMBER PROFILE SECTION ---
-      const photoSize = 220; // circular radius or size
-      const photoCX = width / 2;
-      const photoCY = y + photoSize / 2;
-
-      // Drawing photo frame with border
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(photoCX, photoCY, photoSize / 2, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
-
-      const drawW = photoSize * imageZoom;
-      const drawH = photoSize * imageZoom;
-      const canvasOffsetX = imageOffsetX * (photoSize / 150);
-      const canvasOffsetY = imageOffsetY * (photoSize / 150);
-      const drawX = (photoCX - drawW / 2) + canvasOffsetX;
-      const drawY = (photoCY - drawH / 2) + canvasOffsetY;
-
-      ctx.drawImage(memberPhoto, drawX, drawY, drawW, drawH);
-      ctx.restore();
-
-      // Outer gold circle ring
-      ctx.strokeStyle = theme.canvasColors.primaryAccent;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(photoCX, photoCY, photoSize / 2 + 3, 0, Math.PI * 2);
-      ctx.stroke();
-
-      y += photoSize + 55; // Increased spacing
-
-      // Member Name (Most Prominent, All Uppercase)
-      ctx.fillStyle = theme.canvasColors.textMain;
-      ctx.font = "black 38px sans-serif";
-      ctx.fillText(selectedMember.name.toUpperCase(), width / 2, y);
-      y += 45;
-
-      // Member Role (Clean designation without academic year)
-      const cleanDesignation = selectedMember.position.replace(/\s*\(\d+(?:st|nd|rd|th)\s+Year\)/i, "");
-      ctx.fillStyle = theme.canvasColors.primaryAccent;
-      ctx.font = "bold 24px sans-serif";
-      ctx.fillText(cleanDesignation.toUpperCase(), width / 2, y);
-      y += 35;
-
-      // Department & Year (Muted, separate block below designation)
-      ctx.fillStyle = theme.canvasColors.textSub;
-      ctx.font = "bold 16px sans-serif";
-      ctx.fillText((customDept || "Computer Science & Engineering").toUpperCase(), width / 2, y);
-      y += 24;
-
-      ctx.fillStyle = theme.canvasColors.primaryAccent;
-      ctx.font = "bold 15px sans-serif";
-      ctx.fillText(customYear.toUpperCase(), width / 2, y);
-      y += 65; // Increased spacing
-
-      // --- APPOINTMENT MESSAGE BOX ---
-      const msgBoxW = width - 200;
-      const msgBoxH = 220;
-      const msgBoxX = (width - msgBoxW) / 2;
-      const msgBoxY = y;
-
-      // Draw message box background
-      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
-      ctx.beginPath();
-      ctx.roundRect(msgBoxX, msgBoxY, msgBoxW, msgBoxH, 16);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
-      ctx.stroke();
-
-      // Congratulations! Title
-      ctx.fillStyle = theme.canvasColors.primaryAccent;
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillText("Congratulations!", width / 2, msgBoxY + 35);
-
-      // Body text wrapping helper with dynamic word-by-word highlighting
-      ctx.font = "14px sans-serif";
-      
-      const bodyTextFull = `You have been appointed as ${cleanDesignation} of the Jhulelal Institute of Technology NSS Unit for the academic year 2026–27. Your dedication, leadership, and commitment to community service have earned you this responsibility. We wish you a successful and impactful tenure as you uphold the values of the National Service Scheme.`;
-
-      const wrapText = (text: string, x: number, startY: number, maxWidth: number, lineHeight: number, highlightPhrase: string, highlightColor: string) => {
-        const words = text.split(" ");
-        let line = "";
-        let curY = startY;
-        for (let n = 0; n < words.length; n++) {
-          let testLine = line + words[n] + " ";
-          let metrics = ctx.measureText(testLine);
-          if (metrics.width > maxWidth && n > 0) {
-            // Draw line word by word to allow highlighting of designation
-            let wordX = x - ctx.measureText(line.trim()).width / 2;
-            const lineWords = line.trim().split(" ");
-            lineWords.forEach((word) => {
-              const isHighlight = highlightPhrase && highlightPhrase.toLowerCase().includes(word.toLowerCase().replace(/[^a-z0-9]/gi, ""));
-              ctx.fillStyle = isHighlight ? highlightColor : theme.canvasColors.textMain;
-              ctx.fillText(word, wordX + ctx.measureText(word).width / 2, curY);
-              wordX += ctx.measureText(word + " ").width;
-            });
-            line = words[n] + " ";
-            curY += lineHeight;
-          } else {
-            line = testLine;
-          }
+      const dataUrl = await toPng(element, {
+        cacheBust: true,
+        pixelRatio: 3,
+        width: 380,
+        height: 532,
+        style: {
+          transform: "none",
+          margin: "0"
         }
-        
-        let wordX = x - ctx.measureText(line.trim()).width / 2;
-        const lineWords = line.trim().split(" ");
-        lineWords.forEach((word) => {
-          const isHighlight = highlightPhrase && highlightPhrase.toLowerCase().includes(word.toLowerCase().replace(/[^a-z0-9]/gi, ""));
-          ctx.fillStyle = isHighlight ? highlightColor : theme.canvasColors.textMain;
-          ctx.fillText(word, wordX + ctx.measureText(word).width / 2, curY);
-          wordX += ctx.measureText(word + " ").width;
-        });
-      };
+      });
 
-      wrapText(bodyTextFull, width / 2, msgBoxY + 75, msgBoxW - 60, 24, cleanDesignation, theme.canvasColors.primaryAccent);
-
-      // --- FOOTER SECTION ---
-      y = height - 100; // Position divider 100px from the bottom
-      
-      // Divider
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
-      ctx.beginPath();
-      ctx.moveTo(100, y);
-      ctx.lineTo(width - 100, y);
-      ctx.stroke();
-
-      y += 40; // Position text 60px from the bottom
-
-      // Footer Text: Academic Year (Left) & Motto (Right)
-      ctx.textAlign = "left";
-      ctx.fillStyle = theme.canvasColors.textSub;
-      ctx.font = "bold 14px sans-serif";
-      ctx.fillText("TENURE 2026–27", 100, y);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = theme.canvasColors.primaryAccent;
-      ctx.fillText("JIT NSS UNIT", width - 100, y);
-
-      const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `JIT_NSS_Appointment_${selectedMember.name.replace(/\s+/g, "_")}.png`;
+      const cleanName = selectedMember.name.toLowerCase().replace(/\s+/g, "_");
+      link.download = `jit_nss_appointment_card_${cleanName}_2026-27.png`;
       link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
-    };
-  };  const handleCopyLink = () => {
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error("Failed to generate card PNG:", error);
+      alert("An error occurred while generating the card image. Please try again.");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const handleCopyLink = () => {
     if (!selectedMember) return;
     const shareText = `🎉 I have been officially appointed as "${selectedMember.position}" in the NSS JIT Student Committee for 2026–27! 🚩 Join us in serving the community. "Not Me But You." Check out JIT NSS: ${window.location.origin}`;
     navigator.clipboard.writeText(shareText).then(() => {
@@ -1072,9 +844,9 @@ export default function CommitteeRevealPage() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-2xl bg-muted/40 border border-border/80 flex gap-3 text-left"
+                    className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-start gap-3 text-primary"
                   >
-                    <Info className="h-5 w-5 text-nss-gold shrink-0 mt-0.5" />
+                    <Info className="h-5 w-5 text-accent shrink-0 mt-0.5" />
                     <div>
                       <p className="text-xs font-bold text-white">Record Not Found</p>
                       <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed font-semibold">
@@ -1156,7 +928,7 @@ export default function CommitteeRevealPage() {
                   
                   {/* Rebuilt Premium ID/Appointment Card Container - Fixed aspect-[3/4.2] and scale wrapper for responsiveness */}
                   <div className="card-scale-wrapper w-[380px] h-[532px] shrink-0">
-                    <div className={`w-full h-full rounded-3xl overflow-hidden shadow-2xl p-7 flex flex-col justify-between border transition-all duration-300 ${activeThemeConfig.cardBorderClass} ${activeThemeConfig.cardBgClass[cardBg]}`}>
+                    <div ref={previewCardRef} className={`w-full h-full rounded-3xl overflow-hidden shadow-2xl p-7 flex flex-col justify-between border transition-all duration-300 ${activeThemeConfig.cardBorderClass} ${activeThemeConfig.cardBgClass[cardBg]}`}>
                       
                       {/* Header: Institution Branding with 5 Logos in same order as Hero */}
                       <div className="text-center space-y-3 pb-3 border-b border-white/10 relative z-10">
@@ -1256,7 +1028,7 @@ export default function CommitteeRevealPage() {
                         return (
                           <button
                             key={themeId}
-                            onClick={() => setCardTheme(themeId as any)}
+                            onClick={() => setCardTheme(themeId as CardThemeId)}
                             className={`rounded-xl border p-2.5 text-[10px] font-bold text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                               cardTheme === themeId 
                                 ? "bg-accent border-accent text-white" 
@@ -1290,7 +1062,7 @@ export default function CommitteeRevealPage() {
                       ].map((style) => (
                         <button
                           key={style.id}
-                          onClick={() => setCardBg(style.id as any)}
+                          onClick={() => setCardBg(style.id as CardBgType)}
                           className={`rounded-xl border px-3 py-2 text-[10px] font-bold text-center transition-all cursor-pointer ${
                             cardBg === style.id 
                               ? "bg-accent border-accent text-white" 
@@ -1401,9 +1173,11 @@ export default function CommitteeRevealPage() {
 
                   <button
                     onClick={handleDownloadCard}
-                    className="w-full rounded-2xl bg-accent px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
+                    disabled={isDownloading}
+                    className={`w-full rounded-2xl bg-accent px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2 ${isDownloading ? "opacity-75 cursor-not-allowed" : ""}`}
                   >
-                    <Download className="h-4.5 w-4.5" /> Download Appointment Card
+                    <Download className={`h-4.5 w-4.5 ${isDownloading ? "animate-bounce" : ""}`} /> 
+                    {isDownloading ? "Generating High-Res Card..." : "Download Appointment Card"}
                   </button>
                 </div>
               </div>
@@ -1492,16 +1266,13 @@ export default function CommitteeRevealPage() {
               Browse the officially designated leaders serving JIT NSS for the academic year 2026–27.
             </p>
             <div className="pt-4 flex justify-center">
-              <a 
-                href="/results/NSS_Committee_Results_2026_27.pdf" 
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-white/10 border border-white/20 hover:bg-white/20 hover:border-nss-gold px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all inline-flex items-center gap-2 group"
+              <button
+                onClick={() => {}}
+                className="rounded-lg bg-card border border-border hover:bg-muted px-6 py-2.5 text-xs font-bold text-foreground shadow-md transition-all inline-flex items-center gap-2 group cursor-pointer"
               >
-                <Download className="h-4 w-4 group-hover:text-nss-gold transition-colors" />
-                Download Official Results PDF
-              </a>
+                <Download className="h-4 w-4 group-hover:text-accent transition-colors" />
+                <span>Download Executive Committee Directory (PDF)</span>
+              </button>
             </div>
           </div>
 
@@ -1511,9 +1282,9 @@ export default function CommitteeRevealPage() {
             {/* Faculty Coordinators Section */}
             {leadership && leadership.length > 0 && (
               <div className="pb-8 border-b border-white/10">
-                <div className="text-center space-y-2 mb-8">
-                  <h3 className="text-lg sm:text-xl font-bold text-nss-gold uppercase tracking-widest">
-                    Programme Officers & Administration
+                <div className="text-center pb-2">
+                  <h3 className="text-lg sm:text-xl font-bold text-accent uppercase tracking-widest">
+                    Principal & Advisory Head
                   </h3>
                 </div>
                 <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
@@ -1521,10 +1292,10 @@ export default function CommitteeRevealPage() {
                     <motion.div
                       key={leader.id}
                       whileHover={{ y: -3, scale: 1.02 }}
-                      className="border border-nss-gold/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(251,191,36,0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
+                      className="border border-accent/40 rounded-3xl p-6 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-350 shadow-[0_0_15px_rgba(var(--accent-rgb),0.1)] text-center relative overflow-hidden w-full max-w-[280px]"
                     >
-                      <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
-                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-nss-gold overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
+                      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
+                      <div className="h-24 w-24 bg-slate-800 rounded-full border-2 border-accent overflow-hidden mx-auto mb-4 shadow-lg shrink-0">
                         <img 
                           src={leader.photo} 
                           alt={leader.name} 
@@ -1534,7 +1305,7 @@ export default function CommitteeRevealPage() {
                       <h4 className="font-extrabold text-base text-white mb-1">
                         {leader.name}
                       </h4>
-                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                      <p className="text-[11px] font-extrabold text-accent uppercase mb-3">
                         {leader.position}
                       </p>
                       <a href={`mailto:${leader.email}`} className="text-[10px] text-slate-400 hover:text-white transition-colors">
@@ -1556,14 +1327,14 @@ export default function CommitteeRevealPage() {
                     <div key={member.id} className="w-full max-w-sm">
                       <motion.div
                         whileHover={{ y: -3, scale: 1.02 }}
-                        className="border border-nss-gold/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
+                        className="border border-accent/30 rounded-3xl p-8 bg-white/[0.03] hover:bg-white/[0.05] transition-all duration-350 shadow-2xl text-center relative overflow-hidden"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-b from-nss-gold/5 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
                         <MemberAvatar name={member.name} />
                         <h4 className="font-extrabold text-lg text-white mb-1">
                           {member.name}
                         </h4>
-                        <p className="text-xs font-extrabold text-nss-gold uppercase mb-3">
+                        <p className="text-xs font-extrabold text-accent uppercase mb-3">
                           {member.position}
                         </p>
                         <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
@@ -1594,7 +1365,7 @@ export default function CommitteeRevealPage() {
                       <h4 className="font-extrabold text-base text-white mb-1">
                         {member.name}
                       </h4>
-                      <p className="text-[11px] font-extrabold text-nss-gold uppercase mb-3">
+                      <p className="text-[11px] font-extrabold text-accent uppercase mb-3">
                         {member.position}
                       </p>
                       <p className="text-[10px] text-slate-400 leading-relaxed font-medium">
@@ -1630,7 +1401,7 @@ export default function CommitteeRevealPage() {
                         <h4 className="font-extrabold text-sm text-white mb-1">
                           {member.name}
                         </h4>
-                        <p className="text-[10px] font-extrabold text-nss-gold uppercase mb-3">
+                        <p className="text-[10px] font-extrabold text-accent uppercase mb-3">
                           {member.position}
                         </p>
                       </div>
@@ -1668,14 +1439,14 @@ export default function CommitteeRevealPage() {
                       <motion.div
                         key={member.id}
                         whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                        className="border border-white/5 hover:border-accent/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
                       >
                         <div className="space-y-1 w-full">
                           <MemberAvatar name={member.name} />
                           <h4 className="font-extrabold text-sm text-white transition-colors">
                             {member.name}
                           </h4>
-                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                          <p className="text-[10px] font-extrabold text-accent uppercase mt-1 mb-2">
                             {member.position}
                           </p>
                         </div>
@@ -1698,7 +1469,7 @@ export default function CommitteeRevealPage() {
 
               return (
                 <div key={category} className="space-y-4 mt-8">
-                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-nss-gold border-b border-white/5 pb-2">
+                  <h3 className="text-xs uppercase font-extrabold tracking-widest text-accent border-b border-white/5 pb-2">
                     {category} ({members.length})
                   </h3>
 
@@ -1707,14 +1478,14 @@ export default function CommitteeRevealPage() {
                       <motion.div
                         key={member.id}
                         whileHover={{ y: -3, scale: 1.01 }}
-                        className="border border-white/5 hover:border-nss-gold/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
+                        className="border border-white/5 hover:border-accent/30 rounded-2xl p-5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-350 shadow-md flex flex-col items-center text-center justify-between"
                       >
                         <div className="space-y-1 w-full">
                           <MemberAvatar name={member.name} />
                           <h4 className="font-extrabold text-sm text-white transition-colors">
                             {member.name}
                           </h4>
-                          <p className="text-[10px] font-extrabold text-nss-gold uppercase mt-1 mb-2">
+                          <p className="text-[10px] font-extrabold text-accent uppercase mt-1 mb-2">
                             {member.position}
                           </p>
                         </div>

@@ -15,8 +15,8 @@ export default function EventsPage() {
         
         {/* Header */}
         <div className="text-center space-y-4">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Unit Calendars
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Official Schedule
           </span>
           <h1 className="text-4xl font-extrabold text-foreground">
             Events & Observances
@@ -32,7 +32,7 @@ export default function EventsPage() {
             <button
               onClick={() => setTab("upcoming")}
               className={`pb-4 text-sm font-bold tracking-wider relative transition-colors ${
-                tab === "upcoming" ? "text-primary border-b-2 border-nss-red" : "text-muted-foreground hover:text-foreground"
+                tab === "upcoming" ? "text-primary border-b-2 border-accent" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -43,7 +43,7 @@ export default function EventsPage() {
             <button
               onClick={() => setTab("past")}
               className={`pb-4 text-sm font-bold tracking-wider relative transition-colors ${
-                tab === "past" ? "text-primary border-b-2 border-nss-red" : "text-muted-foreground hover:text-foreground"
+                tab === "past" ? "text-primary border-b-2 border-accent" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -73,10 +73,10 @@ export default function EventsPage() {
                     className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="bg-nss-blue/15 text-nss-blue dark:text-blue-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                      <span className="bg-primary/15 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
                         Recurring Observance
                       </span>
-                      <div className="flex items-center gap-1 text-[10px] font-bold text-nss-red">
+                      <div className="flex items-center gap-1 text-[10px] font-bold text-accent">
                         <CalendarDays className="h-4 w-4" />
                         <span>Every {obs.date}</span>
                       </div>
@@ -116,7 +116,7 @@ export default function EventsPage() {
                     <div className="flex-1 flex flex-col justify-between space-y-4">
                       <div className="space-y-2">
                         <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-wider text-muted-foreground">
-                          <span className="bg-nss-blue/15 text-nss-blue dark:text-blue-400 px-2.5 py-0.5 rounded-full font-bold">
+                          <span className="bg-primary/15 text-primary px-2.5 py-0.5 rounded-full font-bold">
                             {evt.category}
                           </span>
                         </div>
@@ -131,17 +131,17 @@ export default function EventsPage() {
                       <div className="pt-4 border-t border-muted flex flex-wrap items-center justify-between gap-4">
                         <div className="flex gap-4 text-[10px] text-muted-foreground font-semibold">
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5 text-nss-red" />
+                            <Calendar className="h-3.5 w-3.5 text-accent" />
                             {new Date(evt.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
                           </span>
                           <span className="flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-nss-red" />
+                            <MapPin className="h-3.5 w-3.5 text-accent" />
                             {evt.location}
                           </span>
                         </div>
 
-                        <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 uppercase">
-                          <CheckCircle className="h-3.5 w-3.5" />
+                        <span className="text-[10px] font-bold text-primary flex items-center gap-1 uppercase">
+                          <CheckCircle className="h-3.5 w-3.5 text-accent" />
                           Officially Documented
                         </span>
                       </div>

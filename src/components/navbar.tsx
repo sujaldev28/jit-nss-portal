@@ -139,7 +139,7 @@ export default function Navbar() {
                     transition={{ duration: 0.15 }}
                     className="absolute left-0 mt-1 w-64 rounded-xl border border-border bg-card p-2 shadow-lg ring-1 ring-black/5"
                   >
-                    {group.links.map((link: any) => {
+                    {group.links.map((link: { name: string; href: string; icon: React.ComponentType<{ className?: string }>; comingSoon?: boolean }) => {
                       const Icon = link.icon;
                       const handleClick = (e: React.MouseEvent) => {
                         if (link.comingSoon) {
@@ -156,7 +156,7 @@ export default function Navbar() {
                             pathname === link.href ? "bg-muted text-primary font-semibold" : "text-foreground/80"
                           }`}
                         >
-                          <Icon className="h-4 w-4 text-nss-red" />
+                          <Icon className="h-4 w-4 text-accent" />
                           {link.name}
                         </Link>
                       );
@@ -202,7 +202,7 @@ export default function Navbar() {
           {/* Join NSS Button */}
           <Link
             href="/join-nss"
-            className="hidden items-center gap-1.5 rounded-full bg-nss-red px-5 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-red-700 hover:scale-105 active:scale-95 sm:flex"
+            className="hidden items-center gap-1.5 rounded-lg bg-accent px-5 py-2 text-sm font-bold text-white shadow-md shadow-accent/20 transition-all duration-200 hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 sm:flex"
           >
             <UserCheck className="h-4 w-4" />
             Join NSS
@@ -243,7 +243,7 @@ export default function Navbar() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {group.title}
                   </h3>
-                  {group.links.map((link: any) => {
+                  {group.links.map((link: { name: string; href: string; icon: React.ComponentType<{ className?: string }>; comingSoon?: boolean }) => {
                     const Icon = link.icon;
                     const handleClick = (e: React.MouseEvent) => {
                       if (link.comingSoon) {
@@ -261,7 +261,7 @@ export default function Navbar() {
                           pathname === link.href ? "text-primary" : "text-foreground/80 hover:text-primary"
                         }`}
                       >
-                        <Icon className="h-4 w-4 text-nss-red" />
+                        <Icon className="h-4 w-4 text-accent" />
                         {link.name}
                       </Link>
                     );
@@ -292,7 +292,7 @@ export default function Navbar() {
                 <Link
                   href="/join-nss"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-nss-red py-3 text-center text-sm font-bold text-white shadow-md"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent py-3 text-center text-sm font-bold text-white shadow-md shadow-accent/20 transition-all hover:bg-accent/90"
                 >
                   <UserCheck className="h-4 w-4" />
                   Join NSS Unit JIT
@@ -332,13 +332,13 @@ export default function Navbar() {
               <p className="text-sm text-muted-foreground leading-relaxed">
                 This feature is currently under development and will be available in a future update.
                 <br /><br />
-                We're working to bring you camp reports, downloadable resources, and the latest NSS news & bulletins soon. Thank you for your patience!
+                We&apos;re working to bring you camp reports, downloadable resources, and the latest NSS news & bulletins soon. Thank you for your patience!
               </p>
             </div>
 
             <button
               onClick={() => setShowComingSoon(false)}
-              className="w-full rounded-full bg-nss-red px-6 py-2.5 text-sm font-bold text-white shadow-md hover:bg-red-700 hover:scale-[1.02] active:scale-98 transition-all cursor-pointer"
+              className="w-full rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-accent/20 hover:bg-accent/90 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               Got it
             </button>

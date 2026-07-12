@@ -68,96 +68,74 @@ export default function AboutNssPage() {
       <div className="relative bg-[#0B1F4D] overflow-hidden py-20 px-4">
         <div className="absolute inset-0 bg-gradient-to-br from-[#112a66] to-[#060f28] pointer-events-none" />
         <div className="absolute inset-0 opacity-5 bg-[url('/images/logos/nss.png')] bg-no-repeat bg-center bg-contain pointer-events-none" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-5">
-          <motion.span
-            {...fadeUp(0)}
-            className="inline-block text-[10px] uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 border border-nss-red/25 px-4 py-1.5 rounded-full"
-          >
-            National Perspective
-          </motion.span>
-          <motion.h1
-            {...fadeUp(0.1)}
-            className="text-4xl sm:text-5xl font-extrabold text-white leading-tight"
-          >
-            The NSS <span className="text-nss-gold">Movement</span>
-          </motion.h1>
-          <motion.p
-            {...fadeUp(0.2)}
-            className="text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed"
-          >
-            The National Service Scheme is a public service program run by India&apos;s Ministry of Youth Affairs and Sports, 
-            aimed at developing the personality and civic sense of student volunteers through community service.
-          </motion.p>
-
-          {/* NSS Logo */}
-          <motion.div {...fadeUp(0.3)} className="flex justify-center pt-4">
-            <img src="/images/logos/nss.png" alt="NSS Logo" className="h-20 object-contain drop-shadow-lg" />
-          </motion.div>
+        {/* Hero Section */}
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <span className="inline-block text-[10px] uppercase font-extrabold tracking-widest text-accent bg-accent/10 border border-accent/25 px-4 py-1.5 rounded-full">
+            National Service Scheme
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Not Me But You
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            The NSS <span className="text-accent">Movement</span> aims to instill the idea of social welfare in students, providing service to society without bias.
+          </p>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
 
-        {/* Key Facts Grid */}
-        <motion.div {...fadeUp(0)} className="space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] uppercase font-extrabold tracking-widest text-nss-red">At a Glance</span>
-            <h2 className="text-2xl font-extrabold text-foreground">NSS in Numbers</h2>
+        {/* At a Glance Banner */}
+        <div className="space-y-4">
+          <span className="text-[10px] uppercase font-extrabold tracking-widest text-accent">At a Glance</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              { label: "Established", value: "1969", sub: "Centenary of Mahatma Gandhi" },
+              { label: "Volunteers", value: "3.8M+", sub: "Active nationwide across colleges" },
+              { label: "Ministry", value: "MYAS", sub: "Govt. of India Initiative" },
+              { label: "JIT Unit", value: "2013", sub: "Active since establishment" },
+            ].map((stat, idx) => (
+              <div
+                key={idx}
+                className="bg-card border border-border rounded-2xl p-5 flex flex-col gap-3 hover:border-primary/50 transition-colors group"
+              >
+                <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                  <Star className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">{stat.label}</p>
+                  <p className="text-lg font-extrabold text-foreground leading-tight">{stat.value}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">{stat.sub}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {keyFacts.map((fact, i) => {
-              const Icon = fact.icon;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07, duration: 0.45 }}
-                  className="bg-card border border-border rounded-2xl p-5 flex flex-col gap-3 hover:border-nss-gold/50 transition-colors group"
-                >
-                  <div className="h-9 w-9 rounded-xl bg-nss-gold/10 flex items-center justify-center text-nss-gold group-hover:bg-nss-gold/20 transition-colors">
-                    <Icon className="h-4.5 w-4.5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">{fact.label}</p>
-                    <p className="text-lg font-extrabold text-foreground leading-tight">{fact.value}</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">{fact.sub}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+        </div>
 
-        {/* Origin Story */}
-        <motion.div {...fadeUp(0.05)} className="grid md:grid-cols-2 gap-8 items-start">
+        {/* Origin & Purpose */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <span className="text-[10px] uppercase font-extrabold tracking-widest text-nss-red">Origin & Purpose</span>
-            <h2 className="text-2xl font-extrabold text-foreground">Why Was NSS Founded?</h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              NSS was launched on <strong className="text-foreground">September 24, 1969</strong>, during the <strong className="text-foreground">Gandhi Centenary Year</strong>, 
-              by Union Education Minister Dr. V.K.R.V. Rao — initially in 37 universities across all states, with the cooperation of state Chief Ministers.
+            <span className="text-[10px] uppercase font-extrabold tracking-widest text-accent">Origin & Purpose</span>
+            <h2 className="text-2xl font-extrabold text-foreground">A Movement Born from Freedom</h2>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Launched on September 24, 1969 &mdash; the birth centenary year of Mahatma Gandhi &mdash; NSS was initiated by the Union Ministry of Youth Affairs & Sports with the core mandate of developing student youth through community service.
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              It was inspired by <strong className="text-foreground">Gandhi&apos;s belief</strong> in youth participation for national development and the social upliftment 
-              of the underprivileged. The core idea: students should not treat their study period as intellectual luxury, 
-              but <strong className="text-foreground">dedicate themselves to serving the nation</strong>.
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              At JIT Nagpur, the NSS Unit transforms engineering students into empathetic leaders by placing them directly in rural communities, government schools, and public health campaigns.
             </p>
           </div>
-          <div className="bg-[#0B1F4D] rounded-2xl p-6 text-white space-y-4 border border-white/10 shadow-lg">
-            <p className="text-[10px] uppercase font-bold tracking-widest text-nss-gold">The Founding Philosophy</p>
-            <blockquote className="text-sm italic text-slate-300 leading-relaxed border-l-2 border-nss-gold pl-4">
-              &ldquo;Education through Service — that the student shall not treat the period of study as a period of 
-              intellectual luxury, but shall dedicate themselves to serving the nation and community.&rdquo;
+          <div className="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl">
+            <p className="text-[10px] uppercase font-bold tracking-widest text-accent">The Founding Philosophy</p>
+            <blockquote className="text-sm italic text-slate-300 leading-relaxed border-l-2 border-accent pl-4">
+              &ldquo;The best way to find yourself is to lose yourself in the service of others.&rdquo;
             </blockquote>
-            <p className="text-[10px] text-slate-500 font-semibold">— Guiding Principle of NSS</p>
+            <p className="text-[10px] text-slate-400 font-bold">&mdash; Mahatma Gandhi</p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Motto Section */}
-        <motion.div {...fadeUp(0.05)} className="space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-nss-red">Core Motto</span>
+        <div className="space-y-4">
+          <div className="text-center space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Core Motto</span>
             <h2 className="text-3xl font-extrabold text-foreground tracking-tight">
               &ldquo;Not Me, But You&rdquo;
             </h2>
@@ -166,87 +144,71 @@ export default function AboutNssPage() {
               the welfare of society above personal gain.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-            {mottoRepresentations.map((item, i) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07 }}
-                  className="bg-card border border-border rounded-xl p-4 flex flex-col gap-3 hover:border-nss-red/40 transition-colors group"
-                >
-                  <div className="h-8 w-8 rounded-lg bg-nss-red/10 flex items-center justify-center text-nss-red group-hover:bg-nss-red/20 transition-colors">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-xs text-foreground mb-1">{item.title}</h3>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed">{item.desc}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {[
+              { icon: Users, title: "Democratic Living", desc: "Practicing mutual respect and shared decision-making in diverse groups." },
+              { icon: Heart, title: "Selfless Service", desc: "Prioritizing the needs of the community and vulnerable populations above all." },
+              { icon: Award, title: "National Integration", desc: "Building bridges across cultural, linguistic, and socioeconomic divides." },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-card border border-border rounded-xl p-4 flex flex-col gap-3 hover:border-accent/40 transition-colors group"
+              >
+                <div className="h-8 w-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
+                  <item.icon className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-xs text-foreground mb-1">{item.title}</h3>
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Symbol Section */}
-        <motion.div
-          {...fadeUp(0.05)}
-          className="bg-card border border-border rounded-2xl p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center"
-        >
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Sun className="h-5 w-5 text-nss-gold" />
-              <span className="text-[10px] uppercase font-extrabold tracking-widest text-nss-gold">The NSS Symbol</span>
-            </div>
-            <h2 className="text-xl font-extrabold text-foreground">Konark Sun Temple Wheel</h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              The NSS symbol is based on the <strong className="text-foreground">Konark Sun Temple Wheel</strong> — 
-              one of the most magnificent architectural works of ancient India. The wheel&apos;s 
-              <strong className="text-foreground"> 8 bars represent the 24 hours of a day</strong>, 
-              signifying that NSS volunteers are ready and willing to serve the community 
-              <strong className="text-foreground"> round the clock, at any hour</strong>.
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              It symbolises the cycle of life — movement, progress, and the relentless march 
-              of service toward a better society.
-            </p>
+        {/* The NSS Symbol & Badge */}
+        <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6 text-white">
+          <div className="flex items-center gap-2">
+            <Sun className="h-5 w-5 text-accent" />
+            <span className="text-[10px] uppercase font-extrabold tracking-widest text-accent">The NSS Symbol</span>
           </div>
-          <div className="flex justify-center">
-            <div className="relative flex items-center justify-center">
-              <div className="absolute h-44 w-44 rounded-full bg-nss-gold/10 animate-pulse" />
-              <img
-                src="/images/logos/nss.png"
-                alt="NSS Symbol — Konark Wheel"
-                className="h-36 w-36 object-contain relative z-10 drop-shadow-xl"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
+              <p>
+                The symbol of the National Service Scheme is based on the giant Rath Wheel of the world-famous Konark Sun Temple (Orissa, India). The wheel signifies the continuous cycle of creation and preservation, indicating the steady striving of the youth for social transformation and upliftment.
+              </p>
+              <p>
+                The 8 bars in the wheel represent the 24 hours of a day, reminding the wearer of their readiness to serve the nation round the clock. The red color indicates that the volunteer is full of blood i.e., lively, active, energetic and full of high spirit. The navy blue color indicates the cosmos, of which the NSS is a tiny part, ready to contribute its share for the welfare of mankind.
+              </p>
+            </div>
+            <div className="flex justify-center">
+              <div className="relative flex items-center justify-center">
+                <div className="absolute h-44 w-44 rounded-full bg-accent/10 animate-pulse" />
+                <img src="/images/logos/nss.png" alt="NSS Symbol" className="h-36 w-36 object-contain relative z-10 drop-shadow-xl" />
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* NSS Day + Reach Today */}
-        <motion.div {...fadeUp(0.05)} className="grid md:grid-cols-2 gap-6">
-          <div className="bg-nss-red/5 border border-nss-red/20 rounded-2xl p-6 space-y-3">
-            <Calendar className="h-6 w-6 text-nss-red" />
-            <h3 className="text-lg font-extrabold text-foreground">NSS Day</h3>
-            <p className="text-3xl font-extrabold text-nss-red">September 24</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Celebrated every year on September 24 to commemorate the founding day of NSS in 1969, 
-              a day of renewed commitment to community service across India.
-            </p>
+        {/* Key Dates & Highlights */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="bg-accent/5 border border-accent/20 rounded-2xl p-6 space-y-3">
+            <Calendar className="h-6 w-6 text-accent" />
+            <div>
+              <p className="text-3xl font-extrabold text-accent">September 24</p>
+              <p className="text-xs font-bold text-foreground">NSS Day</p>
+              <p className="text-xs text-muted-foreground mt-1">Observed annually across all colleges and universities in India with community service pledges and drives.</p>
+            </div>
           </div>
-          <div className="bg-nss-gold/5 border border-nss-gold/20 rounded-2xl p-6 space-y-3">
-            <Globe className="h-6 w-6 text-nss-gold" />
-            <h3 className="text-lg font-extrabold text-foreground">NSS Today</h3>
-            <p className="text-3xl font-extrabold text-nss-gold">3.8 Million+</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Grown to more than <strong className="text-foreground">3.8 million student volunteers</strong> across 
-              198 universities and 41 (+2) councils, adopted in over 
-              <strong className="text-foreground"> 16,659 institutions</strong> across the country.
-            </p>
+          <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 space-y-3">
+            <Globe className="h-6 w-6 text-primary" />
+            <div>
+              <p className="text-3xl font-extrabold text-primary">3.8 Million+</p>
+              <p className="text-xs font-bold text-foreground">Total Volunteers Nationwide</p>
+              <p className="text-xs text-muted-foreground mt-1">Making NSS one of the largest structured youth volunteer networks on the planet.</p>
+            </div>
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </div>

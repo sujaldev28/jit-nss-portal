@@ -234,7 +234,7 @@ export default function AdminDashboardPage() {
       <div className="flex h-[80vh] items-center justify-center bg-background px-4">
         <div className="w-full max-w-sm bg-card border border-border p-6 sm:p-8 rounded-2xl shadow-lg space-y-6">
           <div className="text-center space-y-2">
-            <div className="mx-auto h-12 w-12 bg-nss-red/10 rounded-full flex items-center justify-center text-nss-red">
+            <div className="mx-auto h-12 w-12 bg-accent/10 rounded-full flex items-center justify-center text-accent">
               <Lock className="h-5 w-5 animate-pulse" />
             </div>
             <h1 className="text-xl font-bold">Admin Portal</h1>
@@ -264,11 +264,11 @@ export default function AdminDashboardPage() {
               />
             </div>
 
-            {authError && <p className="text-[10px] text-red-500 font-bold">{authError}</p>}
+            {authError && <p className="text-[10px] text-destructive font-bold">{authError}</p>}
 
             <button
               type="submit"
-              className="w-full bg-nss-blue text-white py-3 rounded-xl text-xs font-bold shadow hover:bg-blue-800"
+              className="w-full bg-primary text-white py-3 rounded-xl text-xs font-bold shadow hover:bg-primary/90"
             >
               Access Secure Panel
             </button>
@@ -285,7 +285,7 @@ export default function AdminDashboardPage() {
         {/* Admin Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-card border border-border p-6 rounded-2xl shadow-sm">
           <div className="flex items-center gap-3">
-            <LayoutDashboard className="h-6 w-6 text-nss-red" />
+            <LayoutDashboard className="h-6 w-6 text-accent" />
             <div>
               <h1 className="text-xl font-bold text-foreground">Program Office Dashboard</h1>
               <p className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
@@ -295,7 +295,7 @@ export default function AdminDashboardPage() {
           </div>
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2 text-xs font-bold hover:bg-muted text-red-500"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2 text-xs font-bold hover:bg-muted text-destructive"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -306,7 +306,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-card border border-border p-5 rounded-2xl shadow-sm">
             <p className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground">Pending Requests</p>
-            <p className="text-2xl font-extrabold text-nss-red mt-1">
+            <p className="text-2xl font-extrabold text-accent mt-1">
               {joinRequests.filter(r => r.status === "Pending").length}
             </p>
           </div>
@@ -338,13 +338,13 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab(t.id as "requests" | "events" | "news" | "team" | "certificates" | "committee")}
               className={`rounded-full px-4 py-2 text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === t.id 
-                  ? "bg-nss-blue text-white shadow-sm" 
+                  ? "bg-primary text-white shadow-sm" 
                   : "bg-card border border-border text-muted-foreground hover:bg-muted"
               }`}
             >
               {t.label}
               {t.count !== undefined && t.count > 0 && (
-                <span className="bg-nss-red text-white text-[9px] rounded-full px-1.5 py-0.5 leading-none">
+                <span className="bg-accent text-white text-[9px] rounded-full px-1.5 py-0.5 leading-none">
                   {t.count}
                 </span>
               )}
@@ -392,9 +392,9 @@ export default function AdminDashboardPage() {
                             &ldquo;{req.whyJoin}&rdquo;
                           </p>
 
-                          <div className="flex flex-wrap gap-2 text-[9px] font-bold text-nss-blue uppercase tracking-wider">
-                            <span className="bg-nss-blue/15 px-2.5 py-0.5 rounded-full">Skills: {req.skills}</span>
-                            <span className="bg-nss-red/15 text-nss-red px-2.5 py-0.5 rounded-full">Prefers: {req.availability}</span>
+                          <div className="flex flex-wrap gap-2 text-[9px] font-bold text-primary uppercase tracking-wider">
+                            <span className="bg-primary/15 px-2.5 py-0.5 rounded-full">Skills: {req.skills}</span>
+                            <span className="bg-accent/15 text-accent px-2.5 py-0.5 rounded-full">Prefers: {req.availability}</span>
                           </div>
                         </div>
                       </div>
@@ -409,7 +409,7 @@ export default function AdminDashboardPage() {
                           </button>
                           <button
                             onClick={() => approveOrRejectRequest(req.id, "Rejected")}
-                            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-bold hover:bg-muted text-red-500"
+                            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-bold hover:bg-muted text-destructive"
                           >
                             <X className="h-4 w-4" /> Reject
                           </button>
@@ -529,7 +529,7 @@ export default function AdminDashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full bg-nss-red text-white py-3 rounded-xl font-bold hover:bg-red-700 inline-flex items-center justify-center gap-1"
+                      className="w-full bg-accent text-white py-3 rounded-xl font-bold hover:bg-accent/90 inline-flex items-center justify-center gap-1"
                     >
                       <Plus className="h-4.5 w-4.5" /> Save Event
                     </button>
@@ -554,7 +554,7 @@ export default function AdminDashboardPage() {
 
                         <button
                           onClick={() => handleDeleteEvent(evt.id)}
-                          className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
+                          className="rounded-full bg-muted hover:bg-destructive hover:text-white p-2 text-muted-foreground transition-colors"
                           title="Delete Event"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -628,7 +628,7 @@ export default function AdminDashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full bg-nss-red text-white py-3 rounded-xl font-bold hover:bg-red-700 inline-flex items-center justify-center gap-1"
+                      className="w-full bg-accent text-white py-3 rounded-xl font-bold hover:bg-accent/90 inline-flex items-center justify-center gap-1"
                     >
                       <Plus className="h-4.5 w-4.5" /> Release Bulletin
                     </button>
@@ -645,7 +645,7 @@ export default function AdminDashboardPage() {
                         <div>
                           <h3 className="font-extrabold text-sm text-foreground flex items-center gap-2">
                             {item.title}
-                            {item.isFeatured && <span className="bg-nss-red text-white text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded">Featured</span>}
+                            {item.isFeatured && <span className="bg-accent text-white text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded">Featured</span>}
                           </h3>
                           <div className="flex gap-3 text-[10px] text-muted-foreground font-semibold mt-1">
                             <span className="uppercase text-primary">{item.category}</span>
@@ -656,7 +656,7 @@ export default function AdminDashboardPage() {
 
                         <button
                           onClick={() => handleDeleteNews(item.id)}
-                          className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
+                          className="rounded-full bg-muted hover:bg-destructive hover:text-white p-2 text-muted-foreground transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -747,7 +747,7 @@ export default function AdminDashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full bg-nss-red text-white py-3 rounded-xl font-bold hover:bg-red-700 inline-flex items-center justify-center gap-1"
+                      className="w-full bg-accent text-white py-3 rounded-xl font-bold hover:bg-accent/90 inline-flex items-center justify-center gap-1"
                     >
                       <Plus className="h-4.5 w-4.5" /> Register Certificate
                     </button>
@@ -772,7 +772,7 @@ export default function AdminDashboardPage() {
 
                         <button
                           onClick={() => handleDeleteCertificate(cert.id)}
-                          className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
+                          className="rounded-full bg-muted hover:bg-destructive hover:text-white p-2 text-muted-foreground transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -793,7 +793,7 @@ export default function AdminDashboardPage() {
                 {/* Form to Add Committee Member */}
                 <div className="bg-card border border-border p-6 rounded-2xl shadow-sm h-fit">
                   <h2 className="text-sm font-bold border-b border-muted pb-2 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                    <Plus className="h-5 w-5 text-nss-blue" /> Add Selected Member
+                    <Plus className="h-5 w-5 text-primary" /> Add Selected Member
                   </h2>
 
                   <form onSubmit={handleAddCommitteeMember} className="space-y-4 text-xs font-semibold">
@@ -848,7 +848,7 @@ export default function AdminDashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full bg-nss-red text-white py-3 rounded-xl font-bold hover:bg-red-700 inline-flex items-center justify-center gap-1"
+                      className="w-full bg-accent text-white py-3 rounded-xl font-bold hover:bg-accent/90 inline-flex items-center justify-center gap-1"
                     >
                       <Plus className="h-4.5 w-4.5" /> Appoint to Committee
                     </button>
@@ -876,7 +876,7 @@ export default function AdminDashboardPage() {
 
                         <button
                           onClick={() => handleDeleteCommitteeMember(member.id)}
-                          className="rounded-full bg-muted hover:bg-red-500 hover:text-white p-2 text-muted-foreground transition-colors"
+                          className="rounded-full bg-muted hover:bg-destructive hover:text-white p-2 text-muted-foreground transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

@@ -51,8 +51,8 @@ export default function GalleryPage() {
         
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Media Library
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Visual Documentation
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
             Official Unit Gallery
@@ -73,9 +73,9 @@ export default function GalleryPage() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all ${
+                className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
                   activeCategory === cat 
-                    ? "bg-nss-blue text-white shadow-sm" 
+                    ? "bg-primary text-white shadow-md" 
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
                 }`}
               >
@@ -85,12 +85,9 @@ export default function GalleryPage() {
           </div>
 
           {/* Academic Year Label */}
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase">
-              Academic Year:
-            </span>
-            <span className="rounded-full bg-nss-red text-white shadow-sm px-4 py-1.5 text-xs font-bold">
-              2025-2026
+          <div className="flex flex-wrap gap-2 items-center justify-center">
+            <span className="rounded-full bg-accent text-white shadow-md px-4 py-1.5 text-xs font-bold">
+              Years: 2025-2026
             </span>
           </div>
         </div>
@@ -115,25 +112,21 @@ export default function GalleryPage() {
                   className="w-full h-auto object-cover max-h-[350px]"
                 />
 
-                <div className="absolute inset-0 bg-slate-950/75 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4 text-white z-10">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[8px] uppercase font-extrabold tracking-widest bg-nss-red px-2 py-0.5 rounded-full">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
+                  <div className="space-y-1.5">
+                    <span className="text-[8px] uppercase font-extrabold tracking-widest bg-accent px-2 py-0.5 rounded-full shadow">
                       {item.category}
                     </span>
-                    <span className="bg-white/10 rounded-full p-1.5">
-                      <Eye className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="font-bold text-xs leading-snug line-clamp-2">{item.title}</h3>
-                    <div className="flex gap-4 text-[9px] text-slate-300 font-semibold">
-                      <span className="flex items-center gap-0.5">
-                        <Calendar className="h-3 w-3 text-nss-gold" />
+                    <h3 className="font-bold text-sm leading-snug drop-shadow">{item.title}</h3>
+                    <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">{item.description}</p>
+                    
+                    <div className="pt-2 border-t border-white/20 flex items-center justify-between text-[10px] font-semibold text-slate-300">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3 text-accent" />
                         {new Date(item.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                       </span>
-                      <span className="flex items-center gap-0.5">
-                        <MapPin className="h-3 w-3 text-nss-gold" />
+                      <span className="flex items-center gap-1">
+                        <MapPin className="h-3 w-3 text-accent" />
                         {item.location.split(",")[0]}
                       </span>
                     </div>

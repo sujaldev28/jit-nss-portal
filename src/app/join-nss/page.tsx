@@ -7,7 +7,7 @@ import * as zod from "zod";
 import { 
   UserCheck, AlertCircle, CheckCircle, ArrowLeft, 
   Send, User, Mail, Phone, BookOpen, GraduationCap, ShieldAlert,
-  Clock, X
+  Clock, X, ArrowRight
 } from "lucide-react";
 import useNssData from "@/hooks/use-nss-data";
 import Link from "next/link";
@@ -110,9 +110,9 @@ export default function JoinNssPage() {
       <div className="mx-auto max-w-2xl px-4 sm:px-6 space-y-8">
         
         {/* Header */}
-        <div className="text-center space-y-4">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            Enrollment
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Voluntary Service
           </span>
           <h1 className="text-4xl font-extrabold text-foreground">
             Join the NSS Unit
@@ -126,28 +126,24 @@ export default function JoinNssPage() {
         <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           
           {submitted ? (
-            <div className="text-center py-10 space-y-6">
-              <div className="mx-auto h-16 w-16 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-600">
-                <CheckCircle className="h-10 w-10" />
+            <div className="text-center space-y-4 py-8">
+              <div className="mx-auto h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                <CheckCircle className="h-8 w-8" />
               </div>
-              
-              <div className="space-y-2">
-                <h2 className="text-2xl font-extrabold text-foreground">Application Received</h2>
-                <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-                  Thank you for applying to the Jhulelal Institute of Technology NSS Unit! Your application has been logged. The Program Officer will review details and send an email verification.
-                </p>
-              </div>
-
-              <div className="pt-4 flex gap-4 justify-center">
+              <h2 className="text-2xl font-bold text-foreground">Enrollment Submitted</h2>
+              <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                Thank you for applying to join the Jhulelal Institute of Technology NSS Unit. Your application has been logged and forwarded to the Programme Officer for review.
+              </p>
+              <div className="pt-4 flex justify-center gap-4">
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="rounded-full bg-nss-blue px-6 py-2.5 text-xs font-bold text-white hover:bg-blue-800"
+                  className="rounded-lg border border-border px-6 py-2.5 text-xs font-bold text-foreground hover:bg-muted transition-all cursor-pointer"
                 >
-                  Register Another Student
+                  Submit Another
                 </button>
                 <Link
                   href="/"
-                  className="rounded-full border border-border px-6 py-2.5 text-xs font-bold text-foreground hover:bg-muted"
+                  className="rounded-lg border border-border px-6 py-2.5 text-xs font-bold text-foreground hover:bg-muted"
                 >
                   Back to Homepage
                 </Link>
@@ -347,10 +343,10 @@ export default function JoinNssPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-nss-red py-3.5 text-sm font-bold text-white shadow-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent py-3.5 text-sm font-bold text-white shadow-lg shadow-accent/25 hover:bg-accent/90 disabled:opacity-50 transition-all cursor-pointer"
               >
-                <Send className="h-4 w-4" />
-                {isSubmitting ? "Submitting Registration..." : "Submit NSS Registration"}
+                {isSubmitting ? "Submitting Application..." : "Submit NSS Volunteer Application"}
+                {!isSubmitting && <ArrowRight className="h-4 w-4" />}
               </button>
 
             </form>
@@ -386,8 +382,8 @@ export default function JoinNssPage() {
                 <X className="h-5 w-5" />
               </button>
               <div className="flex justify-center">
-                <div className="h-16 w-16 rounded-2xl bg-nss-gold/10 border border-nss-gold/25 flex items-center justify-center">
-                  <Clock className="h-8 w-8 text-nss-gold" />
+                <div className="h-16 w-16 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center">
+                  <Clock className="h-8 w-8 text-accent" />
                 </div>
               </div>
               <div className="space-y-3 text-center">

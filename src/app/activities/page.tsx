@@ -24,8 +24,8 @@ export default function ActivitiesPage() {
         
         {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-nss-red bg-nss-red/10 px-4 py-1.5 rounded-full">
-            NSS Campaigns
+          <span className="text-xs uppercase font-extrabold tracking-widest text-accent bg-accent/10 px-4 py-1.5 rounded-full">
+            Voluntary Social Work
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
             Social Service Activities
@@ -42,9 +42,9 @@ export default function ActivitiesPage() {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
                 filter === cat 
-                  ? "bg-nss-blue text-white shadow-sm" 
+                  ? "bg-primary text-white shadow-md" 
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
@@ -71,7 +71,7 @@ export default function ActivitiesPage() {
                     alt={act.title} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-nss-blue/95 text-white text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">
+                  <div className="absolute top-3 left-3 bg-primary/95 text-white text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full shadow">
                     {act.category}
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export default function ActivitiesPage() {
                   <div className="pt-4 border-t border-muted">
                     <button
                       onClick={() => setSelectedActivity(act)}
-                      className="w-full inline-flex items-center justify-center gap-1 rounded-xl bg-muted py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all"
+                      className="w-full inline-flex items-center justify-center gap-1 rounded-lg bg-muted py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all cursor-pointer"
                     >
                       <Info className="h-4 w-4" />
                       View Focus Details
@@ -143,7 +143,7 @@ export default function ActivitiesPage() {
                   <X className="h-4 w-4" />
                 </button>
                 <div className="absolute bottom-4 left-4 text-white">
-                  <span className="text-[9px] uppercase font-bold tracking-widest bg-nss-red px-2.5 py-0.5 rounded-full">
+                  <span className="text-[9px] uppercase font-bold tracking-widest bg-accent px-2.5 py-0.5 rounded-full shadow">
                     {selectedActivity.category}
                   </span>
                   <h3 className="text-lg font-bold mt-1.5 drop-shadow-md">{selectedActivity.title}</h3>
@@ -153,13 +153,13 @@ export default function ActivitiesPage() {
               <div className="p-6 space-y-4">
                 <p className="text-xs text-muted-foreground leading-relaxed">{selectedActivity.description}</p>
                 <div className="bg-muted/50 p-4 rounded-xl flex items-start gap-2.5 text-[10px] text-muted-foreground font-semibold">
-                  <Sparkles className="h-4.5 w-4.5 text-nss-gold flex-shrink-0 mt-0.5" />
+                  <Sparkles className="h-4.5 w-4.5 text-accent flex-shrink-0 mt-0.5" />
                   <span>Conducted in compliance with Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) guidelines for the regular NSS activities curriculum.</span>
                 </div>
                 <div className="pt-2 flex justify-end">
                   <button
                     onClick={() => setSelectedActivity(null)}
-                    className="rounded-full bg-secondary px-6 py-2.5 text-xs font-bold text-foreground hover:bg-muted"
+                    className="rounded-lg bg-primary px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-primary/90 transition-all cursor-pointer"
                   >
                     Close Focus View
                   </button>

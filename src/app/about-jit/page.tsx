@@ -236,7 +236,7 @@ export default function AboutJitPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
               
               <div className="bg-card border border-border rounded-3xl p-8 text-center flex flex-col items-center justify-center space-y-4 hover:border-accent/30 hover:shadow-md transition-all duration-300">
-                <div className="h-14 w-14 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2">
+                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-2">
                   <TreePine className="h-7 w-7" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-black text-foreground tracking-tighter">
@@ -246,7 +246,7 @@ export default function AboutJitPage() {
               </div>
  
               <div className="bg-card border border-border rounded-3xl p-8 text-center flex flex-col items-center justify-center space-y-4 hover:border-accent/30 hover:shadow-md transition-all duration-300">
-                <div className="h-14 w-14 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2">
+                <div className="h-14 w-14 rounded-full bg-accent/10 text-accent flex items-center justify-center mb-2">
                   <Wind className="h-7 w-7" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-black text-foreground tracking-tighter">
@@ -256,7 +256,7 @@ export default function AboutJitPage() {
               </div>
  
               <div className="bg-card border border-border rounded-3xl p-8 text-center flex flex-col items-center justify-center space-y-4 hover:border-accent/30 hover:shadow-md transition-all duration-300">
-                <div className="h-14 w-14 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2">
+                <div className="h-14 w-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-2">
                   <Megaphone className="h-7 w-7" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-black text-foreground tracking-tighter">
