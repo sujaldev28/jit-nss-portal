@@ -99,13 +99,18 @@ const HERO_STATS = [
   { value: 500, suffix: "+", label: "Lives Impacted", icon: GraduationCap },
 ];
 
-/* ─── Hero Image Gallery ──────────────────────────── */
 const HERO_IMAGES = [
-  "/images/gallery/7days nss camp.jpeg",
-  "/images/gallery/blood donation.jpeg",
-  "/images/gallery/tree plantation drive x infocepts foundation.jpeg",
-  "/images/gallery/children day x infocepts foundation.jpeg",
+  "/images/gallery/awarness relly.jpeg",
+  "/images/gallery/blood donation (2).jpeg",
+  "/images/gallery/children day.jpeg",
+  "/images/gallery/children learning nss.jpeg",
+  "/images/gallery/cyber awarness program.jpeg",
   "/images/gallery/environment day.jpeg",
+  "/images/gallery/harit maharashtra campaign.jpeg",
+  "/images/gallery/indepedence day.jpeg",
+  "/images/gallery/kargil day (2).jpeg",
+  "/images/gallery/plant awarness with villagers.jpeg",
+  "/images/gallery/republic day.jpeg",
 ];
 
 /* ─── Floating Info Cards ─────────────────────────── */
@@ -181,17 +186,30 @@ export default function HomePage() {
   };
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
   };
 
   return (
     <div className="relative w-full overflow-hidden">
-      
-      {/* ══════════════════════════════════════════════
-          HERO SECTION — Premium Two-Column Layout
-          ══════════════════════════════════════════════ */}
-      <section className="relative min-h-[92vh] w-full overflow-hidden bg-background">
+      <section className="relative min-h-[92vh] w-full overflow-hidden bg-background flex items-center justify-center">
         
+        {/* Subtle background slideshow */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <AnimatePresence mode="popLayout">
+            <motion.img
+              key={heroImageIndex}
+              src={HERO_IMAGES[heroImageIndex]}
+              alt="JIT NSS Activities"
+              className="w-full h-full object-cover filter brightness-[0.35] dark:brightness-[0.2]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.16 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.5 }}
+            />
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-background/85 dark:bg-background/90" />
+        </div>
+
         {/* Konark Wheel Background Pattern */}
         <KonarkWheelBg />
 
@@ -201,226 +219,136 @@ export default function HomePage() {
         {/* Bottom divider */}
         <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* ── LEFT COLUMN ── */}
-            <motion.div 
-              className="lg:col-span-7 space-y-8"
-              variants={stagger}
-              initial="hidden"
-              animate="visible"
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-16 pb-16 lg:pt-20 lg:pb-24 text-center space-y-8 flex flex-col items-center">
+          
+          {/* Official Logos Header */}
+          <motion.div 
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 pb-2"
+          >
+            <img 
+              src="/images/logos/jit.png" 
+              alt="JIT Logo" 
+              className="h-12 sm:h-14 w-auto object-contain transition-all hover:scale-105"
+            />
+            <img 
+              src="/images/logos/nss.png" 
+              alt="NSS Logo" 
+              className="h-12 sm:h-14 w-auto object-contain transition-all hover:scale-105"
+            />
+            <img 
+              src="/images/logos/mybharatlogo_opt_2x.png" 
+              alt="My Bharat Logo" 
+              className="h-12 sm:h-14 w-auto object-contain transition-all hover:scale-105"
+            />
+            <img 
+              src="/images/logos/naac.png" 
+              alt="NAAC Logo" 
+              className="h-12 sm:h-14 w-auto object-contain transition-all hover:scale-105"
+            />
+            <img 
+              src="/images/logos/nba.png" 
+              alt="NBA Logo" 
+              className="h-12 sm:h-14 w-auto object-contain transition-all hover:scale-105"
+            />
+          </motion.div>
+
+          {/* Branding Hierarchy */}
+          <motion.div 
+            variants={stagger}
+            initial="hidden"
+            animate="visible"
+            className="space-y-3"
+          >
+            <motion.h2 
+              variants={fadeUp}
+              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight"
             >
-              {/* Institutional Badge */}
-              <motion.div variants={fadeUp}>
-                <span className="inline-flex items-center gap-2 text-[11px] uppercase font-bold tracking-widest text-primary bg-primary/8 dark:bg-primary/15 border border-primary/15 dark:border-primary/25 px-4 py-2 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                  National Service Scheme &bull; Est. 1969
-                </span>
-              </motion.div>
-
-              {/* Logos + Institution Name */}
-              <motion.div variants={fadeUp} className="space-y-5">
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-3">
-                    <img 
-                      src="/images/logos/jit.png" 
-                      alt="JIT Logo" 
-                      className="h-12 sm:h-14 w-auto object-contain"
-                    />
-                    <img 
-                      src="/images/logos/nss.png" 
-                      alt="NSS Logo" 
-                      className="h-12 sm:h-14 w-auto object-contain"
-                    />
-                  </div>
-                  <div className="h-10 w-px bg-border" />
-                  <div>
-                    <p className="text-sm sm:text-base font-bold text-foreground tracking-wide leading-tight">
-                      Jhulelal Institute of Technology
-                    </p>
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
-                      Nagpur &bull; Autonomous
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="space-y-1">
-                  <p className="text-xs sm:text-sm font-bold text-primary uppercase tracking-wider">
-                    National Service Scheme Unit
-                  </p>
-                  <p className="text-xs text-muted-foreground italic font-medium">
-                    &ldquo;Not Me But You&rdquo; — The spirit of selfless service
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Headline */}
-              <motion.div variants={fadeUp}>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-extrabold text-foreground leading-[1.15] tracking-tight font-heading">
-                  Serving Society.{" "}
-                  <span className="text-gradient-primary">Inspiring Leadership.</span>{" "}
-                  <br className="hidden sm:block" />
-                  Building{" "}
-                  <span className="text-gradient-accent">Tomorrow.</span>
-                </h1>
-              </motion.div>
-
-              {/* Mission Statement */}
-              <motion.p 
-                variants={fadeUp}
-                className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl font-medium"
-              >
-                The JIT NSS Unit cultivates responsible citizens through community service, 
-                rural development, and social outreach — empowering youth to lead with 
-                compassion and build a stronger nation.
-              </motion.p>
-
-              {/* CTA Buttons */}
-              <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href="/core-committee"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-md shadow-accent/20 transition-all duration-200 hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/30 hover:-translate-y-0.5"
-                >
-                  Meet the Team
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  href="/activities"
-                  className="group inline-flex items-center gap-2 rounded-lg border-2 border-primary/20 dark:border-primary/30 px-6 py-3 text-sm font-bold text-primary transition-all duration-200 hover:bg-primary/5 dark:hover:bg-primary/10 hover:-translate-y-0.5"
-                >
-                  Explore Activities
-                  <ArrowRight className="h-4 w-4 opacity-50 group-hover:opacity-100 transition-all group-hover:translate-x-0.5" />
-                </Link>
-              </motion.div>
-
-              {/* Statistics Strip */}
-              <motion.div 
-                variants={fadeUp}
-                ref={statsRef}
-                className="grid grid-cols-3 sm:grid-cols-5 gap-3 pt-4 border-t border-border/60"
-              >
-                {HERO_STATS.map((stat, i) => {
-                  const StatIcon = stat.icon;
-                  return (
-                    <div key={stat.label} className="text-center space-y-1">
-                      <div className="flex items-center justify-center gap-1">
-                        <StatIcon className="h-3.5 w-3.5 text-accent hidden sm:block" />
-                        <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">
-                          {counterValues[i]}{stat.suffix}
-                        </p>
-                      </div>
-                      <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-muted-foreground leading-tight">
-                        {stat.label}
-                      </p>
-                    </div>
-                  );
-                })}
-              </motion.div>
+              Jhulelal Institute of Technology
+            </motion.h2>
+            <motion.div variants={fadeUp} className="space-y-1.5">
+              <h3 className="text-base sm:text-lg lg:text-xl font-bold text-primary uppercase tracking-wider">
+                National Service Scheme (NSS) Unit
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground italic font-semibold tracking-wide">
+                &ldquo;Not Me But You&rdquo;
+              </p>
             </motion.div>
+          </motion.div>
 
-            {/* ── RIGHT COLUMN — Visual Composition ── */}
-            <motion.div 
-              className="lg:col-span-5 relative"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          {/* Headline */}
+          <motion.div 
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+          >
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.15] tracking-tight max-w-3xl mx-auto font-heading">
+              Serving Society. <span className="text-gradient-primary">Inspiring Leadership.</span> Building <span className="text-gradient-accent font-heading">Tomorrow.</span>
+            </h1>
+          </motion.div>
+
+          {/* Mission Statement */}
+          <motion.p 
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
+          >
+            The JIT NSS Unit cultivates responsible citizens through community service, 
+            rural development, and social outreach — empowering youth to lead with 
+            compassion and build a stronger nation.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div 
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-wrap items-center justify-center gap-3 pt-2"
+          >
+            <Link
+              href="/core-committee"
+              className="group inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-accent/20 transition-all duration-200 hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/30 hover:-translate-y-0.5"
             >
-              <div className="relative w-full max-w-md mx-auto lg:max-w-none">
-                
-                {/* Main Image Container */}
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10 dark:shadow-black/30 border border-border/50 aspect-[4/5]">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={heroImageIndex}
-                      src={HERO_IMAGES[heroImageIndex]}
-                      alt="JIT NSS Volunteers in action"
-                      className="w-full h-full object-cover"
-                      initial={{ opacity: 0, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 1 }}
-                    />
-                  </AnimatePresence>
-                  
-                  {/* Gradient overlays */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
-                  
-                  {/* NSS Logo watermark */}
-                  <div className="absolute bottom-4 right-4 opacity-20">
-                    <img src="/images/logos/nss.png" alt="" className="h-16 w-auto" />
-                  </div>
-                  
-                  {/* Bottom caption bar */}
-                  <div className="absolute bottom-0 left-0 right-0 px-5 py-3 bg-gradient-to-t from-black/60 to-transparent">
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-white/80">
-                      JIT NSS Unit &bull; Community Service in Action
+              Meet the Team
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/activities"
+              className="group inline-flex items-center gap-2 rounded-lg border-2 border-primary/20 dark:border-primary/30 px-6 py-3.5 text-sm font-bold text-primary transition-all duration-200 hover:bg-primary/5 dark:hover:bg-primary/10 hover:-translate-y-0.5"
+            >
+              Explore Activities
+              <ArrowRight className="h-4 w-4 opacity-50 group-hover:opacity-100 transition-all group-hover:translate-x-0.5" />
+            </Link>
+          </motion.div>
+
+          {/* Statistics Strip */}
+          <motion.div 
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            ref={statsRef}
+            className="grid grid-cols-2 sm:grid-cols-5 gap-6 pt-8 border-t border-border/60 w-full max-w-3xl"
+          >
+            {HERO_STATS.map((stat, i) => {
+              const StatIcon = stat.icon;
+              return (
+                <div key={stat.label} className="text-center space-y-1">
+                  <div className="flex items-center justify-center gap-1.5">
+                    <StatIcon className="h-4 w-4 text-accent" />
+                    <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">
+                      {counterValues[i]}{stat.suffix}
                     </p>
                   </div>
+                  <p className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground leading-tight">
+                    {stat.label}
+                  </p>
                 </div>
-
-                {/* Floating Info Cards */}
-                <div className="absolute -left-4 sm:-left-8 top-[15%] animate-float z-20">
-                  <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-lg shadow-black/5 dark:shadow-black/20 max-w-[160px]">
-                    <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                        <HeartHandshake className="h-4 w-4 text-accent" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-bold text-foreground leading-tight">Blood Donation</p>
-                        <p className="text-[9px] text-muted-foreground">Life-saving Drive</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -right-3 sm:-right-6 top-[55%] animate-float-alt z-20">
-                  <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-lg shadow-black/5 dark:shadow-black/20 max-w-[170px]">
-                    <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                        <Tent className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-bold text-foreground leading-tight">7-Day Special Camp</p>
-                        <p className="text-[9px] text-muted-foreground">Annual Residential</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -left-2 sm:-left-4 bottom-[8%] animate-float-slow z-20 hidden sm:block">
-                  <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-lg shadow-black/5 dark:shadow-black/20 max-w-[150px]">
-                    <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-lg bg-nss-indigo-light/10 flex items-center justify-center shrink-0">
-                        <TreePine className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-bold text-foreground leading-tight">Tree Plantation</p>
-                        <p className="text-[9px] text-muted-foreground">Green Campus</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Accreditation badges */}
-                <div className="absolute -bottom-3 right-4 sm:right-8 flex items-center gap-2 z-20">
-                  <div className="bg-card border border-border rounded-lg px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
-                    <img src="/images/logos/naac.png" alt="NAAC" className="h-6 w-auto" />
-                    <span className="text-[8px] font-bold text-muted-foreground uppercase">Accredited</span>
-                  </div>
-                  <div className="bg-card border border-border rounded-lg px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
-                    <img src="/images/logos/nba.png" alt="NBA" className="h-6 w-auto" />
-                    <span className="text-[8px] font-bold text-muted-foreground uppercase">Approved</span>
-                  </div>
-                </div>
-
-                {/* Decorative offset frame */}
-                <div className="absolute -z-10 top-3 left-3 right-[-6px] bottom-[-6px] rounded-2xl border-2 border-primary/10 dark:border-primary/15" />
-              </div>
-            </motion.div>
-
-          </div>
+              );
+            })}
+          </motion.div>
         </div>
       </section>
 
